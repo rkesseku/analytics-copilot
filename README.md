@@ -161,7 +161,7 @@ tests/                     # Unit tests, no network calls in CI
 ### Design notes
 
 - **Trusted boundary at the validator.** The LLM never executes SQL directly. Every SQL string passes through `sql.validator` first, which parses it with sqlglot, rejects anything but SELECT, enforces the table allow-list and injects a row limit. Even prompt injection that successfully manipulates the LLM can't reach the database.
-- **`Protocol` everywhere.** `LLMClient`, `SchemaRetriever`, and `Database` are structurally typed. Tests inject fake implementations and run with zero network calls in well under a second per test.
+- **`Protocol` everywhere.** `LLMClient`, `SchemaRetriever`, and `Backend` are structurally typed. Tests inject fake implementations and run with zero network calls in well under a second per test.
 - **Structured LLM outputs.** Both the SQL generator and the summarizer are constrained to JSON/prose with an explicit shape. Pydantic enforces the contract, and the parser guards against markdown fences.
 - **Hand-written schema metadata is intentional.** Auto-introspected schemas miss the business semantics (`unit_price` is "price at time of order, not current") that make text-to-SQL actually work. A production system would pull from a data catalog with these same fields.
 
