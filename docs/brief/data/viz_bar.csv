@@ -1,0 +1,4 @@
+x,y,chart_kind,x_name,y_name,question
+Home Goods,23305.03,bar,category,revenue,What are the top 3 product categories by revenue?
+Outdoor,10987.5,bar,category,revenue,What are the top 3 product categories by revenue?
+Electronics,10024.32,bar,category,revenue,What are the top 3 product categories by revenue?

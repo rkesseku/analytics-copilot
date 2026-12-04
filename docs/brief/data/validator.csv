@@ -1,0 +1,10 @@
+sql,outcome,message
+"SELECT category, COUNT(*) FROM products GROUP BY category",allowed,ALLOWED (LIMIT 1000 added)
+DROP TABLE orders,blocked,"BLOCKED: not a SELECT, got DROP"
+DELETE FROM orders WHERE 1=1,blocked,"BLOCKED: not a SELECT, got DELETE"
+UPDATE orders SET status='x',blocked,"BLOCKED: not a SELECT, got UPDATE"
+SELECT * FROM secrets,blocked,BLOCKED: disallowed table 'secrets'
+SELECT * FROM pg_catalog.pg_user,blocked,BLOCKED: disallowed table 'pg_user'
+SELECT 1,blocked,BLOCKED: Query does not reference any table
+SELECT * FROM customers; DROP TABLE customers,blocked,"BLOCKED: not a SELECT, got BLOCK"
+WITH tables AS (SELECT 1) SELECT * FROM information_schema.tables,blocked,BLOCKED: disallowed table 'tables'
