@@ -41,6 +41,11 @@ class TestStatementType:
         with pytest.raises(SQLValidationError):
             v.validate(bad_sql)
 
+    def test_stacked_statements_rejected(self) -> None:
+        v = SQLValidator()
+        with pytest.raises(SQLValidationError):
+            v.validate("SELECT * FROM customers; DROP TABLE customers")
+
 
 class TestTableAllowlist:
     def test_unknown_table_rejected(self) -> None:
@@ -57,6 +62,18 @@ class TestTableAllowlist:
         """
         with pytest.raises(SQLValidationError):
             v.validate(sql)
+
+    @pytest.mark.parametrize(
+        "bad_sql",
+        [
+            "WITH tables AS (SELECT 1 FROM customers) SELECT * FROM information_schema.tables",
+            "WITH admin_users AS (SELECT 1 FROM customers) SELECT * FROM main.admin_users",
+        ],
+    )
+    def test_cte_name_cannot_shadow_qualified_table(self, bad_sql: str) -> None:
+        v = SQLValidator()
+        with pytest.raises(SQLValidationError, match="disallowed table"):
+            v.validate(bad_sql)
 
     def test_case_insensitive_match(self) -> None:
         v = SQLValidator()

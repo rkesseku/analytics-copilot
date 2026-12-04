@@ -104,7 +104,10 @@ class SQLValidator:
         tables_referenced: set[str] = set()
         for table_node in parsed.find_all(exp.Table):
             table_name = table_node.name.lower()
-            if table_name in cte_names:
+            # Only a bare name can refer to a CTE. A qualified name such as
+            # information_schema.tables is a real table even if a CTE shares its last part.
+            qualified = bool(table_node.args.get("db") or table_node.args.get("catalog"))
+            if table_name in cte_names and not qualified:
                 continue
             tables_referenced.add(table_name)
             if table_name not in self._allowed_tables:

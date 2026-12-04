@@ -4,164 +4,177 @@ csl: apa.csl
 citeproc: true
 link-citations: true
 link-bibliography: true
-linkcolor: "#1f4e9e"
+linkcolor: "#1a3d7c"
 format:
   typst:
     papersize: us-letter
-    margin: {x: 0.9in, y: 0.85in}
+    margin: {x: 1in, top: 1in, bottom: 0.95in}
     fontsize: 10.5pt
-    section-numbering: "1."
+    mainfont: "Libertinus Serif"
+    section-numbering: "1.1"
     toc: false
-    page-numbering: "1 / 1"
 ---
 
 ```{=typst}
+#set text(font: "Libertinus Serif", size: 10.5pt, hyphenate: true, lang: "en")
+#set par(justify: true, leading: 0.6em, spacing: 0.95em, first-line-indent: (amount: 1.2em, all: false))
+#show raw: set text(font: "DejaVu Sans Mono", size: 8.6pt)
+#show link: set text(fill: rgb("#1a3d7c"))
+#show cite: set text(fill: rgb("#1a3d7c"))
 #show <refs>: set par(hanging-indent: 0.5in, first-line-indent: 0pt, justify: false)
-#set text(hyphenate: false)
 #set bibliography(title: "References")
-#show cite: set text(fill: rgb("#1f4e9e"))
+#show bibliography: set text(size: 9.5pt)
 #show bibliography: set par(justify: false)
-// Three-rule tables (top, below header, bottom) and bold "Figure N" / "Table N" labels
-#set table.hline(stroke: 0.6pt)
-#show table: it => box(stroke: (top: 1pt, bottom: 1pt), it)
-#show figure.caption: it => context [#strong[#it.supplement~#it.counter.display(it.numbering)#it.separator]#it.body]
+// Headings: black, numbered, compact
+#show heading: set text(fill: black)
+#show heading.where(level: 1): it => block(above: 1.35em, below: 0.7em)[#set text(size: 12pt, weight: "bold"); #it]
+#show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em)[#set text(size: 10.5pt, weight: "bold", style: "italic"); #it]
+#show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em)[#set text(size: 10.5pt, weight: "regular", style: "italic"); #it]
+// Booktabs tables, captions above tables and below figures, 9.5pt captions with bold labels
+#set table.hline(stroke: 0.5pt)
+#show table: it => box(stroke: (top: 0.9pt, bottom: 0.9pt), it)
+#show table: set text(size: 9.3pt)
 #show table: set par(justify: false)
-#show heading.where(level: 1): it => block(above: 1.2em, below: 0.6em)[
-  #set text(fill: rgb("#1f4e9e"), size: 14pt, weight: "bold")
-  #it
+#show figure.where(kind: table): set figure.caption(position: top)
+#show figure.caption: set text(size: 9.3pt)
+#show figure.caption: set par(justify: true, first-line-indent: 0pt)
+#show figure.caption: it => context [#strong[#it.supplement~#it.counter.display(it.numbering).] #it.body]
+#set figure(gap: 0.8em)
+#show figure: set block(above: 1.3em, below: 1.3em)
+#set list(indent: 0.9em, body-indent: 0.5em)
+#set enum(indent: 0.9em, body-indent: 0.5em)
+// Running head from page 2, centered page number
+#set page(
+  header: context { if counter(page).get().first() > 1 [
+    #set text(size: 8.5pt, fill: rgb("#555555"))
+    #smallcaps[R. Kesseku] #h(1fr) #emph[Analytics Copilot]
+    #v(-0.55em) #line(length: 100%, stroke: 0.4pt + rgb("#999999"))
+  ] },
+  numbering: "1",
+  number-align: center,
+)
+#let keyresults(body) = block(width: 100%, inset: (x: 10pt, y: 8pt), stroke: (top: 0.6pt, bottom: 0.6pt), above: 1em, below: 1.2em)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: false)
+  #text(weight: "bold", size: 9.6pt)[Key results] \
+  #body
 ]
-#show heading.where(level: 2): set text(fill: rgb("#2d2d2d"), size: 11.5pt)
-#let glance(body) = block(fill: rgb("#eef3fb"), stroke: (left: 3pt + rgb("#1f4e9e")), inset: 10pt, radius: 2pt, width: 100%, body)
-// Header: red title, subtitle, author, repository link
+// Title block
 #align(center)[
-  #set par(justify: false)
-  #text(size: 17pt, weight: "bold", fill: rgb("#b91c1c"))[Analytics Copilot]
-  #v(0.5em)
-  #text(size: 12pt, weight: "bold")[Safe, conversational text-to-SQL with schema RAG, charts, commentary and a regression harness]
+  #set par(justify: false, first-line-indent: 0pt)
+  #v(0.2em)
+  #text(size: 16.5pt, weight: "bold")[Analytics Copilot]
+  #v(0.35em)
+  #text(size: 11.5pt, style: "italic")[Safe, conversational text-to-SQL with schema retrieval, charts, commentary and a regression harness]
   #v(0.9em)
   #text(size: 11pt)[Reagan Kesseku, Ph.D.]
   #linebreak()
-  #text(size: 10pt)[#link("https://github.com/rkesseku/analytics-copilot")[github.com/rkesseku/analytics-copilot]]
-  #v(0.45em)
-  #text(size: 9.5pt)[#emph[Keywords:] text-to-SQL, retrieval-augmented generation, LLM evaluation, SQL safety, Databricks]
+  #text(size: 9.5pt)[Independent portfolio project #h(0.4em)·#h(0.4em) #link("https://github.com/rkesseku/analytics-copilot")[github.com/rkesseku/analytics-copilot]]
+  #v(0.2em)
 ]
-#v(0.5em)
+#v(0.6em)
+#pad(x: 0.45in)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: true)
+  #align(center)[#text(weight: "bold", size: 9.6pt)[Abstract]]
+  #v(-0.2em)
+  Business users have far more data questions than analysts can answer, and a naive pipeline in which a language model writes SQL and the system runs it is both unsafe and unmeasured. This project builds a copilot that turns a plain-English question into SQL, validates it, runs it, charts the result and writes a short commentary. A parser-based validator built on sqlglot is the only path to the database. It accepts a single SELECT over four allow-listed tables and adds a row limit. A regression harness scores the copilot on a 25-question bank by execution accuracy and an LLM judge. I verified the safety layer and harness offline. All 108 tests pass, all 25 gold queries execute on the seeded demo database, and the validator rejected 7 of 7 unsafe or invalid inputs. A review for this brief found a way to bypass the table allow list through a CTE name, which is now fixed and tested. No accuracy figure for a live model exists yet, because that run needs an API key.
+  #v(0.3em)
+  #emph[Keywords:] text-to-SQL, retrieval-augmented generation, LLM evaluation, SQL safety, Databricks
+]
 ```
 
 ```{=typst}
-#glance[
-*At a glance* \
-*Problem:* Business users have far more data questions than analysts can answer. A naive "LLM writes SQL, run it" pipeline is unsafe, and nobody measures how accurate it is. \
-*What I built:* A copilot that turns a question in plain English into validated SQL, runs it, charts the result and writes a short commentary. A regression harness scores the copilot on a held-out query bank. \
-*Headline result:* I verified the safety layer and harness offline. All 104 tests pass, all 25 gold queries execute on the seeded demo database, and unsafe SQL (DROP, DELETE, UPDATE, tables not on the allow list) is rejected before it reaches the database. *There is no accuracy figure for a live LLM yet.* That run needs a model API key and has not been done. \
-*Stack:* Python, sqlglot, DuckDB, Databricks SQL adapter, Groq LLM client, Pydantic, matplotlib, pytest. \
-*Repo:* #link("https://github.com/rkesseku/analytics-copilot")[github.com/rkesseku/analytics-copilot]
+#keyresults[
+- 108 tests pass offline, and all 25 gold queries validate and execute on the seeded DuckDB demo database.
+- The validator blocked 7 of 7 unsafe or invalid inputs (DROP, DELETE, UPDATE, two off-list tables, a tableless query, stacked statements).
+- A CTE-name bypass of the allow list was found in review, fixed and covered by new tests.
+- No live-model accuracy yet. Stack: Python, sqlglot, DuckDB, Databricks SQL adapter, Groq client, Pydantic, pytest.
 ]
+```
+
+```{=typst}
+#set figure(placement: auto)
 ```
 
 # The problem
 
-Most organisations have many more data questions than analysts to answer them. "Text-to-SQL" tools promise to close that gap by letting anyone ask in plain English, but connecting a language model straight to a database creates two serious risks. The first is *safety*: a model (or a prompt injection attack [@greshake2023]) could emit a `DROP TABLE` or read a table it should not see. The second is *trust*. A query that runs is not always a query that is right. Without a measured accuracy number, nobody can tell whether a change to the model or prompt made things better or worse.
+Most organizations have many more data questions than analysts to answer them. Text-to-SQL tools promise to close that gap by letting anyone ask in plain English, but connecting a language model straight to a database creates two serious risks. The first is safety. A model, or a prompt injection attack [@greshake2023], could emit a `DROP TABLE` or read a table it should not see. The second is trust. A query that runs is not always a query that is right, and without a measured accuracy number nobody can tell whether a change to the model or prompt made things better or worse.
 
-This project is a small, complete reference for building such a tool responsibly. It answers a question end to end (SQL, result table, chart, written summary), places a validator between the model and the database, and ships the tooling needed to track accuracy over time. It runs on an in-memory DuckDB demo database by default, so anyone can try it without infrastructure.
-
-## What the user gets
-
-For a question such as "What are the top 3 product categories by revenue for delivered orders?", the CLI returns the generated SQL with the tables used, a confidence score and rationale, the result rows, an optional PNG chart (`--chart`), and a short summary with caveats, written for an executive reader. The README demo shows this output on the seeded data.
+This project is a small, complete reference for building such a tool responsibly. It answers a question end to end with SQL, a result table, a chart and a written summary. It places a validator between the model and the database, and it ships the tooling needed to track accuracy over time. It runs on an in-memory DuckDB demo database by default, so anyone can try it without infrastructure. For a question such as "What are the top 3 product categories by revenue for delivered orders?", the CLI returns the generated SQL with the tables used, a confidence score and rationale, the result rows, an optional PNG chart (`--chart`) and a short summary with caveats for an executive reader.
 
 # Approach
 
 ## Architecture
 
-![Architecture. The LLM proposes SQL, and the validator is the only path to the database.](figures/architecture.png){#fig-arch width=100%}
+The pipeline is a thin facade (`AnalyticsCopilot.ask`) over five replaceable parts (@fig-arch). The model, retriever and database each sit behind a `Protocol` (`LLMClient`, `SchemaRetriever`, `Backend`), so tests inject fakes and run with no network, and a different model, retriever or database can be swapped in without touching the rest. Following retrieval-augmented generation [@lewis2020rag], the retriever first finds the tables relevant to the question and formats their business descriptions for the prompt. The model then returns structured output (SQL, tables used, confidence and rationale), which Pydantic parses. sqlglot parses the SQL in the active backend's dialect and applies the checks described next. Only validated SQL reaches the backend. Finally, `viz.py` picks a chart type from the shape of the result, and a second model call writes the commentary.
 
-The pipeline is a thin facade (`AnalyticsCopilot.ask`) over five replaceable parts. The model, retriever and database each sit behind a `Protocol` (`LLMClient`, `SchemaRetriever`, `Backend`), so tests inject fakes and run with no network, and a different model, retriever or database can be swapped in without touching the rest.
-
-1. *Schema RAG.* Following retrieval-augmented generation [@lewis2020rag], the retriever finds the tables relevant to the question and formats their business descriptions for the prompt.
-2. *Text-to-SQL.* The model returns structured output (SQL, tables used, confidence, rationale), parsed with Pydantic.
-3. *Validate.* sqlglot parses the SQL in the active backend's dialect and applies three checks (below).
-4. *Execute.* Only validated SQL reaches the backend, with a row limit added if the query has none.
-5. *Present.* `viz.py` picks a chart type from the shape of the result, and a second model call writes the commentary.
-
-# Design decisions
+![Architecture. The model proposes SQL, and the validator is the only path to the database.](figures/architecture.png){#fig-arch width=95%}
 
 ## The validator is the trusted boundary
 
-Three layers run on every statement. First, sqlglot parses it, and invalid SQL is rejected. Second, the statement must be a `SELECT` at the top level, and any nested mutation node is rejected. Third, every referenced table is checked against an allow list (`customers`, `products`, `orders`, `order_items`), with CTE names treated as virtual tables. A `LIMIT 1000` is added when absent. I chose a parser-based check over regular expressions or prompt instructions because formatting tricks cannot get around a parsed syntax tree, and the check does not depend on the model behaving well.
+Three checks run on every statement. sqlglot first parses it, and invalid SQL is rejected. The statement must then be a single `SELECT` at the top level, and any nested mutation node is rejected. Finally, every referenced table is checked against an allow list (`customers`, `products`, `orders`, `order_items`). Names defined in a `WITH` clause are treated as virtual tables, but only when they are referenced without a schema or catalog qualifier. A `LIMIT 1000` is added when the query has none. I chose a parser-based check over regular expressions or prompt instructions because it judges the syntax tree the database would execute, not the surface text, and it does not depend on the model behaving well. @fig-val shows the validator on real inputs.
 
-![Validator behaviour on real inputs, produced by running `SQLValidator` for this brief.](figures/validator.png){#fig-val width=88%}
+![Validator outcomes on real inputs, produced by running `SQLValidator` for this brief. The last row is truncated. Its full text is `WITH tables AS (SELECT 1) SELECT * FROM information_schema.tables`, the bypass described in the text.](figures/validator.png){#fig-val width=88%}
 
-One quirk is worth stating plainly. The multi-statement example is blocked, but sqlglot reports it as "got BLOCK" rather than as an error about stacked statements. The decision (reject) is right, though the message is not especially friendly.
+Reviewing the validator for this brief turned up a real hole. The CTE check originally skipped any table whose name matched a CTE, so `WITH tables AS (...) SELECT * FROM information_schema.tables` read a system table, and a CTE named `admin_users` would have unlocked `main.admin_users` in the same way. The skip now applies only to unqualified names, both examples are rejected, and regression tests cover them. The episode is a reminder that a parser is only as strong as the rules applied to its tree. One smaller quirk remains. The stacked-statement example is blocked, but sqlglot reports it as "got BLOCK" rather than naming the second statement, so the decision is right and the message is unhelpful.
 
-## Hand-written schema metadata
+## Schema metadata and backends
 
-Table and column descriptions carry business meaning that introspection cannot supply (for example, `unit_price` on an order line is the price at time of order, not the current list price). The retriever matches keywords, with weights on table names, column names, example values and descriptions. The demo schema has four tables, and the retriever returns all four for every question I checked (the default `top_k` is 4). Retrieval is therefore in place but does no real selection yet. It will matter once the schema is large, which is why it sits behind a `SchemaRetriever` protocol, ready to be replaced by an embedding-based retriever.
+Hand-written table and column descriptions carry business meaning that introspection cannot supply. For example, `unit_price` on an order line is the price at the time of the order, not the current list price. The retriever matches keywords, with weights on table names, column names, example values and descriptions. The demo schema has four tables, and the retriever returns all four for every question I checked (the default `top_k` is 4), so retrieval is in place but does no real selection yet. It sits behind a protocol so that an embedding-based retriever can replace it once schemas grow.
 
-## Pluggable backends and structured outputs
-
-A small `Backend` protocol separates the pipeline from the engine. DuckDB is the default. A Databricks SQL Warehouse adapter (optional extra, `DATABRICKS_*` environment variables, Unity Catalog introspection via `information_schema`) is selected with `--backend databricks`. The validator parses in the backend's dialect. Both LLM calls use constrained, validated outputs, and the parser tolerates markdown fences.
-
-# Results and evaluation
+A small `Backend` protocol separates the pipeline from the engine. DuckDB is the default. A Databricks SQL Warehouse adapter (an optional extra configured through `DATABRICKS_*` environment variables, with Unity Catalog introspection through `information_schema`) is selected with `--backend databricks`. Both model calls use constrained, validated outputs, and the parser tolerates markdown fences.
 
 ## How accuracy is measured
 
-The harness (`python -m analytics_copilot.evals`) runs the copilot over a versioned query bank and scores two things. *Execution accuracy* compares the result set of the generated SQL with that of the gold SQL, ignoring row order and column names and using a numeric tolerance. A *commentary score* comes from an LLM judge [@zheng2023judge] that rates faithfulness, relevance and clarity from 1 to 5 against the actual result rows. The mean rating is normalised to the range 0 to 1. The harness writes JSON and Markdown reports and returns a nonzero exit code when accuracy falls below `--min-accuracy`, so it can gate CI.
+The harness (`python -m analytics_copilot.evals`) runs the copilot over a versioned query bank and scores two things. *Execution accuracy* compares the result rows of the generated SQL with those of the gold SQL. It ignores row order and column names and treats numbers as equal within a tolerance. A *commentary score* comes from an LLM judge [@zheng2023judge] that rates faithfulness, relevance and clarity from 1 to 5 against the actual result rows, and the mean rating is normalized to the range 0 to 1. The harness writes JSON and Markdown reports and returns a nonzero exit code when accuracy falls below `--min-accuracy`, so it can gate CI.
 
-::: {layout-ncol=2}
-![Query bank composition (25 questions, version 1).](figures/bank_composition.png){#fig-bank}
+# Results
 
-![`viz.py` on the gold query for monthly 2025 revenue (12 rows): a date column plus a numeric column gives a line chart.](figures/viz_line.png){#fig-viz}
-:::
-
-## What I verified offline
-
-I ran the following for this brief. None of it needs a model key.
+I ran every check in @tbl-results for this brief. None of them needs a model key.
 
 | Check | Result |
-|--------------------------------------------------|--------------------------------------------------|
-| Test suite (`python -m pytest -q`) | 104 passed |
+|:-------------------------------------------------|:-------------------------------------------------|
+| Test suite (`python -m pytest -q`) | 108 passed |
 | Query bank | 25 questions: revenue 11, simple 5, aggregation 4, time 4, join 1 |
-| Gold SQL on seeded demo DB (seed 42, anchor date 2026-05-22) | 25 of 25 execute |
+| Gold SQL on the seeded demo database (seed 42, anchor date 2026-05-22) | 25 of 25 pass the validator and execute |
 | Demo data size | 10 customers, 15 products, 120 orders, 296 order items |
-| Unsafe SQL (DROP, DELETE, UPDATE, off-list table, no table) | 7 of 7 blocked |
+| Unsafe or invalid SQL (DROP, DELETE, UPDATE, two off-list tables, no table, stacked statements) | 7 of 7 blocked |
+| CTE name shadowing a qualified table (found and fixed in this review) | 2 of 2 blocked |
 | Chart from a real result | line (12 monthly rows) and bar (top 3 categories) rendered |
 
-: Offline verification. {#tbl-results}
+: Offline verification. The test suite grew from 104 to 108 with the new validator tests and a test that runs every gold query through the validator and the demo database. {#tbl-results tbl-colwidths="[52,48]"}
 
-*Not measured:* execution accuracy and commentary score of a live model on the 25 questions. The README states that the harness is tested with stub LLM clients, and the CI job runs the live evaluation only if a `GROQ_API_KEY` secret is configured. I make no claim about how well any model does on the bank. The bank is also skewed (revenue questions are 11 of 25 and only one question focuses on joins), so a future score would say more about revenue queries than about joins.
+These checks show that the safety layer rejects the inputs it was designed to reject and that the evaluation machinery runs end to end. The seven blocked inputs include `SELECT 1`, which is harmless but references no table, so the count measures coverage of the validator's rules rather than seven distinct attacks. The checks do not show how accurate any model is. The README states that the harness is tested with stub model clients, and the CI job runs the live evaluation only if a `GROQ_API_KEY` secret is configured. I make no claim about how well any model does on the bank.
 
-# What this demonstrates
+::: {#fig-charts layout-ncol=2}
+![Monthly 2025 revenue (12 rows). A date column plus a numeric column gives a line chart.](figures/viz_line.png){#fig-viz}
 
-- *Putting safety first in LLM engineering.* The trust boundary is a SQL parser with concrete, demonstrated rejections. It does not rely on prompts.
-- *Measurement discipline.* A held-out query bank with gold SQL, result comparison that ignores row order, and an LLM judge, all built before any accuracy claim.
-- *Clean architecture.* Seams defined by protocols, structured outputs and a backend abstraction that already supports two engines.
-- *Testing.* There are 104 tests. The end-to-end pipeline tests use fake LLM clients, so CI needs no network or keys.
+![Top 3 product categories by delivered revenue. A category column plus a numeric column gives a bar chart.](figures/viz_bar.png){#fig-bar}
+
+Charts produced by `viz.py` from gold-query results on the demo database.
+:::
+
+The bank also limits what a future score could mean. Revenue questions are 11 of 25, and only one question focuses on joins, so a score would say more about revenue queries than about joins (@fig-bank). The bank and the text-to-SQL prompt were written together. The prompt tells the model to filter revenue to `orders.status = 'delivered'`, which 14 of the 25 gold queries rely on, so the bank is a regression suite for this prompt rather than a held-out benchmark. The scoring rules are also lenient in ways a reader should know. Columns are compared by position, row order is ignored even for top-N questions, numbers match within an absolute tolerance of 0.01, and the gold SQL does not receive the `LIMIT 1000` that generated SQL does.
+
+![Query bank composition (25 questions, version 1).](figures/bank_composition.png){#fig-bank width=55%}
+
+# What this means in practice
+
+The project shows a safety-first pattern for putting a language model in front of a database. The trust boundary is a SQL parser with concrete, demonstrated rejections, not a prompt instruction, and the review that found the CTE bypass shows why such a boundary needs adversarial tests of its own. The measurement tooling, a versioned bank with gold SQL, order-insensitive result comparison and an LLM judge, exists before any accuracy claim, so the first live score can be tracked from then on. The architecture keeps every external dependency behind a protocol, which is why the end-to-end pipeline tests run in CI with no network or keys.
 
 # Limitations and next steps
 
-- There is no recorded accuracy baseline from a live model. The first step is to run the harness with a model key and publish the report.
-- The Databricks adapter has unit tests against a fake connection only and has not been validated on a live workspace. Nothing is seeded there, and the model still sees the demo metadata.
-- Demo data is tiny and synthetic (10 customers), so results say little about scale or messy real schemas.
-- A schema with four tables does not exercise keyword retrieval. An embedding-based retriever is on the roadmap.
-- There is no self-correction loop. If generated SQL fails to execute, the error is not fed back to the model.
-- Token and latency accounting is not yet plumbed through the LLM client (the pipeline reports 0).
-- The validator restricts statement types and tables but does not limit query cost beyond the default row limit.
-- Only Groq is supported as a model provider. A Streamlit UI and more providers are listed as future work.
-
-![`viz.py` on the gold query for the top 3 product categories by delivered revenue: a category column plus a numeric column gives a bar chart.](figures/viz_bar.png){#fig-bar width=55%}
+- **No live accuracy.** There is no recorded baseline from a live model. The first step is to run the harness with a model key and publish the report.
+- **Validator gaps.** On Databricks the validator checks table names but not the catalog or schema qualifier. There is no allow list of functions, set operations such as `UNION` are rejected even when every branch is safe, and a `LIMIT` written by the model is kept as is rather than capped at 1,000. Query cost is not limited beyond the row limit.
+- **Database permissions.** The DuckDB connection is writable and leaves external file access on, so the validator is the only safeguard. A read-only connection would add a second layer.
+- **Databricks untested live.** The adapter has unit tests against a fake connection only. Nothing is seeded there, and the model still sees the demo metadata.
+- **Small, synthetic data.** Ten customers say little about scale or messy real schemas, and a four-table schema does not exercise retrieval.
+- **Missing features.** There is no self-correction loop, so a failed query is not fed back to the model. Token and latency accounting is not yet plumbed through (the pipeline reports 0), and Groq is the only supported provider.
 
 # How to run it
 
-```bash
-pip install -e ".[dev]"
-cp .env.example .env          # add GROQ_API_KEY for live use
-python -m pytest -q           # offline, no key needed
-python -m analytics_copilot.cli "Top 3 categories by revenue" --chart out.png
-python -m analytics_copilot.cli --interactive
-python -m analytics_copilot.evals --min-accuracy 0.8      # needs a key
-python -m analytics_copilot.evals --no-judge --limit 5    # quick run
-python docs/brief/make_figures.py                         # rebuild figures
-```
+After `pip install -e ".[dev]"`, copy `.env.example` to `.env` and add `GROQ_API_KEY` for live use. `python -m pytest -q` runs offline with no key. `python -m analytics_copilot.cli "Top 3 categories by revenue" --chart out.png` answers one question, and `--interactive` starts a session. `python -m analytics_copilot.evals --min-accuracy 0.8` runs the harness (it needs a key), and `--no-judge --limit 5` gives a quick run. `python docs/brief/make_figures.py` rebuilds the figures.
 
 # References {.unnumbered}
 

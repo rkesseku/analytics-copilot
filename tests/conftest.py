@@ -13,6 +13,7 @@ import importlib.util
 _REQUIRES: dict[str, tuple[str, ...]] = {
     "test_database.py": ("duckdb",),
     "test_executor.py": ("duckdb", "sqlglot"),
+    "test_gold_bank.py": ("duckdb", "sqlglot"),
     "test_pipeline.py": ("duckdb", "sqlglot"),
     "test_schema.py": ("duckdb",),
     "test_validator.py": ("sqlglot",),
