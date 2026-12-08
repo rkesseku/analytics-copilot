@@ -1,0 +1,13 @@
+{
+ "key": "2b0beb3b56e3298927ebf27853c6621492772552670c13e0a52e6bd9c3bd7c84",
+ "created": "2026-12-07T20:12:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.height_cm),1) FROM superhero s JOIN hero_power hp ON s.id = hp.superhero_id JOIN hero_power hp2 ON hp.power_id = hp2.power_id JOIN superhero s2 ON hp2.superhero_id = s2.id WHERE s2.superhero_name = '3-D Man' AND s.id <> s2.id AND s.height_cm IS NOT NULL\"}",
+  "prompt_tokens": 970,
+  "completion_tokens": 209,
+  "total_tokens": 1179,
+  "latency_ms": 4097.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

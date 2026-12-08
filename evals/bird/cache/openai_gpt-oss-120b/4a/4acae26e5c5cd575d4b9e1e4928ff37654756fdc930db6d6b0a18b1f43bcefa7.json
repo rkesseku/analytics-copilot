@@ -1,0 +1,13 @@
+{
+ "key": "4acae26e5c5cd575d4b9e1e4928ff37654756fdc930db6d6b0a18b1f43bcefa7",
+ "created": "2026-12-06T01:06:27Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH owners AS (SELECT a.account_id FROM account a JOIN client c ON a.account_id = c.client_id WHERE c.birth_date < '1950-01-01') SELECT ROUND(AVG(cnt), 2) FROM (SELECT o.account_id, COUNT(l.loan_id) AS cnt FROM owners o LEFT JOIN loan l ON o.account_id = l.account_id GROUP BY o.account_id)\"}",
+  "prompt_tokens": 793,
+  "completion_tokens": 367,
+  "total_tokens": 1160,
+  "latency_ms": 9775.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

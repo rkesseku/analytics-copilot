@@ -1,0 +1,13 @@
+{
+ "key": "57334f07eda491a969a8fb34582e7f9abaea8a17aa7dba9f5f0cc74cb3d32499",
+ "created": "2026-12-05T07:10:19Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT SUM(t.amount) AS net_interest FROM trans t JOIN account a ON t.account_id = a.account_id JOIN disp d ON a.account_id = d.account_id WHERE d.client_id = 2823 AND t.date BETWEEN '1998-01-01' AND '1998-12-31' AND (t.operation = 'UROK' OR t.operation LIKE '%SANCTION%')\"}",
+  "prompt_tokens": 1831,
+  "completion_tokens": 166,
+  "total_tokens": 1997,
+  "latency_ms": 1490.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

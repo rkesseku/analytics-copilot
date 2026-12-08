@@ -1,0 +1,13 @@
+{
+ "key": "1c7d9d6159860b4b15ee3a903d834524b5295ca520708af11635284964af36bd",
+ "created": "2026-12-07T00:50:04Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH monthly_counts AS (\\n  SELECT strftime('%m', pl.CreationDate) AS month,\\n         COUNT(DISTINCT pl.PostId) AS cnt\\n  FROM postLinks pl\\n  JOIN posts p ON p.Id = pl.PostId\\n  WHERE pl.CreationDate >= '2010-01-01' AND pl.CreationDate < '2011-01-01'\\n    AND p.AnswerCount <= 2\\n  GROUP BY month\\n)\\nSELECT ROUND(COALESCE(SUM(cnt),0) * 1.0 / 12, 2) AS average_posts_per_month\\nFROM (\\n  SELECT month, cnt FROM monthly_counts\\n  UNION ALL\\n  SELECT printf('%02d', m) AS month, 0 AS cnt\\n  FROM generate_series(1,12) AS m\\n)\"], \"description\":\"Query computes average of monthly counts\"}",
+  "prompt_tokens": 2620,
+  "completion_tokens": 349,
+  "total_tokens": 2969,
+  "latency_ms": 1147.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

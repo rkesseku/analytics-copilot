@@ -1,0 +1,13 @@
+{
+ "key": "550d20bf355132fcb974cfc6701124599d4de196d87e2328f7f320c41976901a",
+ "created": "2026-12-07T18:03:40Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.driverRef, d.nationality, d.dob FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON q.driverId = d.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q2 IS NOT NULL AND (q.q3 IS NULL OR q.q3 = '')\"}",
+  "prompt_tokens": 3054,
+  "completion_tokens": 247,
+  "total_tokens": 3301,
+  "latency_ms": 4502.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

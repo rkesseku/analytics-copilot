@@ -1,0 +1,13 @@
+{
+ "key": "e69e48c7c33b54c41f5c81143c148c2b7a9281118f8e5fc052b24097b1b3216a",
+ "created": "2026-12-07T20:20:37Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT NULL\"}",
+  "prompt_tokens": 933,
+  "completion_tokens": 157,
+  "total_tokens": 1090,
+  "latency_ms": 22040.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

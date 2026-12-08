@@ -1,0 +1,13 @@
+{
+ "key": "8910fc48458b5e1fe6ef3eca068c52a97f155a306ec3420ed739fa9be17f472a",
+ "created": "2026-12-08T05:52:15Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.weight_kg), 2) AS average_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg IS NOT NULL AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id)\"}",
+  "prompt_tokens": 1300,
+  "completion_tokens": 140,
+  "total_tokens": 1440,
+  "latency_ms": 747.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

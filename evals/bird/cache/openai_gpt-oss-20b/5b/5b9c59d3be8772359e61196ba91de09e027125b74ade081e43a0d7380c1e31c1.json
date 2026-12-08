@@ -1,0 +1,13 @@
+{
+ "key": "5b9c59d3be8772359e61196ba91de09e027125b74ade081e43a0d7380c1e31c1",
+ "created": "2026-12-05T03:40:38Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT AVG(HCT) FROM Laboratory WHERE Date LIKE '1991-%' AND U-PRO LIKE '%300%' AND U-PRO NOT LIKE '%<30%' AND U-PRO NOT LIKE '%trace%' AND HCT IS NOT NULL\"}",
+  "prompt_tokens": 1755,
+  "completion_tokens": 294,
+  "total_tokens": 2049,
+  "latency_ms": 10288.3,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "b4d601e31c5005c916ac7e61c245e010119452cc3fc65f5031ed76da24517cd7",
+ "created": "2026-12-05T03:47:09Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(100.0 * SUM(CASE WHEN Tags LIKE '%<r>%' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts WHERE OwnerUserId = -1\"}",
+  "prompt_tokens": 1526,
+  "completion_tokens": 217,
+  "total_tokens": 1743,
+  "latency_ms": 4630.1,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

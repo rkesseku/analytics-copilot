@@ -1,0 +1,582 @@
+{
+  "models": {
+    "openai/gpt-oss-120b": {
+      "n_questions": 120,
+      "configs": {
+        "full_schema": {
+          "correct": 35,
+          "ex": 0.2916666666666667,
+          "ex_lo": 0.20833333333333334,
+          "ex_hi": 0.375,
+          "ex_if_extra_columns_allowed": 0.30833333333333335,
+          "first_outcomes": {
+            "wrong_result": 77,
+            "correct": 35,
+            "no_sql": 4,
+            "timeout": 3,
+            "blocked": 1
+          },
+          "final_outcomes": {
+            "wrong_result": 77,
+            "correct": 35,
+            "no_sql": 4,
+            "timeout": 3,
+            "blocked": 1
+          },
+          "first_block_reasons": {
+            "non_select:union": 1
+          },
+          "llm_calls_mean": 1.0,
+          "extra_calls_mean": 0.0,
+          "share_retried": 0.0,
+          "retries_repaired": 0,
+          "retried": 0,
+          "prompt_tokens_mean": 2451.4083333333333,
+          "completion_tokens_mean": 269.15,
+          "total_tokens_mean": 2720.5583333333334,
+          "latency_ms_mean": 11295.585833333329,
+          "latency_ms_median": 3861.6,
+          "schema_tables_mean": 6.75
+        },
+        "retrieved": {
+          "correct": 29,
+          "ex": 0.24166666666666667,
+          "ex_lo": 0.16666666666666666,
+          "ex_hi": 0.31666666666666665,
+          "ex_if_extra_columns_allowed": 0.25833333333333336,
+          "first_outcomes": {
+            "wrong_result": 72,
+            "correct": 29,
+            "no_sql": 5,
+            "exec_error": 6,
+            "blocked": 8
+          },
+          "final_outcomes": {
+            "wrong_result": 72,
+            "correct": 29,
+            "no_sql": 5,
+            "exec_error": 6,
+            "blocked": 8
+          },
+          "first_block_reasons": {
+            "no_table": 3,
+            "non_select:union": 2,
+            "parse_error": 1,
+            "disallowed_table": 2
+          },
+          "llm_calls_mean": 1.0,
+          "extra_calls_mean": 0.0,
+          "share_retried": 0.0,
+          "retries_repaired": 0,
+          "retried": 0,
+          "prompt_tokens_mean": 1739.1666666666667,
+          "completion_tokens_mean": 249.11666666666667,
+          "total_tokens_mean": 1988.2833333333333,
+          "latency_ms_mean": 11133.977499999999,
+          "latency_ms_median": 3659.9,
+          "schema_tables_mean": 3.0,
+          "retrieval_recall_all_gold_tables": 0.625,
+          "share_schema_narrowed": 0.725
+        },
+        "self_correct": {
+          "correct": 30,
+          "ex": 0.25,
+          "ex_lo": 0.175,
+          "ex_hi": 0.3333333333333333,
+          "ex_if_extra_columns_allowed": 0.26666666666666666,
+          "first_outcomes": {
+            "wrong_result": 72,
+            "correct": 29,
+            "no_sql": 5,
+            "exec_error": 6,
+            "blocked": 8
+          },
+          "final_outcomes": {
+            "wrong_result": 84,
+            "correct": 30,
+            "exec_error": 4,
+            "blocked": 2
+          },
+          "first_block_reasons": {
+            "no_table": 3,
+            "non_select:union": 2,
+            "parse_error": 1,
+            "disallowed_table": 2
+          },
+          "llm_calls_mean": 1.225,
+          "extra_calls_mean": 0.225,
+          "share_retried": 0.15833333333333333,
+          "retries_repaired": 1,
+          "retried": 19,
+          "prompt_tokens_mean": 2053.241666666667,
+          "completion_tokens_mean": 315.31666666666666,
+          "total_tokens_mean": 2368.5583333333334,
+          "latency_ms_mean": 13072.213333333326,
+          "latency_ms_median": 4195.7,
+          "schema_tables_mean": 3.0,
+          "retrieval_recall_all_gold_tables": 0.625,
+          "share_schema_narrowed": 0.725
+        }
+      },
+      "paired": {
+        "retrieved_vs_full": {
+          "diff": -0.05,
+          "lo": -0.10833333333333334,
+          "hi": 0.0,
+          "p_boot": 0.0994,
+          "b_wins": 3,
+          "a_wins": 9,
+          "n": 120
+        },
+        "self_correct_vs_retrieved": {
+          "diff": 0.008333333333333333,
+          "lo": 0.0,
+          "hi": 0.025,
+          "p_boot": 0.7334,
+          "b_wins": 1,
+          "a_wins": 0,
+          "n": 120
+        },
+        "self_correct_vs_full": {
+          "diff": -0.041666666666666664,
+          "lo": -0.1,
+          "hi": 0.016666666666666666,
+          "p_boot": 0.2072,
+          "b_wins": 4,
+          "a_wins": 9,
+          "n": 120
+        }
+      },
+      "by_difficulty": {
+        "challenging": {
+          "n": 116,
+          "full_schema": 0.27586206896551724,
+          "retrieved": 0.22413793103448276,
+          "self_correct": 0.23275862068965517
+        },
+        "moderate": {
+          "n": 3,
+          "full_schema": 0.6666666666666666,
+          "retrieved": 0.6666666666666666,
+          "self_correct": 0.6666666666666666
+        },
+        "simple": {
+          "n": 1,
+          "full_schema": 1.0,
+          "retrieved": 1.0,
+          "self_correct": 1.0
+        }
+      },
+      "by_database": {
+        "california_schools": {
+          "n": 12,
+          "full_schema": 0.08333333333333333,
+          "retrieved": 0.08333333333333333,
+          "self_correct": 0.08333333333333333
+        },
+        "card_games": {
+          "n": 17,
+          "full_schema": 0.47058823529411764,
+          "retrieved": 0.47058823529411764,
+          "self_correct": 0.47058823529411764
+        },
+        "codebase_community": {
+          "n": 7,
+          "full_schema": 0.14285714285714285,
+          "retrieved": 0.14285714285714285,
+          "self_correct": 0.14285714285714285
+        },
+        "debit_card_specializing": {
+          "n": 3,
+          "full_schema": 0.0,
+          "retrieved": 0.0,
+          "self_correct": 0.0
+        },
+        "european_football_2": {
+          "n": 7,
+          "full_schema": 0.42857142857142855,
+          "retrieved": 0.14285714285714285,
+          "self_correct": 0.14285714285714285
+        },
+        "financial": {
+          "n": 11,
+          "full_schema": 0.45454545454545453,
+          "retrieved": 0.09090909090909091,
+          "self_correct": 0.09090909090909091
+        },
+        "formula_1": {
+          "n": 13,
+          "full_schema": 0.07692307692307693,
+          "retrieved": 0.07692307692307693,
+          "self_correct": 0.07692307692307693
+        },
+        "student_club": {
+          "n": 9,
+          "full_schema": 0.5555555555555556,
+          "retrieved": 0.4444444444444444,
+          "self_correct": 0.4444444444444444
+        },
+        "superhero": {
+          "n": 12,
+          "full_schema": 0.08333333333333333,
+          "retrieved": 0.08333333333333333,
+          "self_correct": 0.08333333333333333
+        },
+        "thrombosis_prediction": {
+          "n": 21,
+          "full_schema": 0.3333333333333333,
+          "retrieved": 0.3333333333333333,
+          "self_correct": 0.38095238095238093
+        },
+        "toxicology": {
+          "n": 8,
+          "full_schema": 0.375,
+          "retrieved": 0.5,
+          "self_correct": 0.5
+        }
+      },
+      "by_retrieval_recall": {
+        "all_gold_tables_retrieved": {
+          "n": 75,
+          "full_schema": 0.32,
+          "retrieved": 0.32,
+          "self_correct": 0.3333333333333333
+        },
+        "gold_table_missed": {
+          "n": 45,
+          "full_schema": 0.24444444444444444,
+          "retrieved": 0.1111111111111111,
+          "self_correct": 0.1111111111111111
+        }
+      },
+      "retry_transitions": [
+        {
+          "first": "blocked",
+          "final": "blocked",
+          "count": 2
+        },
+        {
+          "first": "blocked",
+          "final": "wrong_result",
+          "count": 6
+        },
+        {
+          "first": "exec_error",
+          "final": "exec_error",
+          "count": 4
+        },
+        {
+          "first": "exec_error",
+          "final": "wrong_result",
+          "count": 2
+        },
+        {
+          "first": "no_sql",
+          "final": "correct",
+          "count": 1
+        },
+        {
+          "first": "no_sql",
+          "final": "wrong_result",
+          "count": 4
+        }
+      ]
+    },
+    "openai/gpt-oss-20b": {
+      "n_questions": 28,
+      "configs": {
+        "full_schema": {
+          "correct": 9,
+          "ex": 0.32142857142857145,
+          "ex_lo": 0.14285714285714285,
+          "ex_hi": 0.5,
+          "ex_if_extra_columns_allowed": 0.32142857142857145,
+          "first_outcomes": {
+            "correct": 9,
+            "wrong_result": 17,
+            "exec_error": 2
+          },
+          "final_outcomes": {
+            "correct": 9,
+            "wrong_result": 17,
+            "exec_error": 2
+          },
+          "first_block_reasons": {},
+          "llm_calls_mean": 1.0,
+          "extra_calls_mean": 0.0,
+          "share_retried": 0.0,
+          "retries_repaired": 0,
+          "retried": 0,
+          "prompt_tokens_mean": 2175.8928571428573,
+          "completion_tokens_mean": 212.46428571428572,
+          "total_tokens_mean": 2388.3571428571427,
+          "latency_ms_mean": 11671.489285714288,
+          "latency_ms_median": 8662.3,
+          "schema_tables_mean": 6.785714285714286
+        },
+        "retrieved": {
+          "correct": 4,
+          "ex": 0.14285714285714285,
+          "ex_lo": 0.03571428571428571,
+          "ex_hi": 0.2857142857142857,
+          "ex_if_extra_columns_allowed": 0.14285714285714285,
+          "first_outcomes": {
+            "correct": 4,
+            "wrong_result": 17,
+            "exec_error": 5,
+            "blocked": 2
+          },
+          "final_outcomes": {
+            "correct": 4,
+            "wrong_result": 17,
+            "exec_error": 5,
+            "blocked": 2
+          },
+          "first_block_reasons": {
+            "non_select:union": 1,
+            "disallowed_table": 1
+          },
+          "llm_calls_mean": 1.0,
+          "extra_calls_mean": 0.0,
+          "share_retried": 0.0,
+          "retries_repaired": 0,
+          "retried": 0,
+          "prompt_tokens_mean": 1471.0714285714287,
+          "completion_tokens_mean": 246.28571428571428,
+          "total_tokens_mean": 1717.357142857143,
+          "latency_ms_mean": 8679.978571428572,
+          "latency_ms_median": 6742.1,
+          "schema_tables_mean": 3.0,
+          "retrieval_recall_all_gold_tables": 0.5714285714285714,
+          "share_schema_narrowed": 0.6785714285714286
+        },
+        "self_correct": {
+          "correct": 6,
+          "ex": 0.21428571428571427,
+          "ex_lo": 0.07142857142857142,
+          "ex_hi": 0.39285714285714285,
+          "ex_if_extra_columns_allowed": 0.21428571428571427,
+          "first_outcomes": {
+            "correct": 4,
+            "wrong_result": 17,
+            "exec_error": 5,
+            "blocked": 2
+          },
+          "final_outcomes": {
+            "correct": 6,
+            "wrong_result": 21,
+            "exec_error": 1
+          },
+          "first_block_reasons": {
+            "non_select:union": 1,
+            "disallowed_table": 1
+          },
+          "llm_calls_mean": 1.2857142857142858,
+          "extra_calls_mean": 0.2857142857142857,
+          "share_retried": 0.25,
+          "retries_repaired": 2,
+          "retried": 7,
+          "prompt_tokens_mean": 1860.142857142857,
+          "completion_tokens_mean": 330.0357142857143,
+          "total_tokens_mean": 2190.1785714285716,
+          "latency_ms_mean": 10939.378571428573,
+          "latency_ms_median": 6742.1,
+          "schema_tables_mean": 3.0,
+          "retrieval_recall_all_gold_tables": 0.5714285714285714,
+          "share_schema_narrowed": 0.6785714285714286
+        }
+      },
+      "paired": {
+        "retrieved_vs_full": {
+          "diff": -0.17857142857142858,
+          "lo": -0.32142857142857145,
+          "hi": -0.03571428571428571,
+          "p_boot": 0.0074,
+          "b_wins": 0,
+          "a_wins": 5,
+          "n": 28
+        },
+        "self_correct_vs_retrieved": {
+          "diff": 0.07142857142857142,
+          "lo": 0.0,
+          "hi": 0.17857142857142858,
+          "p_boot": 0.248,
+          "b_wins": 2,
+          "a_wins": 0,
+          "n": 28
+        },
+        "self_correct_vs_full": {
+          "diff": -0.10714285714285714,
+          "lo": -0.2857142857142857,
+          "hi": 0.07142857142857142,
+          "p_boot": 0.3208,
+          "b_wins": 2,
+          "a_wins": 5,
+          "n": 28
+        }
+      },
+      "by_difficulty": {
+        "challenging": {
+          "n": 28,
+          "full_schema": 0.32142857142857145,
+          "retrieved": 0.14285714285714285,
+          "self_correct": 0.21428571428571427
+        }
+      },
+      "by_database": {
+        "california_schools": {
+          "n": 3,
+          "full_schema": 0.3333333333333333,
+          "retrieved": 0.3333333333333333,
+          "self_correct": 0.3333333333333333
+        },
+        "card_games": {
+          "n": 2,
+          "full_schema": 0.5,
+          "retrieved": 0.0,
+          "self_correct": 0.0
+        },
+        "codebase_community": {
+          "n": 1,
+          "full_schema": 1.0,
+          "retrieved": 1.0,
+          "self_correct": 1.0
+        },
+        "debit_card_specializing": {
+          "n": 1,
+          "full_schema": 0.0,
+          "retrieved": 0.0,
+          "self_correct": 0.0
+        },
+        "financial": {
+          "n": 4,
+          "full_schema": 0.5,
+          "retrieved": 0.0,
+          "self_correct": 0.0
+        },
+        "formula_1": {
+          "n": 5,
+          "full_schema": 0.2,
+          "retrieved": 0.0,
+          "self_correct": 0.0
+        },
+        "student_club": {
+          "n": 2,
+          "full_schema": 0.5,
+          "retrieved": 0.5,
+          "self_correct": 0.5
+        },
+        "superhero": {
+          "n": 1,
+          "full_schema": 1.0,
+          "retrieved": 1.0,
+          "self_correct": 1.0
+        },
+        "thrombosis_prediction": {
+          "n": 6,
+          "full_schema": 0.0,
+          "retrieved": 0.0,
+          "self_correct": 0.3333333333333333
+        },
+        "toxicology": {
+          "n": 3,
+          "full_schema": 0.3333333333333333,
+          "retrieved": 0.0,
+          "self_correct": 0.0
+        }
+      },
+      "by_retrieval_recall": {
+        "all_gold_tables_retrieved": {
+          "n": 16,
+          "full_schema": 0.1875,
+          "retrieved": 0.125,
+          "self_correct": 0.25
+        },
+        "gold_table_missed": {
+          "n": 12,
+          "full_schema": 0.5,
+          "retrieved": 0.16666666666666666,
+          "self_correct": 0.16666666666666666
+        }
+      },
+      "retry_transitions": [
+        {
+          "first": "blocked",
+          "final": "wrong_result",
+          "count": 2
+        },
+        {
+          "first": "exec_error",
+          "final": "correct",
+          "count": 2
+        },
+        {
+          "first": "exec_error",
+          "final": "exec_error",
+          "count": 1
+        },
+        {
+          "first": "exec_error",
+          "final": "wrong_result",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "cross_model": {
+    "full_schema": {
+      "a": "openai/gpt-oss-120b",
+      "b": "openai/gpt-oss-20b",
+      "diff": -0.10714285714285714,
+      "lo": -0.25,
+      "hi": 0.0,
+      "p_boot": 0.0888,
+      "b_wins": 0,
+      "a_wins": 3,
+      "n": 28
+    },
+    "retrieved": {
+      "a": "openai/gpt-oss-120b",
+      "b": "openai/gpt-oss-20b",
+      "diff": -0.17857142857142858,
+      "lo": -0.32142857142857145,
+      "hi": -0.03571428571428571,
+      "p_boot": 0.0062,
+      "b_wins": 0,
+      "a_wins": 5,
+      "n": 28
+    },
+    "self_correct": {
+      "a": "openai/gpt-oss-120b",
+      "b": "openai/gpt-oss-20b",
+      "diff": -0.14285714285714285,
+      "lo": -0.2857142857142857,
+      "hi": -0.03571428571428571,
+      "p_boot": 0.026,
+      "b_wins": 0,
+      "a_wins": 4,
+      "n": 28
+    }
+  },
+  "error_taxonomy": {
+    "n_labelled": 25,
+    "counts": {
+      "schema_linking": 11,
+      "wrong_join": 2,
+      "wrong_filter": 8,
+      "wrong_aggregation": 2,
+      "output_shape": 1,
+      "other": 1
+    },
+    "by_model": {
+      "openai/gpt-oss-120b": {
+        "schema_linking": 11,
+        "wrong_filter": 8,
+        "other": 1,
+        "wrong_aggregation": 2,
+        "output_shape": 1,
+        "wrong_join": 2
+      }
+    }
+  }
+}

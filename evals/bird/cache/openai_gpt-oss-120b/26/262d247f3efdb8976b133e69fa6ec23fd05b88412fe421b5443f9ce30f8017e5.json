@@ -1,0 +1,13 @@
+{
+ "key": "262d247f3efdb8976b133e69fa6ec23fd05b88412fe421b5443f9ce30f8017e5",
+ "created": "2026-12-07T05:26:05Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT a.molecule_id, CASE m.label WHEN '+' THEN 'YES' ELSE 'NO' END AS carcinogenic, COUNT(b.bond_id) AS multiple_bond_count FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id LEFT JOIN bond b ON b.molecule_id = a.molecule_id AND b.bond_type = '=' WHERE a.atom_id = 'TR041_10' GROUP BY a.molecule_id, m.label\"}",
+  "prompt_tokens": 756,
+  "completion_tokens": 174,
+  "total_tokens": 930,
+  "latency_ms": 18947.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

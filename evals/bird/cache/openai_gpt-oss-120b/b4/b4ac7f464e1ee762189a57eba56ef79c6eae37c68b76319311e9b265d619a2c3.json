@@ -1,0 +1,13 @@
+{
+ "key": "b4ac7f464e1ee762189a57eba56ef79c6eae37c68b76319311e9b265d619a2c3",
+ "created": "2026-12-06T19:37:49Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH post_counts AS ( SELECT OwnerUserId AS UserId, COUNT(*) AS post_cnt FROM posts WHERE strftime('%Y', CreaionDate)='2012' GROUP BY OwnerUserId ), vote_counts AS ( SELECT UserId, COUNT(*) AS up_votes FROM votes WHERE VoteTypeId=2 GROUP BY UserId ) SELECT ROUND(AVG(COALESCE(vc.up_votes,0)),2) AS avg_up_votes, ROUND(AVG(u.Age),2) AS avg_age FROM post_counts pc JOIN users u ON u.Id = pc.UserId LEFT JOIN vote_counts vc ON vc.UserId = u.Id WHERE pc.post_cnt > 10\"}",
+  "prompt_tokens": 2633,
+  "completion_tokens": 835,
+  "total_tokens": 3468,
+  "latency_ms": 3696.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

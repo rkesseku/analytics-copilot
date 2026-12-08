@@ -1,0 +1,13 @@
+{
+ "key": "4b7b47fec7e19e185cb9142dec00eee8bad0404d9faab443959c9025c4d2585f",
+ "created": "2026-12-07T22:14:59Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT language, COUNT(*) AS count FROM foreign_data GROUP BY language HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM foreign_data GROUP BY language))\"}",
+  "prompt_tokens": 3571,
+  "completion_tokens": 168,
+  "total_tokens": 3739,
+  "latency_ms": 2976.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

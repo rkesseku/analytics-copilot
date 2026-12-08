@@ -1,0 +1,13 @@
+{
+ "key": "3da36e612f987a08b68db92e42eea31057b33f22988d0d402a525884200e3541",
+ "created": "2026-12-07T12:23:05Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.weight_kg)) FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id JOIN hero_power hp ON s.id = hp.hero_id JOIN superpower sp ON hp.power_id = sp.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND sp.power_name = 'Flight' AND s.weight_kg IS NOT NULL\"}",
+  "prompt_tokens": 1324,
+  "completion_tokens": 252,
+  "total_tokens": 1576,
+  "latency_ms": 10925.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "1eecbb63b77fc6970dbec1d98ef5dbe345399f0565a196d229544a493001fb0d",
+ "created": "2026-12-06T19:03:16Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH split AS ( SELECT b.bond_id, b.molecule_id, b.bond_type, substr(b.bond_id, length(b.molecule_id)+2) AS rest FROM bond b ) , atoms AS ( SELECT s.bond_id, s.bond_type, a1.element AS elem1, a2.element AS elem2 FROM split s JOIN atom a1 ON a1.atom_id = s.molecule_id || '_' || substr(s.rest, 1, instr(s.rest,'_')-1) JOIN atom a2 ON a2.atom_id = s.molecule_id || '_' || substr(s.rest, instr(s.rest,'_')+1) ) SELECT a.bond_type, COUNT(*) AS count FROM atoms a JOIN molecule m ON m.molecule_id = (SELECT molecule_id FROM bond WHERE bond_id = a.bond_id) WHERE m.label = '+' AND a.elem1 = 'c' AND a.elem2 = 'c' GROUP BY a.bond_type\"}",
+  "prompt_tokens": 585,
+  "completion_tokens": 463,
+  "total_tokens": 1048,
+  "latency_ms": 11507.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

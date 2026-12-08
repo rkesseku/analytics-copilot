@@ -1,0 +1,13 @@
+{
+ "key": "c2a9b30f32907840380b07eb9ea77a05bf05009fb755d69e823af78f19e34d90",
+ "created": "2026-12-06T21:19:38Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.forename || ' ' || d.surname AS full_name, MIN(lt.milliseconds) AS shortest_lap_ms FROM drivers d JOIN lapTimes lt ON d.driverId = lt.driverId GROUP BY d.driverId ORDER BY shortest_lap_ms ASC LIMIT 20\"}",
+  "prompt_tokens": 908,
+  "completion_tokens": 119,
+  "total_tokens": 1027,
+  "latency_ms": 1544.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

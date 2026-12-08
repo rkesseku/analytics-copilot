@@ -1,0 +1,13 @@
+{
+ "key": "25de08a7928915c9e28f4fa4c473492a5019a36a1c8c7c8570a83a2e30503e40",
+ "created": "2026-12-07T08:41:14Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT p.ID, CAST((julianday('2026-10-09') - julianday(p.Birthday))/365.25 AS INTEGER) AS age FROM Patient p WHERE (SELECT COUNT(*) FROM Laboratory l WHERE l.ID = p.ID AND l.HCT >= 52) >= 2\"}",
+  "prompt_tokens": 1651,
+  "completion_tokens": 148,
+  "total_tokens": 1799,
+  "latency_ms": 55579.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

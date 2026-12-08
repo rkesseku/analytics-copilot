@@ -1,0 +1,13 @@
+{
+ "key": "5656143b7978b9981ff3ea15b776c2cc7a8c5a71b3656c60aec42c0e4190aaa9",
+ "created": "2026-12-06T01:41:45Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT CASE WHEN total = 0 THEN 0 ELSE round(100.0 * marvel_count / total, 2) END AS percentage FROM (SELECT COUNT(*) AS total FROM superhero WHERE height_cm BETWEEN 150 AND 180) CROSS JOIN (SELECT COUNT(*) AS marvel_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180 AND p.publisher_name = 'Marvel Comics')\"}",
+  "prompt_tokens": 1261,
+  "completion_tokens": 166,
+  "total_tokens": 1427,
+  "latency_ms": 15219.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "fa7c2f99a1cde1b5e5723852590449db9fb051a69a23d29272f9f4b18fa85d18",
+ "created": "2026-12-05T08:27:03Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.name, SUM(cs.points) AS career_points, c.url FROM constructors c JOIN constructorStandings cs ON c.constructorId = cs.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url HAVING 1=1 ORDER BY career_points DESC, c.name ASC LIMIT 1000\"}",
+  "prompt_tokens": 3046,
+  "completion_tokens": 148,
+  "total_tokens": 3194,
+  "latency_ms": 665.5,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

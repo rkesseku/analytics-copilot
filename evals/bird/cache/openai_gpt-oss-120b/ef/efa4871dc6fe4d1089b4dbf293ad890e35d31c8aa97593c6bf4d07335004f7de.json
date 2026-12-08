@@ -1,0 +1,13 @@
+{
+ "key": "efa4871dc6fe4d1089b4dbf293ad890e35d31c8aa97593c6bf4d07335004f7de",
+ "created": "2026-12-06T05:29:57Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.forename, d.surname, d.url, d.dob, COUNT(q.q3) AS q3_count FROM drivers d JOIN qualifying q ON d.driverId = q.driverId WHERE d.nationality = 'German' AND d.dob BETWEEN '1971-01-01' AND '1985-12-31' AND q.q3 IS NOT NULL GROUP BY d.driverId ORDER BY q3_count DESC, d.dob ASC\"}",
+  "prompt_tokens": 3084,
+  "completion_tokens": 194,
+  "total_tokens": 3278,
+  "latency_ms": 31976.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

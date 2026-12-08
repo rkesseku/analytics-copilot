@@ -1,0 +1,13 @@
+{
+ "key": "ab293c8afbc07e4166d614c42035970fd56521160be95a9fbf3196a54654e0e1",
+ "created": "2026-12-07T14:37:40Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(weight_kg)) FROM superhero WHERE weight_kg IS NOT NULL AND id IN (SELECT id FROM superhero_strength WHERE strength = (SELECT strength FROM superhero_strength WHERE superhero_id = (SELECT id FROM superhero WHERE superhero_name = 'Hulk')) )\"}",
+  "prompt_tokens": 863,
+  "completion_tokens": 89,
+  "total_tokens": 952,
+  "latency_ms": 602.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

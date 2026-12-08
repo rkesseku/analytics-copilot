@@ -1,0 +1,13 @@
+{
+ "key": "a44ccc7ed3945be70802d003314e3b1ffee9a2b9470e35a25f5e9f632a518d34",
+ "created": "2026-12-07T06:04:20Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT 1\"}",
+  "prompt_tokens": 937,
+  "completion_tokens": 42,
+  "total_tokens": 979,
+  "latency_ms": 3977.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

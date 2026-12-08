@@ -1,0 +1,13 @@
+{
+ "key": "018ef527823f933048331ff1d56fb510abed68c8aa27b47d47f9111679ba24f3",
+ "created": "2026-12-08T04:43:16Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ta.`buildUpPlayDribblingClass` FROM `Match` m JOIN `Country` c ON m.`country_id` = c.`id` JOIN `Team` t ON (t.`team_api_id` = m.`home_team_api_id` OR t.`team_api_id` = m.`away_team_api_id`) JOIN `Team_Attributes` ta ON ta.`team_api_id` = t.`team_api_id` WHERE c.`name` = 'England' AND t.`team_short_name` = 'POR' AND date(m.`date`) = date('2015-09-10') AND date(ta.`date`) = date('2015-09-10')\"}",
+  "prompt_tokens": 4822,
+  "completion_tokens": 315,
+  "total_tokens": 5137,
+  "latency_ms": 1511.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

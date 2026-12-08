@@ -1,0 +1,13 @@
+{
+ "key": "847cfbe3ba7e4f8efa9b346adf3966ba520b5621470c840f4e90e5676d626e44",
+ "created": "2026-12-07T07:52:02Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH banned_counts AS (SELECT format, COUNT(*) AS cnt FROM legalities WHERE status = 'Banned' GROUP BY format), top_format AS (SELECT format FROM banned_counts ORDER BY cnt DESC LIMIT 1) SELECT lc.format, c.name FROM legalities lc JOIN cards c ON lc.uuid = c.uuid JOIN top_format tf ON lc.format = tf.format WHERE lc.status = 'Banned' GROUP BY lc.format, c.name\"}",
+  "prompt_tokens": 2963,
+  "completion_tokens": 201,
+  "total_tokens": 3164,
+  "latency_ms": 4195.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

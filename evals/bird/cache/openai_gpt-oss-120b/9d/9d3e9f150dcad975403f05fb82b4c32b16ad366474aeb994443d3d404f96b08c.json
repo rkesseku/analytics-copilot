@@ -1,0 +1,13 @@
+{
+ "key": "9d3e9f150dcad975403f05fb82b4c32b16ad366474aeb994443d3d404f96b08c",
+ "created": "2026-12-06T23:51:42Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT t.CustomerID) FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID WHERE c.Segment = 'SME' AND t.Date >= '2013-02-01' AND t.Date <= '2013-02-28'\"}",
+  "prompt_tokens": 800,
+  "completion_tokens": 169,
+  "total_tokens": 969,
+  "latency_ms": 700.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

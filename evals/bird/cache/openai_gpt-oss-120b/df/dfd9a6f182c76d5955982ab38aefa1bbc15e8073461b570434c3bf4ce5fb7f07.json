@@ -1,0 +1,13 @@
+{
+ "key": "dfd9a6f182c76d5955982ab38aefa1bbc15e8073461b570434c3bf4ce5fb7f07",
+ "created": "2026-12-08T01:13:14Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH hero_counts AS ( SELECT sp.power_name, COUNT(DISTINCT hp.hero_id) AS cnt FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id JOIN superhero sh ON hp.hero_id = sh.id JOIN publisher p ON sh.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND sh.full_name IS NOT NULL GROUP BY sp.power_name ), max_cnt AS ( SELECT MAX(cnt) AS maxcnt FROM hero_counts ) SELECT hc.power_name, hc.cnt FROM hero_counts hc JOIN max_cnt mc ON hc.cnt = mc.maxcnt\"}",
+  "prompt_tokens": 1315,
+  "completion_tokens": 205,
+  "total_tokens": 1520,
+  "latency_ms": 823.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

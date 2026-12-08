@@ -1,0 +1,13 @@
+{
+ "key": "609f8d1f550779f6127da2b93fef0b22a91b0b0ab007ffb5a2e06574fd64044a",
+ "created": "2026-12-07T01:02:08Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH months(m) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12), counts AS (SELECT m.m AS month, COUNT(p.Id) AS cnt FROM months m LEFT JOIN posts p ON p.CreaionDate >= date('2010-'||printf('%02d',m.m)||'-01') AND p.CreaionDate < date('2010-'||printf('%02d',m.m)||'-01','+1 month') AND p.AnswerCount <= 2 AND p.ParentId IS NOT NULL GROUP BY m.m) SELECT ROUND(AVG(cnt), 2) AS average_monthly_posts FROM counts\"}",
+  "prompt_tokens": 1350,
+  "completion_tokens": 349,
+  "total_tokens": 1699,
+  "latency_ms": 3232.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

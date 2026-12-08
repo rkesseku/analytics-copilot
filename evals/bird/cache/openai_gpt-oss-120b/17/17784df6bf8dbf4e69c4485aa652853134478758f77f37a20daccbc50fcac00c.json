@@ -1,0 +1,13 @@
+{
+ "key": "17784df6bf8dbf4e69c4485aa652853134478758f77f37a20daccbc50fcac00c",
+ "created": "2026-12-07T17:11:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT fd.language) AS language_count FROM cards c JOIN foreign_data fd ON c.uuid = fd.uuid WHERE c.name = 'Swamp'\"}",
+  "prompt_tokens": 3534,
+  "completion_tokens": 82,
+  "total_tokens": 3616,
+  "latency_ms": 1647.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

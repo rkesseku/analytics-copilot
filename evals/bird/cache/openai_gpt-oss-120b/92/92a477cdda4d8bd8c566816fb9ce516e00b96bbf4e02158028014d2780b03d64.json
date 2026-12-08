@@ -1,0 +1,13 @@
+{
+ "key": "92a477cdda4d8bd8c566816fb9ce516e00b96bbf4e02158028014d2780b03d64",
+ "created": "2026-12-07T08:07:02Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH card_clients AS (\\n  SELECT c.client_id, c.gender, c.birth_date, cr.type AS card_type,\\n         CAST(strftime('%Y', cr.issued) AS INTEGER) - CAST(strftime('%Y', c.birth_date) AS INTEGER) AS age_at_issue,\\n         a.account_id, d.A2 AS district_name, d.A11 AS average_salary\\n  FROM client c\\n  JOIN disp dp ON dp.client_id = c.client_id\\n  JOIN account a ON a.account_id = dp.account_id\\n  JOIN card cr ON cr.disp_id = dp.disp_id\\n  JOIN district d ON d.district_id = c.district_id\\n  WHERE strftime('%Y', cr.issued) = '1994'\\n), loan_agg AS (\\n  SELECT account_id,\\n         COUNT(*) AS loan_count,\\n         COALESCE(SUM(amount),0) AS total_amount\\n  FROM loan\\n  GROUP BY account_id\\n)\\nSELECT cc.client_id,\\n       cc.gender,\\n       cc.birth_date,\\n       cc.card_type,\\n       cc.age_at_issue,\\n       COALESCE(l.loan_count,0) AS loan_count,\\n       COALESCE(l.total_amount,0) AS total_amount,\\n       CASE\\n         WHEN COALESCE(l.loan_count,0) > 0 AND cc.age_at_issue < 30 THEN 'Young borrower'\\n         WHEN COALESCE(l.loan_count,0) > 0 AND cc.age_at_issue >= 30 THEN 'Mature borrower'\\n         ELSE 'Non-borrower'\\n       END AS classification,\\n       cc.district_name,\\n       cc.average_salary,\\n       RANK() OVER (PARTITION BY cc.gender ORDER BY cc.age_at_issue) AS age_rank\\nFROM card_clients cc\\nLEFT JOIN loan_agg l ON l.account_id = cc.account_id\\nORDER BY cc.client_id\"}",
+  "prompt_tokens": 1889,
+  "completion_tokens": 617,
+  "total_tokens": 2506,
+  "latency_ms": 1613.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

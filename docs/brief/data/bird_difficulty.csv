@@ -1,0 +1,13 @@
+model,difficulty,n,config,ex
+openai/gpt-oss-120b,challenging,116,full_schema,0.27586206896551724
+openai/gpt-oss-120b,challenging,116,retrieved,0.22413793103448276
+openai/gpt-oss-120b,challenging,116,self_correct,0.23275862068965517
+openai/gpt-oss-120b,moderate,3,full_schema,0.6666666666666666
+openai/gpt-oss-120b,moderate,3,retrieved,0.6666666666666666
+openai/gpt-oss-120b,moderate,3,self_correct,0.6666666666666666
+openai/gpt-oss-120b,simple,1,full_schema,1.0
+openai/gpt-oss-120b,simple,1,retrieved,1.0
+openai/gpt-oss-120b,simple,1,self_correct,1.0
+openai/gpt-oss-20b,challenging,28,full_schema,0.32142857142857145
+openai/gpt-oss-20b,challenging,28,retrieved,0.14285714285714285
+openai/gpt-oss-20b,challenging,28,self_correct,0.21428571428571427

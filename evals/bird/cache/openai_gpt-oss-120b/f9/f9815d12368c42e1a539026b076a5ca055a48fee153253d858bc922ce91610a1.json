@@ -1,0 +1,13 @@
+{
+ "key": "f9815d12368c42e1a539026b076a5ca055a48fee153253d858bc922ce91610a1",
+ "created": "2026-12-05T03:37:42Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH mids AS (SELECT s.`CDSCode`, f.`School Type` AS school_type, f.`School Name` AS school_name, s.`Latitude` AS latitude FROM frpm f JOIN schools s ON f.`CDSCode` = s.`CDSCode` WHERE f.`School Type` LIKE '%Middle%' OR f.`School Name` LIKE '%Middle%') SELECT school_type, school_name, latitude FROM mids WHERE latitude = (SELECT MAX(latitude) FROM mids)\"}",
+  "prompt_tokens": 2853,
+  "completion_tokens": 379,
+  "total_tokens": 3232,
+  "latency_ms": 1140.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

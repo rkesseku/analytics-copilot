@@ -1,0 +1,13 @@
+{
+ "key": "7557f0667e96ff87556fe964e3647a6ed8901d8817f93f398a536bee447b1089",
+ "created": "2026-12-06T01:21:39Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH non_carc AS (SELECT molecule_id FROM molecule WHERE label='-') SELECT a.element AS element, COUNT(*) AS count FROM bond b JOIN non_carc nc ON b.molecule_id = nc.molecule_id JOIN atom a1 ON a1.atom_id = b.atom1_id JOIN atom a2 ON a2.atom_id = b.atom2_id JOIN atom a ON ( (a1.element='c' AND a2.element=a.element) OR (a2.element='c' AND a1.element=a.element) ) WHERE b.bond_type IN ('=','#') GROUP BY a.element\"}",
+  "prompt_tokens": 549,
+  "completion_tokens": 492,
+  "total_tokens": 1041,
+  "latency_ms": 3523.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

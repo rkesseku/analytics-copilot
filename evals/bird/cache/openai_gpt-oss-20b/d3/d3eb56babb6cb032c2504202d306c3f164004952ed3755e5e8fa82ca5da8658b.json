@@ -1,0 +1,13 @@
+{
+ "key": "d3eb56babb6cb032c2504202d306c3f164004952ed3755e5e8fa82ca5da8658b",
+ "created": "2026-12-05T05:29:37Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH owner_accounts AS (\\n  SELECT a.account_id\\n  FROM account a\\n  JOIN client c ON a.district_id = c.district_id\\n  WHERE c.birth_date < '1950-01-01'\\n), loan_counts AS (\\n  SELECT oa.account_id, COUNT(l.loan_id) AS loan_cnt\\n  FROM owner_accounts oa\\n  LEFT JOIN loan l ON oa.account_id = l.account_id\\n  GROUP BY oa.account_id\\n)\\nSELECT ROUND(AVG(loan_cnt), 2) AS avg_loans_per_account\\nFROM loan_counts\"}",
+  "prompt_tokens": 793,
+  "completion_tokens": 273,
+  "total_tokens": 1066,
+  "latency_ms": 11801.7,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

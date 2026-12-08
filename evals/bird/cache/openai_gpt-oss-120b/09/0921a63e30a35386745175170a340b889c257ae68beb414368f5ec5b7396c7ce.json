@@ -1,0 +1,13 @@
+{
+ "key": "0921a63e30a35386745175170a340b889c257ae68beb414368f5ec5b7396c7ce",
+ "created": "2026-12-06T18:21:38Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.type AS set_type,\\n       COUNT(DISTINCT CASE WHEN st.id IS NOT NULL THEN s.id END) AS sets_with_translation,\\n       COALESCE(SUM(CASE WHEN st.id IS NOT NULL THEN 1 ELSE 0 END),0) AS total_cards\\nFROM sets s\\nLEFT JOIN set_translations st ON st.setCode = s.code\\nLEFT JOIN cards c ON c.setCode = s.code\\nGROUP BY s.type\\nORDER BY s.type\"}",
+  "prompt_tokens": 4043,
+  "completion_tokens": 371,
+  "total_tokens": 4414,
+  "latency_ms": 4584.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

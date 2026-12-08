@@ -1,0 +1,13 @@
+{
+ "key": "6292987b56190e0f81908b80b1e5e9b12a91aaae6734c971a22c95a9d6f814ff",
+ "created": "2026-12-08T01:02:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(CASE WHEN total=0 THEN 0 ELSE french*100.0/total END, 2) AS percentage FROM (SELECT COUNT(*) AS total FROM cards WHERE isStorySpotlight = 1) CROSS JOIN (SELECT COUNT(DISTINCT c.id) AS french FROM cards c JOIN foreign_data f ON c.uuid = f.uuid WHERE c.isStorySpotlight = 1 AND f.language = 'French')\"}",
+  "prompt_tokens": 2962,
+  "completion_tokens": 220,
+  "total_tokens": 3182,
+  "latency_ms": 1504.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

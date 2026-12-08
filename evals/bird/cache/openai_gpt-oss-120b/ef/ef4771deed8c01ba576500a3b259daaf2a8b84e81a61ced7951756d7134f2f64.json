@@ -1,0 +1,13 @@
+{
+ "key": "ef4771deed8c01ba576500a3b259daaf2a8b84e81a61ced7951756d7134f2f64",
+ "created": "2026-12-07T14:45:16Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.weight_kg)) FROM superhero s JOIN hero_attribute ha ON s.id = ha.superhero_id JOIN attribute a ON ha.attribute_id = a.id WHERE s.weight_kg IS NOT NULL AND a.attribute_name = 'Strength' AND ha.value = (SELECT ha2.value FROM hero_attribute ha2 JOIN attribute a2 ON ha2.attribute_id = a2.id WHERE ha2.superhero_id = (SELECT id FROM superhero WHERE superhero_name = 'Hulk') AND a2.attribute_name = 'Strength')\"}",
+  "prompt_tokens": 995,
+  "completion_tokens": 221,
+  "total_tokens": 1216,
+  "latency_ms": 46033.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

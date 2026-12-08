@@ -1,0 +1,13 @@
+{
+ "key": "70dad0fe24c799aaa0b7af33e3e24048056990bf8c82e12bc8e64928de07c92c",
+ "created": "2026-12-06T15:22:50Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH filtered AS (\\n    SELECT p.ID, p.Admission\\n    FROM Patient p\\n    WHERE p.SEX = 'F'\\n      AND p.Birthday <= date('2026-10-09','-50 years')\\n      AND p.Admission IN ('+','-')\\n), rnp_positive AS (\\n    SELECT DISTINCT l.ID\\n    FROM Laboratory l\\n    WHERE CAST(l.RNP AS REAL) >= 4\\n)\\nSELECT \\n    CASE WHEN f.Admission = '+' THEN 'admitted to the hospital' ELSE 'followed at the outpatient clinic' END AS \\\"care setting\\\",\\n    COUNT(DISTINCT f.ID) FILTER (WHERE rp.ID IS NOT NULL) AS \\\"patients with elevated anti-RNP\\\",\\n    COUNT(DISTINCT f.ID) FILTER (WHERE rp.ID IS NULL) AS \\\"patients without elevated anti-RNP\\\"\\nFROM filtered f\\nLEFT JOIN rnp_positive rp ON f.ID = rp.ID\\nGROUP BY f.Admission\\nORDER BY \\\"care setting\\\" ASC\"}",
+  "prompt_tokens": 1787,
+  "completion_tokens": 345,
+  "total_tokens": 2132,
+  "latency_ms": 28836.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

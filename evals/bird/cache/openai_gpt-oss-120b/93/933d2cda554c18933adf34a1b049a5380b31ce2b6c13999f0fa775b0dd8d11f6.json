@@ -1,0 +1,13 @@
+{
+ "key": "933d2cda554c18933adf34a1b049a5380b31ce2b6c13999f0fa775b0dd8d11f6",
+ "created": "2026-12-07T09:22:24Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT e.expense_description) FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE b.amount - b.spent < 0\"}",
+  "prompt_tokens": 1265,
+  "completion_tokens": 227,
+  "total_tokens": 1492,
+  "latency_ms": 827.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

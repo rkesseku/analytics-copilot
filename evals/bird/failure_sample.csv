@@ -1,0 +1,256 @@
+model,question_id,db_id,final_sql
+openai/gpt-oss-120b,268,formula_1,"SELECT d.forename, d.surname, lt.time FROM drivers d JOIN lapTimes lt ON d.driverId = lt.driverId WHERE d.nationality = 'Italian' AND lt.milliseconds = (SELECT MIN(lt2.milliseconds) FROM drivers d2 JOIN lapTimes lt2 ON d2.driverId = lt2.driverId WHERE d2.nationality = 'Italian')"
+openai/gpt-oss-120b,285,formula_1,SELECT d.nationality FROM drivers d JOIN qualifying q ON d.driverId = q.driverId JOIN races r ON q.raceId = r.raceId JOIN seasons s ON r.year = s.year WHERE r.name = 'Italian Grand Prix' AND s.year = 2017 AND q.q3 = (SELECT MIN(q2.q3) FROM qualifying q2 JOIN races r2 ON q2.raceId = r2.raceId JOIN seasons s2 ON r2.year = s2.year WHERE r2.name = 'Italian Grand Prix' AND s2.year = 2017)
+openai/gpt-oss-120b,25,california_schools,"SELECT ROUND(AVG(COALESCE(s.NumTstTakr, 0)), 2) AS avg_sat_test_takers FROM schools AS sch LEFT JOIN satscores AS s ON sch.CDSCode = s.cds WHERE sch.County = 'Los Angeles' AND strftime('%Y', sch.OpenDate) = '2007'"
+openai/gpt-oss-120b,183,european_football_2,"SELECT c.name AS country_name, 0 AS player_count FROM Country c ORDER BY c.name"
+openai/gpt-oss-120b,367,superhero,"SELECT round(avg(s.height_cm),1) AS avg_height_cm, round(avg(s.weight_kg),1) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas'"
+openai/gpt-oss-120b,352,superhero,SELECT COUNT(*) FROM superhero WHERE publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND race_id IS NULL
+openai/gpt-oss-120b,274,formula_1,WITH min_q3 AS (SELECT MIN(q3) AS best FROM qualifying WHERE q3 IS NOT NULL) SELECT DISTINCT d.nationality FROM qualifying q JOIN drivers d ON q.driverId = d.driverId JOIN min_q3 m ON q.q3 = m.best
+openai/gpt-oss-120b,215,financial,"SELECT ROUND(100.0 * SUM(CASE WHEN o.k_symbol = 'SIPO' THEN o.amount ELSE 0 END) / SUM(o.amount), 2) AS percentage FROM `order` o JOIN `account` a ON o.account_id = a.account_id WHERE o.k_symbol IS NOT NULL"
+openai/gpt-oss-120b,350,superhero,SELECT ROUND(AVG(s.weight_kg)) FROM superhero s WHERE s.weight_kg IS NOT NULL
+openai/gpt-oss-120b,252,formula_1,"SELECT d.forename, d.surname, d.url, d.dob, COUNT(*) AS q3_count FROM drivers d JOIN results r ON d.driverId = r.driverId WHERE d.nationality = 'German' AND d.dob BETWEEN '1971-01-01' AND '1985-12-31' GROUP BY d.driverId ORDER BY q3_count DESC, d.dob ASC"
+openai/gpt-oss-120b,155,debit_card_specializing,SELECT CAST(FLOOR((julianday(MAX(t.`Date`||' '||t.`Time`)) - julianday(MIN(t.`Date`||' '||t.`Time`))) * 24 * 60) AS INTEGER) AS minutes_elapsed FROM `transactions_1k` t JOIN `gasstations` g ON t.`GasStationID` = g.`GasStationID` WHERE g.`Country` = 'CZE' AND t.`Price` > 1000
+openai/gpt-oss-120b,360,superhero,"SELECT ROUND(AVG(s.weight_kg), 1) AS average_weight_kg, COUNT(*) AS superhero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'DC Comics' AND s.weight_kg IS NOT NULL"
+openai/gpt-oss-120b,106,card_games,"SELECT block AS block_name, COUNT(*) FILTER (WHERE isForeignOnly = 0) AS sets_with_translated_name, SUM(baseSetSize) AS total_base_set_cards FROM sets WHERE block IN ('Masques','Mirage') GROUP BY block"
+openai/gpt-oss-120b,210,financial,"WITH owners AS (SELECT a.account_id FROM account a JOIN client c ON a.account_id = c.client_id WHERE c.birth_date < '1950-01-01') SELECT ROUND(AVG(cnt), 2) FROM (SELECT o.account_id, COUNT(l.loan_id) AS cnt FROM owners o LEFT JOIN loan l ON o.account_id = l.account_id GROUP BY o.account_id)"
+openai/gpt-oss-120b,398,thrombosis_prediction,SELECT COUNT(*) FROM Patient p WHERE p.Admission='-' AND EXISTS (SELECT 1 FROM Examination e WHERE e.ID=p.ID) AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID=p.ID AND (l.HCT<29 OR l.HCT>52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID=p.ID AND CAST(l2.RNP AS INTEGER)>16)
+openai/gpt-oss-120b,68,card_games,"WITH creature_counts AS (SELECT artist, COUNT(DISTINCT id) AS cnt FROM cards WHERE types LIKE '%Creature%' GROUP BY artist), max_cnt AS (SELECT MAX(cnt) AS maxcnt FROM creature_counts) SELECT artist, cnt FROM creature_counts WHERE cnt = (SELECT maxcnt FROM max_cnt)"
+openai/gpt-oss-120b,180,european_football_2,SELECT dribbling FROM Player_Attributes WHERE date = '2015-09-10' LIMIT 1
+openai/gpt-oss-120b,107,card_games,"SELECT fd.name AS japanese_name, c.type AS english_type, 0 AS total_rulings FROM foreign_data fd JOIN cards c ON fd.uuid = c.uuid WHERE c.watermark = 'boros' AND fd.language = 'Japanese' GROUP BY fd.name, c.type"
+openai/gpt-oss-120b,219,financial,"WITH lit_region AS (SELECT A3 AS region FROM district WHERE A2 = 'Litomerice' LIMIT 1), accounts_96 AS (SELECT a.account_id, a.district_id FROM account a JOIN lit_region lr ON 1=1 WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31' AND EXISTS (SELECT 1 FROM district d WHERE d.district_id = a.district_id AND d.A3 = lr.region) ), latest_bal AS (SELECT t.account_id, t.balance FROM (SELECT t.*, ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date DESC, t.trans_id DESC) AS rn FROM trans t WHERE t.date <= '1996-12-31') t WHERE t.rn = 1 ), acct_bal AS (SELECT a.account_id, a.district_id, lb.balance FROM accounts_96 a JOIN latest_bal lb ON lb.account_id = a.account_id ), district_stats AS (SELECT d.A2 AS district_name, COUNT(ab.account_id) AS accounts_opened, ROUND(AVG(ab.balance), 2) AS avg_balance FROM acct_bal ab JOIN district d ON d.district_id = ab.district_id GROUP BY d.A2 ) SELECT district_name, accounts_opened, avg_balance FROM district_stats ORDER BY district_name"
+openai/gpt-oss-120b,390,thrombosis_prediction,"WITH regs AS ( SELECT p.ID FROM Examination e JOIN Patient p ON e.ID = p.ID WHERE p.Birthday BETWEEN '1930-01-01' AND '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID) ) SELECT CASE WHEN COUNT(*)=0 THEN 0 ELSE ROUND(100.0 * SUM(CASE WHEN p.Admission='+' THEN 1 ELSE 0 END) / COUNT(*), 2) END AS percentage FROM regs r JOIN Patient p ON r.ID = p.ID"
+openai/gpt-oss-120b,32,california_schools,"WITH target_county AS (SELECT `County Name` AS county FROM frpm WHERE `CDSCode` = '1612590125716'), filtered AS (SELECT f.*, ROUND(`Free Meal Count (K-12)`/`Enrollment (K-12)`*100,2) AS free_pct, ROUND(`FRPM Count (K-12)`/`Enrollment (K-12)`*100,2) AS frpm_pct FROM frpm f JOIN target_county tc ON f.`County Name` = tc.county WHERE `Free Meal Count (K-12)` > 500 AND `FRPM Count (K-12)` < 700), sat AS (SELECT s.`cds`, (s.`AvgScrRead` + s.`AvgScrMath` + s.`AvgScrWrite`) AS total_sat FROM satscores s) SELECT tc.county AS `County Name`, COUNT(*) AS `Number of Schools`, ROUND(AVG(free_pct),2) AS `Avg Free-Meal %`, ROUND(AVG(frpm_pct),2) AS `Avg FRPM %`, SUM(`Charter School (Y/N)`) AS `Charter Schools`, COUNT(*) - SUM(`Charter School (Y/N)`) AS `Non-Charter Schools`, ROUND(AVG(s.total_sat),2) AS `Avg SAT Score` FROM filtered f JOIN target_county tc ON 1=1 LEFT JOIN sat s ON f.`CDSCode` = s.`cds` WHERE s.total_sat IS NOT NULL GROUP BY tc.county"
+openai/gpt-oss-120b,324,student_club,"WITH event_budget AS ( SELECT e.event_id, e.event_name, e.status, COALESCE(SUM(b.amount),0) AS total_budget, COALESCE(SUM(b.spent),0) AS total_spent FROM event e LEFT JOIN budget b ON b.link_to_event = e.event_id GROUP BY e.event_id ), event_purchases AS ( SELECT eb.event_id, COUNT(exp.expense_id) AS purchase_cnt FROM event_budget eb LEFT JOIN budget b ON b.link_to_event = eb.event_id LEFT JOIN expense exp ON exp.link_to_budget = b.budget_id WHERE eb.status = 'Closed' AND eb.total_spent <= eb.total_budget GROUP BY eb.event_id ) SELECT eb.event_name FROM event_budget eb JOIN event_purchases ep ON eb.event_id = ep.event_id WHERE eb.status = 'Closed' AND eb.total_spent <= eb.total_budget ORDER BY ep.purchase_cnt DESC, eb.event_id ASC LIMIT 1"
+openai/gpt-oss-120b,294,formula_1,"WITH race AS (SELECT raceId FROM races WHERE year = 1957 AND name = 'British Grand Prix'), maxlap AS (SELECT MAX(lap) AS max_lap FROM lapTimes WHERE raceId = (SELECT raceId FROM race)), total AS (SELECT COUNT(DISTINCT driverId) AS cnt FROM lapTimes WHERE raceId = (SELECT raceId FROM race)), classified AS (SELECT COUNT(DISTINCT driverId) AS cnt FROM lapTimes lt JOIN maxlap ml ON lt.lap = ml.max_lap WHERE lt.raceId = (SELECT raceId FROM race)) SELECT ROUND(100.0 * classified.cnt / total.cnt, 2) AS percentage FROM total, classified"
+openai/gpt-oss-120b,245,formula_1,"SELECT r.year, ROUND(AVG(lt.milliseconds)/1000.0, 2) AS mean_winner_time_seconds FROM races r JOIN lapTimes lt ON r.raceId = lt.raceId WHERE lt.position = 1 AND r.year < 1975 GROUP BY r.year ORDER BY r.year"
+openai/gpt-oss-120b,133,codebase_community,SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'
+openai/gpt-oss-20b,415,thrombosis_prediction,SELECT (SUM(CASE WHEN p.SEX='F' THEN 1 ELSE 0 END) - SUM(CASE WHEN p.SEX='M' THEN 1 ELSE 0 END)) AS diff FROM Patient p JOIN Laboratory l ON p.ID=l.ID WHERE p.Diagnosis LIKE '%RA%' AND l.UN<30
+openai/gpt-oss-20b,457,thrombosis_prediction,"SELECT Admission, COUNT(DISTINCT Patient.ID) AS patient_count, ROUND(AVG(floor((julianday('2026-10-09')-julianday(Patient.Birthday))/365.25)),1) AS avg_age FROM Patient JOIN Laboratory ON Patient.ID=Laboratory.ID WHERE Laboratory.RBC<3.5 GROUP BY Admission"
+openai/gpt-oss-20b,94,card_games,"WITH counts AS (
+  SELECT c.watermark, COUNT(DISTINCT c.id) AS cnt
+  FROM cards c
+  JOIN foreign_data f ON c.uuid = f.uuid
+  WHERE c.watermark IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')
+  GROUP BY c.watermark
+), maxcnt AS (
+  SELECT MAX(cnt) AS max_cnt FROM counts
+)
+SELECT watermark, cnt
+FROM counts, maxcnt
+WHERE cnt = max_cnt
+ORDER BY watermark"
+openai/gpt-oss-20b,274,formula_1,"WITH q3_seconds AS (
+  SELECT driverId,
+         CAST(SUBSTR(q3,1,2) AS INTEGER)*60*1000 + CAST(SUBSTR(q3,4,2) AS INTEGER)*1000 + CAST(SUBSTR(q3,7,3) AS INTEGER) AS ms
+  FROM qualifying
+), min_ms AS (
+  SELECT MIN(ms) AS min_ms FROM q3_seconds
+)
+SELECT DISTINCT d.nationality
+FROM q3_seconds qs
+JOIN drivers d ON qs.driverId = d.driverId
+JOIN min_ms m ON qs.ms = m.min_ms"
+openai/gpt-oss-20b,326,student_club,"SELECT e.expense_description, COUNT(*) AS record_count FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE b.category = 'Food' GROUP BY e.expense_description ORDER BY record_count DESC, e.expense_description ASC LIMIT 1"
+openai/gpt-oss-20b,272,formula_1,"WITH points AS (
+  SELECT constructorId, SUM(points) AS career_points
+  FROM constructorstandings
+  GROUP BY constructorId
+), ranked AS (
+  SELECT c.name, COALESCE(p.career_points,0) AS career_points, c.url,
+         RANK() OVER (ORDER BY COALESCE(p.career_points,0) DESC) AS rnk
+  FROM constructors c
+  LEFT JOIN points p ON c.constructorId = p.constructorId
+  WHERE c.nationality = 'Italian'
+)
+SELECT name, career_points, url
+FROM ranked
+WHERE rnk <= 3
+ORDER BY rnk, name"
+openai/gpt-oss-20b,244,formula_1,"WITH winner_laps AS (
+  SELECT l.raceId, l.driverId AS winnerId, l.lap AS winnerLap
+  FROM lapTimes l
+  WHERE l.position = 1 AND l.lap = 1
+), japanese_entries AS (
+  SELECT l.raceId, l.driverId, l.lap
+  FROM lapTimes l
+  JOIN drivers d ON l.driverId = d.driverId
+  WHERE d.nationality = 'Japanese'
+    AND l.raceId IN (SELECT raceId FROM races WHERE year BETWEEN 2007 AND 2009)
+), matched AS (
+  SELECT COUNT(*) AS matchCount
+  FROM japanese_entries je
+  JOIN winner_laps wl ON je.raceId = wl.raceId
+  WHERE je.lap = wl.winnerLap
+), total AS (
+  SELECT COUNT(*) AS totalCount
+  FROM japanese_entries
+)
+SELECT ROUND((matchCount * 100.0 / totalCount), 2) AS percentage
+FROM matched, total"
+openai/gpt-oss-20b,494,toxicology,"SELECT a2.element AS element, COUNT(*) AS count FROM bond b JOIN atom a1 ON b.bond_id = a1.atom_id JOIN atom a2 ON b.bond_id = a2.atom_id WHERE a1.element='c' AND a2.element!='c' AND b.bond_type='=' GROUP BY a2.element"
+openai/gpt-oss-20b,488,toxicology,"WITH bonds AS (
+  SELECT
+    substr(bond_id, instr(bond_id, '_') + 1, instr(bond_id, '_', instr(bond_id, '_') + 1) - instr(bond_id, '_') - 1) AS atom1,
+    substr(bond_id, instr(bond_id, '_', instr(bond_id, '_') + 1) + 1) AS atom2
+  FROM bond
+), chlorine_atoms AS (
+  SELECT atom_id FROM atom WHERE element = 'cl'
+), bonded_atoms AS (
+  SELECT
+    CASE WHEN a1.atom_id IN (SELECT atom_id FROM chlorine_atoms) THEN a2.atom_id
+         WHEN a2.atom_id IN (SELECT atom_id FROM chlorine_atoms) THEN a1.atom_id
+    END AS bonded_atom
+  FROM bonds b
+  JOIN atom a1 ON a1.atom_id = b.atom1
+  JOIN atom a2 ON a2.atom_id = b.atom2
+)
+SELECT COUNT(DISTINCT bonded_atom) AS count
+FROM bonded_atoms
+WHERE bonded_atom IS NOT NULL"
+openai/gpt-oss-20b,229,financial,SELECT SUM(CASE WHEN bank='UROK' AND operation!='SANCTION' THEN amount WHEN bank='UROK' AND operation='SANCTION' THEN -amount END) AS net_interest FROM trans WHERE account_id=2823 AND date BETWEEN '1998-01-01' AND '1998-12-31'
+openai/gpt-oss-20b,219,financial,"WITH opened AS (
+  SELECT a.account_id, a.district_id, a.date AS open_date
+  FROM account a
+  WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31'
+), last_tx AS (
+  SELECT t.account_id, t.balance, t.date, t.trans_id,
+         ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date DESC, t.trans_id DESC) AS rn
+  FROM trans t
+  WHERE t.date <= '1996-12-31'
+), acct_last AS (
+  SELECT lt.account_id, lt.balance
+  FROM last_tx lt
+  WHERE lt.rn = 1
+), stats AS (
+  SELECT d.A2 AS district_name,
+         COUNT(o.account_id) AS account_count,
+         ROUND(AVG(al.balance),2) AS avg_balance
+  FROM opened o
+  JOIN district d ON o.district_id = d.district_id
+  JOIN acct_last al ON o.account_id = al.account_id
+  WHERE d.A3 = 'Litomerice'
+  GROUP BY d.A2
+), overall AS (
+  SELECT ROUND(AVG(al.balance),2) AS overall_avg
+  FROM opened o
+  JOIN acct_last al ON o.account_id = al.account_id
+  JOIN district d ON o.district_id = d.district_id
+  WHERE d.A3 = 'Litomerice'
+), top AS (
+  SELECT district_name
+  FROM stats
+  ORDER BY avg_balance DESC, district_name ASC
+  LIMIT 1
+)
+SELECT s.district_name,
+       s.account_count,
+       s.avg_balance,
+       o.overall_avg,
+       t.district_name AS top_district
+FROM stats s
+CROSS JOIN overall o
+CROSS JOIN top t
+ORDER BY s.district_name"
+openai/gpt-oss-20b,451,thrombosis_prediction,SELECT COUNT(*) AS count FROM `Patient` WHERE SEX='F' AND Admission='+' AND `First Date` BETWEEN '1998-01-01' AND '1998-12-31'
+openai/gpt-oss-20b,490,toxicology,"WITH rare_elements AS (
+  SELECT a.element
+  FROM atom a
+  GROUP BY a.element
+  HAVING COUNT(DISTINCT a.molecule_id)=1
+),
+ molecules_with_rare AS (
+  SELECT DISTINCT m.molecule_id
+  FROM molecule m
+  JOIN atom a ON m.molecule_id = a.molecule_id
+  JOIN rare_elements r ON a.element = r.element
+  WHERE m.label = '+'
+),
+ bond_counts AS (
+  SELECT b.molecule_id, COUNT(*) AS bond_count
+  FROM bond b
+  JOIN atom a1 ON b.molecule_id = a1.molecule_id
+  JOIN atom a2 ON b.molecule_id = a2.molecule_id
+  JOIN rare_elements r ON (a1.element = r.element OR a2.element = r.element)
+  WHERE b.molecule_id IN (SELECT molecule_id FROM molecules_with_rare)
+  GROUP BY b.molecule_id
+)
+SELECT molecule_id, bond_count
+FROM bond_counts
+ORDER BY molecule_id"
+openai/gpt-oss-20b,155,debit_card_specializing,SELECT CAST((julianday(MAX(`Date`||' '||`Time`)) - julianday(MIN(`Date`||' '||`Time`))) * 1440 AS INTEGER) AS minutes_elapsed FROM `transactions_1k` JOIN `gasstations` ON `transactions_1k`.`GasStationID` = `gasstations`.`GasStationID` WHERE `gasstations`.`Country` = 'CZE' AND `transactions_1k`.`Price` > 1000
+openai/gpt-oss-20b,26,california_schools,"SELECT frpm.`Charter Funding Type` AS `Funding Category`,
+       COUNT(*) AS `Number of Charter Schools`,
+       SUM(`Enrollment (K-12)`) AS `Total K-12 Enrollment`,
+       ROUND(AVG(`Percent (%) Eligible FRPM (K-12)`)*100,2) AS `Avg % Eligible FRPM`,
+       ROUND(AVG(CASE WHEN ss.`AvgScrRead` IS NOT NULL THEN ss.`AvgScrRead` + ss.`AvgScrMath` + ss.`AvgScrWrite` END),2) AS `Avg Combined SAT`
+FROM frpm
+JOIN schools ON frpm.`CDSCode` = schools.`CDSCode`
+LEFT JOIN satscores ss ON frpm.`CDSCode` = ss.`cds`
+WHERE frpm.`Charter School (Y/N)` = 1
+  AND schools.`StatusType` = 'Active'
+GROUP BY frpm.`Charter Funding Type`"
+openai/gpt-oss-20b,392,thrombosis_prediction,"WITH thrombosis_patients AS (
+  SELECT DISTINCT p.ID
+  FROM Patient p
+  JOIN Examination e ON p.ID = e.ID
+  WHERE e.`Thrombosis` = 1
+    AND p.Birthday > '1960-01-01'
+), raised_rnp AS (
+  SELECT DISTINCT l.ID
+  FROM Laboratory l
+  WHERE l.RNP IS NOT NULL
+    AND l.RNP != 'negative'
+    AND CAST(l.RNP AS REAL) > 10
+)
+SELECT COUNT(*) AS count
+FROM thrombosis_patients tp
+LEFT JOIN raised_rnp rr ON tp.ID = rr.ID
+WHERE rr.ID IS NULL"
+openai/gpt-oss-20b,210,financial,"WITH owner_accounts AS (
+  SELECT a.account_id
+  FROM account a
+  JOIN client c ON a.district_id = c.district_id
+  WHERE c.birth_date < '1950-01-01'
+), loan_counts AS (
+  SELECT oa.account_id, COUNT(l.loan_id) AS loan_cnt
+  FROM owner_accounts oa
+  LEFT JOIN loan l ON oa.account_id = l.account_id
+  GROUP BY oa.account_id
+)
+SELECT ROUND(AVG(loan_cnt), 2) AS avg_loans_per_account
+FROM loan_counts"
+openai/gpt-oss-20b,194,financial,"WITH lowest_district AS (
+  SELECT district_id FROM district ORDER BY A11 ASC LIMIT 1
+), oldest_client AS (
+  SELECT client_id FROM client
+  WHERE gender = 'F' AND district_id = (SELECT district_id FROM lowest_district)
+  ORDER BY birth_date ASC LIMIT 1
+), account_of_oldest AS (
+  SELECT account_id FROM account
+  WHERE district_id = (SELECT district_id FROM lowest_district)
+  ORDER BY account_id ASC LIMIT 1
+), salary_diff AS (
+  SELECT MAX(A11) - MIN(A11) AS diff FROM district
+)
+SELECT a.account_id, s.diff
+FROM account_of_oldest a, salary_diff s"
+openai/gpt-oss-20b,81,card_games,"SELECT artist, COUNT(*) AS card_count FROM cards WHERE borderColor='black' AND mtgoId IS NOT NULL AND CAST(power AS INTEGER) >= 10 GROUP BY artist HAVING card_count = (SELECT MAX(cnt) FROM (SELECT COUNT(*) AS cnt FROM cards WHERE borderColor='black' AND mtgoId IS NOT NULL AND CAST(power AS INTEGER) >= 10 GROUP BY artist))"
+openai/gpt-oss-20b,30,california_schools,"WITH closed AS (
+  SELECT s.CDSCode, s.School, s.District, s.County, ss.AvgScrWrite
+  FROM schools s
+  JOIN satscores ss ON ss.cds = s.CDSCode
+  WHERE s.StatusType = 'Closed' AND ss.AvgScrWrite IS NOT NULL
+),
+max_score AS (
+  SELECT MAX(AvgScrWrite) AS max_write FROM closed
+),
+second_max AS (
+  SELECT MAX(AvgScrWrite) AS second_write
+  FROM closed
+  WHERE AvgScrWrite < (SELECT max_write FROM max_score)
+)
+SELECT School, District, County, AvgScrWrite
+FROM closed
+WHERE AvgScrWrite = (SELECT second_write FROM second_max)
+ORDER BY AvgScrWrite DESC, School"
+openai/gpt-oss-20b,294,formula_1,"WITH race AS (SELECT raceId FROM races WHERE name='British Grand Prix' AND year=1957), max_lap AS (SELECT raceId, MAX(lap) AS max_lap FROM lapTimes WHERE raceId IN (SELECT raceId FROM race) GROUP BY raceId), total_drivers AS (SELECT COUNT(DISTINCT driverId) AS total FROM lapTimes WHERE raceId IN (SELECT raceId FROM race)), classified AS (SELECT COUNT(DISTINCT driverId) AS classified FROM lapTimes lt JOIN max_lap ml ON lt.raceId=ml.raceId AND lt.lap=ml.max_lap WHERE lt.raceId IN (SELECT raceId FROM race)) SELECT ROUND((classified.classified * 100.0 / total_drivers.total), 2) AS percentage FROM classified, total_drivers"

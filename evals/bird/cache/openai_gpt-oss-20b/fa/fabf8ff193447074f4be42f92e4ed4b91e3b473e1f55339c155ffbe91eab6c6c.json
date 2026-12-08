@@ -1,0 +1,13 @@
+{
+ "key": "fabf8ff193447074f4be42f92e4ed4b91e3b473e1f55339c155ffbe91eab6c6c",
+ "created": "2026-12-05T06:13:42Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH acct AS (\\n  SELECT a.account_id, a.district_id, a.date AS acct_date\\n  FROM account a\\n  WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31'\\n), last_trans AS (\\n  SELECT t.account_id, t.balance\\n  FROM trans t\\n  JOIN (\\n    SELECT account_id, MAX(trans_id) AS max_id\\n    FROM trans\\n    WHERE date <= '1996-12-31'\\n    GROUP BY account_id\\n  ) lt ON t.account_id = lt.account_id AND t.trans_id = lt.max_id\\n), district_stats AS (\\n  SELECT d.`A2` AS district_name,\\n         COUNT(acct.account_id) AS accounts_1996,\\n         ROUND(AVG(lt.balance),2) AS avg_balance\\n  FROM acct\\n  JOIN district d ON acct.district_id = d.district_id\\n  JOIN last_trans lt ON acct.account_id = lt.account_id\\n  GROUP BY d.`A2`\\n), region_avg AS (\\n  SELECT ROUND(AVG(lt.balance),2) AS region_avg_balance\\n  FROM acct\\n  JOIN last_trans lt ON acct.account_id = lt.account_id\\n), top_district AS (\\n  SELECT district_name\\n  FROM district_stats\\n  ORDER BY avg_balance DESC, district_name ASC\\n  LIMIT 1\\n)\\nSELECT ds.district_name,\\n       ds.accounts_1996,\\n       ds.avg_balance,\\n       ra.region_avg_balance,\\n       td.district_name AS top_district\\nFROM district_stats ds\\nCROSS JOIN region_avg ra\\nCROSS JOIN top_district td\\nORDER BY ds.district_name;\"}",
+  "prompt_tokens": 1950,
+  "completion_tokens": 446,
+  "total_tokens": 2396,
+  "latency_ms": 1116.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

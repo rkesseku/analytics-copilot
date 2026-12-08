@@ -1,0 +1,13 @@
+{
+ "key": "022e90c33c164e24cd7b03fb94e641c174d96063eb640801fab863bded106cd2",
+ "created": "2026-12-08T11:20:11Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(*) FROM Patient p WHERE p.Admission='-' AND EXISTS (SELECT 1 FROM Examination e WHERE e.ID=p.ID) AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID=p.ID AND (l.HCT<29 OR l.HCT>52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID=p.ID AND CAST(l2.RNP AS INTEGER)>16)\"}",
+  "prompt_tokens": 1752,
+  "completion_tokens": 458,
+  "total_tokens": 2210,
+  "latency_ms": 1354.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

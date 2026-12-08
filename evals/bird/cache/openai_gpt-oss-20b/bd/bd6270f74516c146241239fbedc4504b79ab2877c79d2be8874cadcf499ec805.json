@@ -1,0 +1,13 @@
+{
+ "key": "bd6270f74516c146241239fbedc4504b79ab2877c79d2be8874cadcf499ec805",
+ "created": "2026-12-05T03:51:38Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT artist, COUNT(*) AS card_count FROM cards WHERE borderColor='black' AND mtgoId IS NOT NULL AND CAST(power AS INTEGER) >= 10 GROUP BY artist HAVING card_count = (SELECT MAX(cnt) FROM (SELECT COUNT(*) AS cnt FROM cards WHERE borderColor='black' AND mtgoId IS NOT NULL AND CAST(power AS INTEGER) >= 10 GROUP BY artist))\"}",
+  "prompt_tokens": 3638,
+  "completion_tokens": 167,
+  "total_tokens": 3805,
+  "latency_ms": 611.8,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

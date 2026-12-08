@@ -1,0 +1,13 @@
+{
+ "key": "22bc6ff58957519f2dbdffe0ded9e3a5ee9c4c4d80c7f3bfdd695ef4ea39dc35",
+ "created": "2026-12-07T05:56:46Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT r.year, COUNT(*) AS total_pit_stops FROM pitStops ps JOIN races r ON ps.raceId = r.raceId JOIN driverStandings ds ON ds.raceId = r.raceId JOIN drivers d ON ds.driverId = d.driverId WHERE r.year BETWEEN 2002 AND 2013 AND d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19 GROUP BY r.year\"}",
+  "prompt_tokens": 3075,
+  "completion_tokens": 210,
+  "total_tokens": 3285,
+  "latency_ms": 5875.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

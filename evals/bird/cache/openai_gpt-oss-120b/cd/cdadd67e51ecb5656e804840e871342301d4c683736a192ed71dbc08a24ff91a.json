@@ -1,0 +1,13 @@
+{
+ "key": "cdadd67e51ecb5656e804840e871342301d4c683736a192ed71dbc08a24ff91a",
+ "created": "2026-12-05T22:18:33Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT e.expense_description AS item, COUNT(*) AS record_count FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE b.category = 'Food' GROUP BY e.expense_description ORDER BY record_count DESC, item ASC LIMIT 1\"}",
+  "prompt_tokens": 1232,
+  "completion_tokens": 123,
+  "total_tokens": 1355,
+  "latency_ms": 3821.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

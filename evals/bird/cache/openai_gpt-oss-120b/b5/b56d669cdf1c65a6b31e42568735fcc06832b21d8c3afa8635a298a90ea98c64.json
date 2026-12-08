@@ -1,0 +1,13 @@
+{
+ "key": "b56d669cdf1c65a6b31e42568735fcc06832b21d8c3afa8635a298a90ea98c64",
+ "created": "2026-12-07T02:05:09Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.weight_kg), 1) AS average_weight_kg, COUNT(*) AS superhero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'DC Comics' AND s.weight_kg IS NOT NULL\"}",
+  "prompt_tokens": 1313,
+  "completion_tokens": 108,
+  "total_tokens": 1421,
+  "latency_ms": 3753.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

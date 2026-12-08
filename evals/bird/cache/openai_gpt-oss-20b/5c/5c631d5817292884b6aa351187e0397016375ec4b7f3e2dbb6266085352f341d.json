@@ -1,0 +1,13 @@
+{
+ "key": "5c631d5817292884b6aa351187e0397016375ec4b7f3e2dbb6266085352f341d",
+ "created": "2026-12-05T03:34:40Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.`School`, ROUND(f.`Percent (%) Eligible FRPM (K-12)`, 6) AS `K-12 Eligible Meal Rate` FROM frpm f JOIN schools s ON f.`CDSCode` = s.`CDSCode` WHERE s.`SOC` = 66 ORDER BY f.`FRPM Count (K-12)` DESC LIMIT 5\"}",
+  "prompt_tokens": 2738,
+  "completion_tokens": 166,
+  "total_tokens": 2904,
+  "latency_ms": 947.7,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

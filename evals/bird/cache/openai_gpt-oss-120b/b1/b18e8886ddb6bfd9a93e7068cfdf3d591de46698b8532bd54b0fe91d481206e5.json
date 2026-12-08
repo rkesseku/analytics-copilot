@@ -1,0 +1,13 @@
+{
+ "key": "b18e8886ddb6bfd9a93e7068cfdf3d591de46698b8532bd54b0fe91d481206e5",
+ "created": "2026-12-06T22:51:00Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH latest AS (SELECT pa.player_api_id, pa.defensive_work_rate, pa.date FROM Player_Attributes pa WHERE pa.defensive_work_rate = 'medium' AND pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = pa.player_api_id AND defensive_work_rate = 'medium') ) SELECT ROUND(AVG(p.height), 2) AS average_height FROM Player p JOIN latest l ON p.player_api_id = l.player_api_id WHERE p.birthday BETWEEN '1990-01-01' AND '1995-12-31'\"}",
+  "prompt_tokens": 4867,
+  "completion_tokens": 200,
+  "total_tokens": 5067,
+  "latency_ms": 2820.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

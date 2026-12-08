@@ -1,0 +1,13 @@
+{
+ "key": "76b45c443e5922625f1c9e053ae5299c87c61e15a9265db8efe3baafea22e037",
+ "created": "2026-12-07T18:21:55Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.driverRef, d.nationality, d.dob FROM drivers d JOIN lapTimes lt_q2 ON d.driverId = lt_q2.driverId JOIN races r ON lt_q2.raceId = r.raceId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND NOT EXISTS (SELECT 1 FROM lapTimes lt_q3 WHERE lt_q3.driverId = d.driverId AND lt_q3.raceId = r.raceId)\"}",
+  "prompt_tokens": 1057,
+  "completion_tokens": 349,
+  "total_tokens": 1406,
+  "latency_ms": 4128.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

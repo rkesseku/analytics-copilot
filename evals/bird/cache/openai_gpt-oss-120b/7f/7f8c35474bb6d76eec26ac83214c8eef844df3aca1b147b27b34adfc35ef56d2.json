@@ -1,0 +1,13 @@
+{
+ "key": "7f8c35474bb6d76eec26ac83214c8eef844df3aca1b147b27b34adfc35ef56d2",
+ "created": "2026-12-08T08:10:23Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(CAST(no_member_cnt AS REAL) / total_cnt * 100, 2) AS percentage FROM (SELECT COUNT(*) AS total_cnt FROM major), (SELECT COUNT(*) AS no_member_cnt FROM major LEFT JOIN member ON major.major_id = member.link_to_major WHERE member.member_id IS NULL)\"}",
+  "prompt_tokens": 2184,
+  "completion_tokens": 141,
+  "total_tokens": 2325,
+  "latency_ms": 3861.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

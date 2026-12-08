@@ -1,0 +1,7 @@
+model,comparison,diff,lo,hi,p_boot
+openai/gpt-oss-120b,retrieved_vs_full,-0.05,-0.10833333333333334,0.0,0.0994
+openai/gpt-oss-120b,self_correct_vs_retrieved,0.008333333333333333,0.0,0.025,0.7334
+openai/gpt-oss-120b,self_correct_vs_full,-0.041666666666666664,-0.1,0.016666666666666666,0.2072
+openai/gpt-oss-20b,retrieved_vs_full,-0.17857142857142858,-0.32142857142857145,-0.03571428571428571,0.0074
+openai/gpt-oss-20b,self_correct_vs_retrieved,0.07142857142857142,0.0,0.17857142857142858,0.248
+openai/gpt-oss-20b,self_correct_vs_full,-0.10714285714285714,-0.2857142857142857,0.07142857142857142,0.3208

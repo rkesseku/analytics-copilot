@@ -1,0 +1,13 @@
+{
+ "key": "9f0b9eb5b3aa4c71ee94ce4634d4c4738e078a4bb7dfad244feb55fca86e3342",
+ "created": "2026-12-07T06:40:20Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH ws AS (SELECT e.event_id FROM `event` e WHERE e.event_name = 'Women''s Soccer' LIMIT 1), ws_count AS (SELECT COUNT(a.link_to_member) AS cnt FROM attendance a JOIN ws ON a.link_to_event = ws.event_id), fall_events AS (SELECT e.event_id FROM `event` e WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30'), fall_counts AS (SELECT fe.event_id, COUNT(a.link_to_member) AS cnt FROM fall_events fe LEFT JOIN attendance a ON a.link_to_event = fe.event_id GROUP BY fe.event_id), avg_fall AS (SELECT ROUND(AVG(cnt), 1) AS avg_cnt FROM fall_counts) SELECT ws_count.cnt AS women_attendance, avg_fall.avg_cnt AS average_attendance, CASE WHEN ws_count.cnt > avg_fall.avg_cnt THEN 'more' WHEN ws_count.cnt < avg_fall.avg_cnt THEN 'fewer' ELSE 'equal' END AS verdict FROM ws_count, avg_fall\"}",
+  "prompt_tokens": 1080,
+  "completion_tokens": 345,
+  "total_tokens": 1425,
+  "latency_ms": 6278.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

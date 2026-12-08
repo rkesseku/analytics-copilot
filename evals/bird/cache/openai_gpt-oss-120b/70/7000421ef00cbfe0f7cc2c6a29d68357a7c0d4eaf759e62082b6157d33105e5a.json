@@ -1,0 +1,13 @@
+{
+ "key": "7000421ef00cbfe0f7cc2c6a29d68357a7c0d4eaf759e62082b6157d33105e5a",
+ "created": "2026-12-05T16:58:35Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT FLOOR((JULIANDAY(MAX(dt)) - JULIANDAY(MIN(dt))) * 24 * 60) AS minutes FROM (SELECT datetime(t.`Date` || ' ' || t.`Time`) AS dt FROM `transactions_1k` t JOIN `gasstations` g ON t.`GasStationID` = g.`GasStationID` WHERE g.`Country` = 'CZE' AND t.`Price` > 1000)\"}",
+  "prompt_tokens": 796,
+  "completion_tokens": 212,
+  "total_tokens": 1008,
+  "latency_ms": 4176.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

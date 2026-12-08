@@ -1,0 +1,13 @@
+{
+ "key": "304a66bdc54ca6180e63ddd6e4cfac59bd60b5369bdf19a2f2412eb0e6468733",
+ "created": "2026-12-06T23:43:45Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(COALESCE(s.NumTstTakr, 0)), 2) AS avg_sat_test_takers FROM schools AS sch LEFT JOIN satscores AS s ON sch.CDSCode = s.cds WHERE sch.County = 'Los Angeles' AND strftime('%Y', sch.OpenDate) = '2007'\"}",
+  "prompt_tokens": 2877,
+  "completion_tokens": 313,
+  "total_tokens": 3190,
+  "latency_ms": 2104.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

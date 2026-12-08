@@ -1,0 +1,13 @@
+{
+ "key": "3040c625235fc05d0d9f94e464c548187937089662554124d22d3ac60672ecf3",
+ "created": "2026-12-06T05:54:46Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT `ID`) FROM `Examination` WHERE `Thrombosis` IS NOT NULL AND `Thrombosis` <> 0 AND `Examination Date` BETWEEN '1997-01-01' AND '1997-12-31'\"}",
+  "prompt_tokens": 1689,
+  "completion_tokens": 109,
+  "total_tokens": 1798,
+  "latency_ms": 4334.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "69bf5b270d7dd3c2c66be65cb507929abd0a89bcb177103e224b97e4bbce7f45",
+ "created": "2026-12-07T18:41:03Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT round(avg(s.height_cm),1) AS avg_height_cm, round(avg(s.weight_kg),1) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas'\"}",
+  "prompt_tokens": 820,
+  "completion_tokens": 179,
+  "total_tokens": 999,
+  "latency_ms": 1671.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

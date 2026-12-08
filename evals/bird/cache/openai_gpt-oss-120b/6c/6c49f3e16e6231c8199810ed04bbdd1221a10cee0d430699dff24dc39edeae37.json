@@ -1,0 +1,13 @@
+{
+ "key": "6c49f3e16e6231c8199810ed04bbdd1221a10cee0d430699dff24dc39edeae37",
+ "created": "2026-12-05T03:34:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.`City` FROM `schools` s JOIN `frpm` f ON s.`CDSCode` = f.`CDSCode` WHERE s.`CDSCode` = '1611920113902' AND f.`County Name` = 'Alameda' AND f.`NSLP Provision Status` = 'Breakfast Provision 2' AND f.`Low Grade` = '9' AND f.`High Grade` = '12'\"}",
+  "prompt_tokens": 2803,
+  "completion_tokens": 205,
+  "total_tokens": 3008,
+  "latency_ms": 788.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

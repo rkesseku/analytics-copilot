@@ -1,0 +1,13 @@
+{
+ "key": "577251b3ce582c97536693c282dc47d2d831b38949f31302658538ad39504895",
+ "created": "2026-12-07T10:05:50Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT c.uuid) FROM cards c JOIN legalities l ON c.uuid = l.uuid WHERE c.borderColor = 'white' AND l.status = 'Banned'\"}",
+  "prompt_tokens": 3934,
+  "completion_tokens": 129,
+  "total_tokens": 4063,
+  "latency_ms": 47047.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

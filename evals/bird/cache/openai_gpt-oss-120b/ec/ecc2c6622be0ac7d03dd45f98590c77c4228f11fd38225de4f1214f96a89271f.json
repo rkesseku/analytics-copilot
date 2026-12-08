@@ -1,0 +1,13 @@
+{
+ "key": "ecc2c6622be0ac7d03dd45f98590c77c4228f11fd38225de4f1214f96a89271f",
+ "created": "2026-12-05T21:43:07Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH rare_elements AS (SELECT element FROM atom GROUP BY element HAVING COUNT(DISTINCT molecule_id)=1), rare_atoms AS (SELECT a.atom_id, a.molecule_id FROM atom a JOIN rare_elements r ON a.element=r.element), bond_counts AS (SELECT ra.molecule_id, COUNT(DISTINCT c.bond_id) AS bond_cnt FROM rare_atoms ra LEFT JOIN connected c ON ra.atom_id=c.atom_id OR ra.atom_id=c.atom_id2 GROUP BY ra.molecule_id) SELECT bc.molecule_id, bc.bond_cnt FROM bond_counts bc JOIN molecule m ON bc.molecule_id=m.molecule_id WHERE m.label='+' ORDER BY bc.molecule_id\"}",
+  "prompt_tokens": 824,
+  "completion_tokens": 316,
+  "total_tokens": 1140,
+  "latency_ms": 2073.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

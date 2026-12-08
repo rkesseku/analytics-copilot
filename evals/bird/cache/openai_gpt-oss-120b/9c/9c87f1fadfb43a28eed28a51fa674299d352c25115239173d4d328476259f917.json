@@ -1,0 +1,13 @@
+{
+ "key": "9c87f1fadfb43a28eed28a51fa674299d352c25115239173d4d328476259f917",
+ "created": "2026-12-07T14:10:20Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.`A2` AS district, ROUND(((d.`A13` - d.`A12`) / d.`A12`) * 100.0, 2) AS unemployment_change_percent FROM loan l JOIN account a ON l.`account_id` = a.`account_id` JOIN district d ON a.`district_id` = d.`district_id` WHERE l.`status` = 'D' AND d.`A12` IS NOT NULL AND d.`A13` IS NOT NULL GROUP BY d.`district_id`\"}",
+  "prompt_tokens": 1757,
+  "completion_tokens": 207,
+  "total_tokens": 1964,
+  "latency_ms": 4350.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

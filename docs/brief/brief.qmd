@@ -11,7 +11,6 @@ format:
     margin: {x: 1in, top: 1in, bottom: 0.95in}
     fontsize: 10.5pt
     mainfont: "Libertinus Serif"
-    section-numbering: "1.1"
     toc: false
 ---
 
@@ -71,32 +70,21 @@ format:
 // Title block
 #align(center)[
   #set par(justify: false, first-line-indent: 0pt)
-  #v(0.2em)
-  #text(size: 16.5pt, weight: "bold")[Analytics Copilot]
-  #v(0.35em)
-  #text(size: 11.5pt, style: "italic")[Safe, conversational text-to-SQL with schema retrieval, charts, commentary and a regression harness]
-  #v(0.9em)
-  #text(size: 11pt)[Reagan Kesseku, Ph.D.]
-  #v(0.2em)
-]
-#v(0.6em)
-#pad(x: 0.45in)[
-  #set text(size: 9.6pt)
-  #set par(first-line-indent: 0pt, justify: true)
-  #align(center)[#text(weight: "bold", size: 9.6pt)[Abstract]]
-  #v(-0.2em)
-  Business users have far more data questions than analysts can answer, and a naive pipeline in which a language model writes SQL and the system runs it is both unsafe and unmeasured. This project builds a copilot that turns a plain-English question into SQL, validates it, runs it, charts the result and writes a short commentary. A parser-based validator built on sqlglot is the only path to the database. It accepts a single SELECT over four allow-listed tables and adds a row limit. A regression harness scores the copilot on a 25-question bank by execution accuracy and an LLM judge. I verified the safety layer and harness offline. All 108 tests pass, all 25 gold queries execute on the seeded demo database, and the validator rejected 7 of 7 unsafe or invalid inputs. A review for this brief found a way to bypass the table allow list through a CTE name, which is now fixed and tested. No accuracy figure for a live model exists yet, because that run needs an API key.
+  #v(0.1em)
+  #text(size: 16pt, weight: "bold")[Analytics Copilot]
   #v(0.3em)
-  #emph[Keywords:] text-to-SQL, retrieval-augmented generation, LLM evaluation, SQL safety, Databricks
+  #text(size: 11pt, style: "italic")[How often does a plain-English data assistant get hard questions right? A measured answer on a public benchmark]
+  #v(0.7em)
+  #text(size: 11pt)[Reagan Kesseku, Ph.D.]
 ]
+#v(0.4em)
 ```
 
 ```{=typst}
 #keyresults[
-- 108 tests pass offline, and all 25 gold queries validate and execute on the seeded DuckDB demo database.
-- The validator blocked 7 of 7 unsafe or invalid inputs (DROP, DELETE, UPDATE, two off-list tables, a tableless query, stacked statements).
-- A CTE-name bypass of the allow list was found in review, fixed and covered by new tests.
-- No live-model accuracy yet. Stack: Python, sqlglot, DuckDB, Databricks SQL adapter, Groq client, Pydantic, pytest.
+- *Headline.* On hard questions against real databases it has never seen, the copilot returns the correct answer about *3 times in 10* (29.2%, 95% CI 20.8 to 37.5, 120 BIRD Mini-Dev questions, open model gpt-oss-120b).
+- *Against the public bar.* That is just above the weakest model on the official BIRD 2026 baseline table (21.2%) and far below the best (90.0%).
+- *What to fix first.* Trimming the schema to save 29% of prompt tokens cost 5 points, all of it on questions where a needed table was dropped. Error-driven retries repaired 1 of 19 failures.
 ]
 ```
 
@@ -106,82 +94,29 @@ format:
 
 # The problem
 
-Most organizations have many more data questions than analysts to answer them. Text-to-SQL tools promise to close that gap by letting anyone ask in plain English, but connecting a language model straight to a database creates two serious risks. The first is safety. A model, or a prompt injection attack [@greshake2023], could emit a `DROP TABLE` or read a table it should not see. The second is trust. A query that runs is not always a query that is right, and without a measured accuracy number nobody can tell whether a change to the model or prompt made things better or worse.
-
-This project is a small, complete reference for building such a tool responsibly. It answers a question end to end with SQL, a result table, a chart and a written summary. It places a validator between the model and the database, and it ships the tooling needed to track accuracy over time. It runs on an in-memory DuckDB demo database by default, so anyone can try it without infrastructure. For a question such as "What are the top 3 product categories by revenue for delivered orders?", the CLI returns the generated SQL with the tables used, a confidence score and rationale, the result rows, an optional PNG chart (`--chart`) and a short summary with caveats for an executive reader.
+Business users have far more data questions than analysts can answer. A text-to-SQL copilot lets anyone ask in plain English, but a manager deciding whether to hand one to staff needs two assurances. It must never damage or leak data, and its answers must be right often enough to rely on. The validator, the only path from the language model to the database, provides the first. This brief measures the second on a public benchmark.
 
 # Approach
 
-## Architecture
-
-The pipeline is a thin facade (`AnalyticsCopilot.ask`) over five replaceable parts (@fig-arch). The model, retriever and database each sit behind a `Protocol` (`LLMClient`, `SchemaRetriever`, `Backend`), so tests inject fakes and run with no network, and a different model, retriever or database can be swapped in without touching the rest. Following retrieval-augmented generation [@lewis2020rag], the retriever first finds the tables relevant to the question and formats their business descriptions for the prompt. The model then returns structured output (SQL, tables used, confidence and rationale), which Pydantic parses. sqlglot parses the SQL in the active backend's dialect and applies the checks described next. Only validated SQL reaches the backend. Finally, `viz.py` picks a chart type from the shape of the result, and a second model call writes the commentary.
-
-![Architecture. The model proposes SQL, and the validator is the only path to the database.](figures/architecture.png){#fig-arch width=100%}
-
-## The validator is the trusted boundary
-
-Three checks run on every statement. sqlglot first parses it, and invalid SQL is rejected. The statement must then be a single `SELECT` at the top level, and any nested mutation node is rejected. Finally, every referenced table is checked against an allow list (`customers`, `products`, `orders`, `order_items`). Names defined in a `WITH` clause are treated as virtual tables, but only when they are referenced without a schema or catalog qualifier. A `LIMIT 1000` is added when the query has none. I chose a parser-based check over regular expressions or prompt instructions because it judges the syntax tree the database would execute, not the surface text, and it does not depend on the model behaving well. @fig-val shows the validator on real inputs.
-
-![Validator outcomes on real inputs, produced by running `SQLValidator` for this brief. The last row is truncated. Its full text is `WITH tables AS (SELECT 1) SELECT * FROM information_schema.tables`, the bypass described in the text.](figures/validator.png){#fig-val width=100%}
-
-Reviewing the validator for this brief turned up a real hole. The CTE check originally skipped any table whose name matched a CTE, so `WITH tables AS (...) SELECT * FROM information_schema.tables` read a system table, and a CTE named `admin_users` would have unlocked `main.admin_users` in the same way. The skip now applies only to unqualified names, both examples are rejected, and regression tests cover them. The episode is a reminder that a parser is only as strong as the rules applied to its tree. One smaller quirk remains. The stacked-statement example is blocked, but sqlglot reports it as "got BLOCK" rather than naming the second statement, so the decision is right and the message is unhelpful.
-
-## Schema metadata and backends
-
-Hand-written table and column descriptions carry business meaning that introspection cannot supply. For example, `unit_price` on an order line is the price at the time of the order, not the current list price. The retriever matches keywords, with weights on table names, column names, example values and descriptions. The demo schema has four tables, and the retriever returns all four for every question I checked (the default `top_k` is 4), so retrieval is in place but does no real selection yet. It sits behind a protocol so that an embedding-based retriever can replace it once schemas grow.
-
-A small `Backend` protocol separates the pipeline from the engine. DuckDB is the default. A Databricks SQL Warehouse adapter (an optional extra configured through `DATABRICKS_*` environment variables, with Unity Catalog introspection through `information_schema`) is selected with `--backend databricks`. Both model calls use constrained, validated outputs, and the parser tolerates markdown fences.
-
-## How accuracy is measured
-
-The harness (`python -m analytics_copilot.evals`) runs the copilot over a versioned query bank and scores two things. *Execution accuracy* compares the result rows of the generated SQL with those of the gold SQL. It ignores row order and column names and treats numbers as equal within a tolerance. A *commentary score* comes from an LLM judge [@zheng2023judge] that rates faithfulness, relevance and clarity from 1 to 5 against the actual result rows, and the mean rating is normalized to the range 0 to 1. The harness writes JSON and Markdown reports and returns a nonzero exit code when accuracy falls below `--min-accuracy`, so it can gate CI.
+The copilot retrieves the tables relevant to a question, asks a language model for SQL, checks that SQL with a parser-based validator (a single read-only `SELECT` over allow-listed tables), and only then runs it. I tested it on BIRD, a text-to-SQL benchmark built on large real databases with messy values [@li2023bird], using 120 questions sampled by database from the 500-question 2026 Mini-Dev SQLite set [@birdminidev2026]. Almost all (116) are labelled challenging. The model was the open gpt-oss-120b on the free Groq tier, whose daily token quota set the sample size. Each question ran three ways: with the full database schema, with only the three tables a keyword retriever picked, and with that retrieved schema plus a self-correction loop that feeds validator and database errors back to the model for up to two retries. An answer counts as correct when its rows match the reference answer's rows, which is BIRD's own rule.
 
 # Results
 
-I ran every check in @tbl-results for this brief. None of them needs a model key.
+![Execution accuracy of the copilot (120 questions, 95% bootstrap CI) beside the fixed-prompt baselines published with the 2026 BIRD Mini-Dev release (500 SQLite questions) [@birdminidev2026].](figures/bird_accuracy.png){#fig-acc width=76%}
 
-| Check | Result |
-|:-------------------------------------------------|:-------------------------------------------------|
-| Test suite (`python -m pytest -q`) | 108 passed |
-| Query bank | 25 questions: revenue 11, simple 5, aggregation 4, time 4, join 1 |
-| Gold SQL on the seeded demo database (seed 42, anchor date 2026-05-22) | 25 of 25 pass the validator and execute |
-| Demo data size | 10 customers, 15 products, 120 orders, 296 order items |
-| Unsafe or invalid SQL (DROP, DELETE, UPDATE, two off-list tables, no table, stacked statements) | 7 of 7 blocked |
-| CTE name shadowing a qualified table (found and fixed in this review) | 2 of 2 blocked |
-| Chart rendering in `viz.py` (unit tests) | line and bar PNGs written, single-value result skipped |
+With the full schema the copilot answered 35 of 120 questions correctly (29.2%). @fig-acc places that against the BIRD team's published baselines. It clears the weakest model on the table and trails the next one up, GLM-5.3, by about 22 points. The comparison is approximate, because the baselines use BIRD's prompt on all 500 questions, but the gap to the stronger models is far wider than the uncertainty.
 
-: Offline verification. The test suite grew from 104 to 108 with the new validator tests and a test that runs every gold query through the validator and the demo database. {#tbl-results tbl-colwidths="[52,48]"}
+![Left: accuracy split by whether the retriever kept every table the question needs. Right: causes of 25 randomly sampled wrong answers, labelled by hand.](figures/bird_breakdown.png){#fig-breakdown width=82%}
 
-These checks show that the safety layer rejects the inputs it was designed to reject and that the evaluation machinery runs end to end. The seven blocked inputs include `SELECT 1`, which is harmless but references no table, so the count measures coverage of the validator's rules rather than seven distinct attacks. The checks do not show how accurate any model is. The README states that the harness is tested with stub model clients, and the CI job runs the live evaluation only if a `GROQ_API_KEY` secret is configured. I make no claim about how well any model does on the bank.
+Narrowing the schema to three tables cut prompt tokens by 29% and lowered accuracy to 24.2%, a paired loss of 5.0 points (95% CI $-10.8$ to 0.0). @fig-breakdown (left) shows where it came from. When the retriever kept every needed table (75 questions), accuracy was the same as with the full schema. When it dropped one (45 questions), accuracy fell from 24% to 11%. Self-correction added 0.23 calls per question and repaired one question out of 19 it retried. Twelve of the others ended as clean-running wrong answers, which is worse for a user than a visible error. In a hand-labelled sample of 25 failures (@fig-breakdown, right), schema linking (11) and wrong filters (8) led, and five of the filter errors treated a placeholder such as a weight of 0 as real data. The validator blocked 9 of 240 first attempts. Six were justified, mostly placeholder queries and invented tables, and three were safe `UNION` queries it rejects by design.
 
-::: {#fig-charts layout-ncol=2}
-![Monthly 2025 revenue (12 rows). A date column plus a numeric column gives a line chart.](figures/viz_line.png){#fig-viz}
+# What it means
 
-![Top 3 product categories by delivered revenue. A category column plus a numeric column gives a bar chart.](figures/viz_bar.png){#fig-bar}
+On hard questions this copilot, with this open model, is a drafting aid that needs review, not a tool to trust unattended. The safety boundary holds, and accuracy can now be tracked. The clearest gains are a retriever judged by whether it keeps the needed tables rather than by prompt size, column profiles that flag placeholder values, and a stronger model.
 
-Gold-query results on the demo database, drawn as the chart type that `viz.py` chooses for each result shape.
-:::
+# Limitations
 
-The bank also limits what a future score could mean. Revenue questions are 11 of 25, and only one question focuses on joins, so a score would say more about revenue queries than about joins (@fig-bank). The bank and the text-to-SQL prompt were written together. The prompt tells the model to filter revenue to `orders.status = 'delivered'`, which 14 of the 25 gold queries rely on, so the bank is a regression suite for this prompt rather than a held-out benchmark. The scoring rules are also lenient in ways a reader should know. Columns are compared by position, row order is ignored even for top-N questions, numbers match within an absolute tolerance of 0.01, and the gold SQL does not receive the `LIMIT 1000` that generated SQL does.
-
-![Query bank composition (25 questions, version 1).](figures/bank_composition.png){#fig-bank width=55%}
-
-# What this means in practice
-
-The project shows a safety-first pattern for putting a language model in front of a database. The trust boundary is a SQL parser with concrete, demonstrated rejections, not a prompt instruction, and the review that found the CTE bypass shows why such a boundary needs adversarial tests of its own. The measurement tooling, a versioned bank with gold SQL, order-insensitive result comparison and an LLM judge, exists before any accuracy claim, so the first live score can be tracked from then on. The architecture keeps every external dependency behind a protocol, which is why the end-to-end pipeline tests run in CI with no network or keys.
-
-# Limitations and next steps
-
-- **No live accuracy.** There is no recorded baseline from a live model. The first step is to run the harness with a model key and publish the report.
-- **Validator gaps.** On Databricks the validator checks table names but not the catalog or schema qualifier. There is no allow list of functions, set operations such as `UNION` are rejected even when every branch is safe, and a `LIMIT` written by the model is kept as is rather than capped at 1,000. Query cost is not limited beyond the row limit.
-- **Database permissions.** The DuckDB connection is writable and leaves external file access on, so the validator is the only safeguard. A read-only connection would add a second layer.
-- **Databricks untested live.** The adapter has unit tests against a fake connection only. Nothing is seeded there, and the model still sees the demo metadata.
-- **Small, synthetic data.** Ten customers say little about scale or messy real schemas, and a four-table schema does not exercise retrieval.
-- **Missing features.** There is no self-correction loop, so a failed query is not fed back to the model. Token and latency accounting is not yet plumbed through (the pipeline reports 0), and Groq is the only supported provider.
-
-# How to run it
-
-After `pip install -e ".[dev]"`, copy `.env.example` to `.env` and add `GROQ_API_KEY` for live use. `python -m pytest -q` runs offline with no key. `python -m analytics_copilot.cli "Top 3 categories by revenue" --chart out.png` answers one question, and `--interactive` starts a session. `python -m analytics_copilot.evals --min-accuracy 0.8` runs the harness (it needs a key), and `--no-judge --limit 5` gives a quick run. `python docs/brief/export_figure_data.py` followed by `Rscript docs/brief/make_figures.R` rebuilds the figures.
+The sample is 120 of 500 questions on one model, so intervals span about 17 points. The prompt differs from BIRD's fixed prompt, so this is not a leaderboard entry. One person labelled the failures. The smaller gpt-oss-20b finished only 28 questions before its shared quota ran out, so its partial results appear only in the technical report (`docs/brief/technical_report.pdf`), along with the full method, costs and paired statistics.
 
 # References {.unnumbered}
 

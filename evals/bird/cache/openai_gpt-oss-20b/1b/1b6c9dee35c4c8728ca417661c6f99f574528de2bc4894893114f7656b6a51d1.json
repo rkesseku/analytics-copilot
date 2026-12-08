@@ -1,0 +1,13 @@
+{
+ "key": "1b6c9dee35c4c8728ca417661c6f99f574528de2bc4894893114f7656b6a51d1",
+ "created": "2026-12-05T03:48:14Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON m.member_id = e.link_to_member WHERE e.cost > (SELECT AVG(cost) FROM expense)\"}",
+  "prompt_tokens": 2130,
+  "completion_tokens": 87,
+  "total_tokens": 2217,
+  "latency_ms": 20671.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

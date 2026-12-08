@@ -1,0 +1,13 @@
+{
+ "key": "ac6f825f4769bdbfc2d4dcfcbb71c30b089e88c254d5ee0b3494d65fce0aff82",
+ "created": "2026-12-08T11:48:45Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH triple_molecules AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '#' ) , counts AS (SELECT m.label, COUNT(*) AS cnt FROM molecule m JOIN triple_molecules tm ON m.molecule_id = tm.molecule_id GROUP BY m.label) , totals AS (SELECT SUM(cnt) AS total FROM counts) SELECT ROUND(CASE WHEN label = '+' THEN cnt*100.0/total END, 2) AS carcinogenic_percent, ROUND(CASE WHEN label = '-' THEN cnt*100.0/total END, 2) AS non_carcinogenic_percent FROM counts, totals WHERE label IN ('+','-')\"}",
+  "prompt_tokens": 769,
+  "completion_tokens": 237,
+  "total_tokens": 1006,
+  "latency_ms": 918.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

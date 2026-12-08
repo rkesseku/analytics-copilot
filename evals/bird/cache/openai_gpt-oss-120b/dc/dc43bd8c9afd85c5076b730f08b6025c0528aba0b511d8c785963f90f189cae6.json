@@ -1,0 +1,13 @@
+{
+ "key": "dc43bd8c9afd85c5076b730f08b6025c0528aba0b511d8c785963f90f189cae6",
+ "created": "2026-12-06T02:50:12Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(*) AS female_admitted_1998 FROM Patient WHERE SEX = 'F' AND `First Date` BETWEEN '1998-01-01' AND '1998-12-31' AND Admission LIKE '+%'}",
+  "prompt_tokens": 1707,
+  "completion_tokens": 92,
+  "total_tokens": 1799,
+  "latency_ms": 31468.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

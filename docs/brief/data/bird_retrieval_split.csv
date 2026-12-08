@@ -1,0 +1,13 @@
+model,split,n,config,ex
+openai/gpt-oss-120b,all_gold_tables_retrieved,75,full_schema,0.32
+openai/gpt-oss-120b,all_gold_tables_retrieved,75,retrieved,0.32
+openai/gpt-oss-120b,all_gold_tables_retrieved,75,self_correct,0.3333333333333333
+openai/gpt-oss-120b,gold_table_missed,45,full_schema,0.24444444444444444
+openai/gpt-oss-120b,gold_table_missed,45,retrieved,0.1111111111111111
+openai/gpt-oss-120b,gold_table_missed,45,self_correct,0.1111111111111111
+openai/gpt-oss-20b,all_gold_tables_retrieved,16,full_schema,0.1875
+openai/gpt-oss-20b,all_gold_tables_retrieved,16,retrieved,0.125
+openai/gpt-oss-20b,all_gold_tables_retrieved,16,self_correct,0.25
+openai/gpt-oss-20b,gold_table_missed,12,full_schema,0.5
+openai/gpt-oss-20b,gold_table_missed,12,retrieved,0.16666666666666666
+openai/gpt-oss-20b,gold_table_missed,12,self_correct,0.16666666666666666

@@ -1,0 +1,13 @@
+{
+ "key": "12b39e0307cb26c500d1fff357de69d21692ff2a097fdd2f869a9dfc5640820b",
+ "created": "2026-12-06T14:56:08Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COALESCE(SUM(u.Reputation),0) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'}",
+  "prompt_tokens": 1596,
+  "completion_tokens": 147,
+  "total_tokens": 1743,
+  "latency_ms": 800.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

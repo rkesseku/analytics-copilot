@@ -1,0 +1,13 @@
+{
+ "key": "82c9e114985425134c8bf83b0b85c4de2bf34a9209f5e02ee0945147ed27b392",
+ "created": "2026-12-05T08:34:40Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.name, COALESCE(cs.total_points,0) AS career_points, c.url FROM constructors c LEFT JOIN (SELECT constructorId, SUM(points) AS total_points FROM constructor_standings GROUP BY constructorId) cs ON c.constructorId = cs.constructorId WHERE c.nationality='Italian' ORDER BY career_points DESC LIMIT 3\"}",
+  "prompt_tokens": 827,
+  "completion_tokens": 189,
+  "total_tokens": 1016,
+  "latency_ms": 3780.2,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

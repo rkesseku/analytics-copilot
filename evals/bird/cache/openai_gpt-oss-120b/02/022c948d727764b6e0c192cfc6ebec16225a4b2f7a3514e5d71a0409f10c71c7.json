@@ -1,0 +1,13 @@
+{
+ "key": "022c948d727764b6e0c192cfc6ebec16225a4b2f7a3514e5d71a0409f10c71c7",
+ "created": "2026-12-07T08:16:10Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT client.client_id, client.gender, client.birth_date, NULL AS card_type, (strftime('%Y','1994-01-01') - strftime('%Y',client.birth_date)) AS age_at_issue, COUNT(loan.loan_id) AS number_of_loans, COALESCE(SUM(loan.amount),0) AS total_amount_borrowed, CASE WHEN COUNT(loan.loan_id)>0 AND (strftime('%Y','1994-01-01') - strftime('%Y',client.birth_date))<30 THEN 'Young borrower' WHEN COUNT(loan.loan_id)>0 THEN 'Mature borrower' ELSE 'Non-borrower' END AS borrower_classification, district.name AS district_name, district.average_salary, RANK() OVER (PARTITION BY client.gender ORDER BY (strftime('%Y','1994-01-01') - strftime('%Y',client.birth_date))) AS age_rank_within_gender FROM client JOIN district ON client.district_id = district.district_id LEFT JOIN loan ON loan.account_id = client.client_id GROUP BY client.client_id ORDER BY client.client_id\"}",
+  "prompt_tokens": 889,
+  "completion_tokens": 266,
+  "total_tokens": 1155,
+  "latency_ms": 12456.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

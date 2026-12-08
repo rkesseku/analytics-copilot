@@ -1,0 +1,13 @@
+{
+ "key": "860d565904fe7df02f0527d59388bf51b2310a0666915935e6b059c66a4f2ca4",
+ "created": "2026-12-05T07:47:54Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH q3_seconds AS (\\n  SELECT driverId,\\n         CAST(SUBSTR(q3,1,2) AS INTEGER)*60*1000 + CAST(SUBSTR(q3,4,2) AS INTEGER)*1000 + CAST(SUBSTR(q3,7,3) AS INTEGER) AS ms\\n  FROM qualifying\\n), min_ms AS (\\n  SELECT MIN(ms) AS min_ms FROM q3_seconds\\n)\\nSELECT DISTINCT d.nationality\\nFROM q3_seconds qs\\nJOIN drivers d ON qs.driverId = d.driverId\\nJOIN min_ms m ON qs.ms = m.min_ms;\"}",
+  "prompt_tokens": 1066,
+  "completion_tokens": 266,
+  "total_tokens": 1332,
+  "latency_ms": 20970.5,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

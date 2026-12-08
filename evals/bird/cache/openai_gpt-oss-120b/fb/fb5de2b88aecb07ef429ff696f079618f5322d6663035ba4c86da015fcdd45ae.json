@@ -1,0 +1,13 @@
+{
+ "key": "fb5de2b88aecb07ef429ff696f079618f5322d6663035ba4c86da015fcdd45ae",
+ "created": "2026-12-07T19:45:00Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH abnormal AS (SELECT p.ID, CAST(l.RNP AS INTEGER) AS rnp FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.Admission = '-' AND l.SSA IS NOT NULL AND l.SSA NOT IN ('negative','0')) SELECT ID, rnp FROM abnormal WHERE rnp = (SELECT MAX(rnp) FROM abnormal)\"}",
+  "prompt_tokens": 1742,
+  "completion_tokens": 292,
+  "total_tokens": 2034,
+  "latency_ms": 1049.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

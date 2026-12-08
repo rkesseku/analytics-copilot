@@ -1,0 +1,13 @@
+{
+ "key": "60bbced961b4af1db1b9e51219c55c81599c39b6cf896725382a42ac3ad3bdff",
+ "created": "2026-12-05T18:21:42Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT m.first_name, m.last_name, m.phone FROM member m WHERE EXISTS (SELECT 1 FROM expense e WHERE e.link_to_member = m.member_id AND e.cost > (SELECT AVG(cost) FROM expense))\"}",
+  "prompt_tokens": 2130,
+  "completion_tokens": 109,
+  "total_tokens": 2239,
+  "latency_ms": 647.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

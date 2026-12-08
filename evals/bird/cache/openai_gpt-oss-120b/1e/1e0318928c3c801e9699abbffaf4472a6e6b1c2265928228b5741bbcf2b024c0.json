@@ -1,0 +1,13 @@
+{
+ "key": "1e0318928c3c801e9699abbffaf4472a6e6b1c2265928228b5741bbcf2b024c0",
+ "created": "2026-12-07T15:08:42Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.`U-PRO` AS INTEGER) >= 3)\"}",
+  "prompt_tokens": 1740,
+  "completion_tokens": 299,
+  "total_tokens": 2039,
+  "latency_ms": 59088.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

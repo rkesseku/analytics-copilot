@@ -1,0 +1,13 @@
+{
+ "key": "c59f08e9f0e8d1e53e8bc004e3589ee16a5323197b24540deaa08202afa31dfb",
+ "created": "2026-12-07T13:42:32Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(l.`TP` - 8.5), 3) AS avg_deviation FROM `Examination` e JOIN `Patient` p ON e.`ID` = p.`ID` JOIN `Laboratory` l ON e.`ID` = l.`ID` WHERE p.`SEX` = 'F' AND e.`Diagnosis` LIKE '%SLE%' AND l.`TP` > 8.5\"}",
+  "prompt_tokens": 1800,
+  "completion_tokens": 169,
+  "total_tokens": 1969,
+  "latency_ms": 2379.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

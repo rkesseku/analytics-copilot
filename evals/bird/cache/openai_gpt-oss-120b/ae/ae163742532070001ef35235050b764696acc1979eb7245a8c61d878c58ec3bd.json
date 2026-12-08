@@ -1,0 +1,13 @@
+{
+ "key": "ae163742532070001ef35235050b764696acc1979eb7245a8c61d878c58ec3bd",
+ "created": "2026-12-07T11:13:19Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(*) FROM atom a WHERE a.molecule_id IN (SELECT a2.molecule_id FROM connected c JOIN atom a2 ON a2.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE b.bond_type = '#' UNION SELECT a2.molecule_id FROM connected c JOIN atom a2 ON a2.atom_id = c.atom_id2 JOIN bond b ON b.bond_id = c.bond_id WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT molecule_id FROM atom WHERE element IN ('p','br'))\"}",
+  "prompt_tokens": 627,
+  "completion_tokens": 558,
+  "total_tokens": 1185,
+  "latency_ms": 52838.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

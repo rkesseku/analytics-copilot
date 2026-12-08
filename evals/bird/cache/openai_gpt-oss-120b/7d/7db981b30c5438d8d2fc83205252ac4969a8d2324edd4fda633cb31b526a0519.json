@@ -1,0 +1,13 @@
+{
+ "key": "7db981b30c5438d8d2fc83205252ac4969a8d2324edd4fda633cb31b526a0519",
+ "created": "2026-12-07T13:26:50Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH target_county AS (SELECT `County Name` AS county FROM frpm WHERE `CDSCode` = '1612590125716'), filtered AS (SELECT f.*, ROUND(`Free Meal Count (K-12)`/`Enrollment (K-12)`*100,2) AS free_pct, ROUND(`FRPM Count (K-12)`/`Enrollment (K-12)`*100,2) AS frpm_pct FROM frpm f JOIN target_county tc ON f.`County Name` = tc.county WHERE `Free Meal Count (K-12)` > 500 AND `FRPM Count (K-12)` < 700), sat AS (SELECT s.`cds`, (s.`AvgScrRead` + s.`AvgScrMath` + s.`AvgScrWrite`) AS total_sat FROM satscores s) SELECT tc.county AS `County Name`, COUNT(*) AS `Number of Schools`, ROUND(AVG(free_pct),2) AS `Avg Free-Meal %`, ROUND(AVG(frpm_pct),2) AS `Avg FRPM %`, SUM(`Charter School (Y/N)`) AS `Charter Schools`, COUNT(*) - SUM(`Charter School (Y/N)`) AS `Non-Charter Schools`, ROUND(AVG(s.total_sat),2) AS `Avg SAT Score` FROM filtered f JOIN target_county tc ON 1=1 LEFT JOIN sat s ON f.`CDSCode` = s.`cds` WHERE s.total_sat IS NOT NULL GROUP BY tc.county\"}",
+  "prompt_tokens": 2981,
+  "completion_tokens": 599,
+  "total_tokens": 3580,
+  "latency_ms": 4660.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "9433b3e61f0049ab5b2167dafa040fae691c18a56aaa2d58a82772963cb3d6c2",
+ "created": "2026-12-08T02:07:35Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COALESCE(SUM(p.Score),0) FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Body LIKE '%' || (SELECT Title FROM posts WHERE Title = 'A Probability distribution value exceeding 1 is OK?') || '%'\"}}",
+  "prompt_tokens": 1342,
+  "completion_tokens": 350,
+  "total_tokens": 1692,
+  "latency_ms": 1117.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

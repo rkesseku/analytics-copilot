@@ -71,3 +71,8 @@ output/
 
 # Eval run output
 evals/reports/
+
+# Benchmark data (download with scripts/download_bird.sh)
+data/raw/
+*.zip
+evals/bird/*.log

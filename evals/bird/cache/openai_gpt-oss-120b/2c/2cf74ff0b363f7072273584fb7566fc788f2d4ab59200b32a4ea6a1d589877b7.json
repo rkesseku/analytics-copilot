@@ -1,0 +1,13 @@
+{
+ "key": "2cf74ff0b363f7072273584fb7566fc788f2d4ab59200b32a4ea6a1d589877b7",
+ "created": "2026-12-07T15:43:12Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH max_vals AS (SELECT p.Admission, MAX(l.`T-CHO`) AS max_tcho FROM Laboratory l JOIN Patient p ON l.ID = p.ID GROUP BY p.Admission) SELECT p.Admission, l.ID, l.`T-CHO` FROM Laboratory l JOIN Patient p ON l.ID = p.ID JOIN max_vals m ON p.Admission = m.Admission AND l.`T-CHO` = m.max_tcho WHERE p.Admission = '+' UNION ALL SELECT p.Admission, l.ID, l.`T-CHO` FROM Laboratory l JOIN Patient p ON l.ID = p.ID JOIN max_vals m ON p.Admission = m.Admission AND l.`T-CHO` = m.max_tcho WHERE p.Admission = '-' ORDER BY Admission DESC\"}",
+  "prompt_tokens": 1746,
+  "completion_tokens": 230,
+  "total_tokens": 1976,
+  "latency_ms": 4199.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

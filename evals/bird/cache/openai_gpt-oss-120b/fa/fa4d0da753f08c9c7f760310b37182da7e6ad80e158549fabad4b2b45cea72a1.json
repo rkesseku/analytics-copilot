@@ -1,0 +1,13 @@
+{
+ "key": "fa4d0da753f08c9c7f760310b37182da7e6ad80e158549fabad4b2b45cea72a1",
+ "created": "2026-12-08T01:36:07Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT b.`bond_id`, b.`molecule_id` FROM `bond` b JOIN `molecule` m ON b.`molecule_id` = m.`molecule_id` WHERE m.`label` = '+' AND 0 = 1\"}",
+  "prompt_tokens": 521,
+  "completion_tokens": 173,
+  "total_tokens": 694,
+  "latency_ms": 846.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

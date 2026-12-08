@@ -1,0 +1,13 @@
+{
+ "key": "8442b07dff9b2cb59376d9201e0a54ea50c04889907912e82f57a80890088fec",
+ "created": "2026-12-05T20:46:24Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH race AS (SELECT raceId FROM races WHERE year = 1957 AND name = 'British Grand Prix') SELECT ROUND(100.0 * (SELECT COUNT(*) FROM results r JOIN status s ON r.statusId = s.statusId WHERE r.raceId = (SELECT raceId FROM race) AND s.status = 'Finished') / (SELECT COUNT(*) FROM results r2 WHERE r2.raceId = (SELECT raceId FROM race)), 2) AS percentage\"}",
+  "prompt_tokens": 3027,
+  "completion_tokens": 353,
+  "total_tokens": 3380,
+  "latency_ms": 4319.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

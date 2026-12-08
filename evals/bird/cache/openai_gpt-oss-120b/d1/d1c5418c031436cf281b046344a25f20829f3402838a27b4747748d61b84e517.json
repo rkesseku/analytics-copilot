@@ -1,0 +1,13 @@
+{
+ "key": "d1c5418c031436cf281b046344a25f20829f3402838a27b4747748d61b84e517",
+ "created": "2026-12-06T04:43:09Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH bonded AS (SELECT c.atom_id2 AS atom FROM connected c JOIN atom a ON a.atom_id = c.atom_id WHERE a.element = 'cl' UNION SELECT c.atom_id AS atom FROM connected c JOIN atom a ON a.atom_id = c.atom_id2 WHERE a.element = 'cl') SELECT COUNT(DISTINCT atom) AS count FROM bonded\"}",
+  "prompt_tokens": 731,
+  "completion_tokens": 285,
+  "total_tokens": 1016,
+  "latency_ms": 4111.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

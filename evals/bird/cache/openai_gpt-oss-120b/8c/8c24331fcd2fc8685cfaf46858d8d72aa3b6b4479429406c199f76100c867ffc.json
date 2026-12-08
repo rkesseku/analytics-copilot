@@ -1,0 +1,13 @@
+{
+ "key": "8c24331fcd2fc8685cfaf46858d8d72aa3b6b4479429406c199f76100c867ffc",
+ "created": "2026-12-06T01:48:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(100.0 * SUM(CASE WHEN publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'Marvel Comics') THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM superhero WHERE height_cm BETWEEN 150 AND 180\"}",
+  "prompt_tokens": 770,
+  "completion_tokens": 218,
+  "total_tokens": 988,
+  "latency_ms": 26115.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

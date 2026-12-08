@@ -1,0 +1,13 @@
+{
+ "key": "267f3418036a7eddc268a2c1ad6abb250af425f2e588c48e8abf5ecd6fc5b9a7",
+ "created": "2026-12-05T05:41:15Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT a2.element AS element, COUNT(*) AS count FROM bond b JOIN atom a1 ON b.bond_id = a1.atom_id JOIN atom a2 ON b.bond_id = a2.atom_id WHERE a1.element='c' AND a2.element!='c' AND b.bond_type='=' GROUP BY a2.element\"}",
+  "prompt_tokens": 549,
+  "completion_tokens": 204,
+  "total_tokens": 753,
+  "latency_ms": 564.7,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,26 @@
+model,question_id,category,note
+openai/gpt-oss-120b,268,schema_linking,used lapTimes; qualifying table not in retrieved schema
+openai/gpt-oss-120b,285,wrong_filter,MIN(q3) includes empty-string q3 values; extra seasons join harmless
+openai/gpt-oss-120b,25,wrong_filter,dropped the school-district / county-office operator condition
+openai/gpt-oss-120b,183,schema_linking,Player table not retrieved; model returned a placeholder count of 0
+openai/gpt-oss-120b,367,wrong_filter,height/weight of 0 treated as known; needed > 0
+openai/gpt-oss-120b,352,wrong_filter,race '-' placeholder not treated as missing
+openai/gpt-oss-120b,274,wrong_filter,MIN(q3) includes empty-string q3 values
+openai/gpt-oss-120b,215,schema_linking,used order table; trans and district not retrieved
+openai/gpt-oss-120b,350,schema_linking,attribute tables not retrieved; dropped the Strength condition entirely
+openai/gpt-oss-120b,252,schema_linking,counted results rows; qualifying table not retrieved
+openai/gpt-oss-120b,155,other,julianday float arithmetic floors one minute differently from integer seconds
+openai/gpt-oss-120b,360,wrong_filter,weight of 0 treated as known; needed > 0
+openai/gpt-oss-120b,106,schema_linking,set_translations not retrieved; used isForeignOnly instead
+openai/gpt-oss-120b,210,schema_linking,disp table not retrieved; joined account_id to client_id directly
+openai/gpt-oss-120b,398,wrong_filter,required an Examination record and used the wrong hematocrit boundaries
+openai/gpt-oss-120b,68,wrong_aggregation,counted distinct card ids instead of distinct card names
+openai/gpt-oss-120b,180,schema_linking,Team_Attributes not retrieved; queried Player_Attributes
+openai/gpt-oss-120b,107,schema_linking,rulings table not retrieved; hard-coded 0 rulings
+openai/gpt-oss-120b,219,output_shape,omitted the region-wide average and top-district columns
+openai/gpt-oss-120b,390,wrong_join,joined Examination so only examined patients counted (and rows duplicated)
+openai/gpt-oss-120b,32,wrong_filter,dropped schools without SAT records from every count not only the SAT average
+openai/gpt-oss-120b,324,wrong_aggregation,counted expense records instead of comma-separated items
+openai/gpt-oss-120b,294,schema_linking,results table not retrieved; inferred finishers from lapTimes
+openai/gpt-oss-120b,245,schema_linking,results table not retrieved; averaged lap times instead of winner race times
+openai/gpt-oss-120b,133,wrong_join,join to posts double-counts users who own several matching posts

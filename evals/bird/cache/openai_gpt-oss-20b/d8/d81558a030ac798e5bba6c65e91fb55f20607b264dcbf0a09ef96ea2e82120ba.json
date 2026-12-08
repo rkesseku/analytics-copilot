@@ -1,0 +1,13 @@
+{
+ "key": "d81558a030ac798e5bba6c65e91fb55f20607b264dcbf0a09ef96ea2e82120ba",
+ "created": "2026-12-05T03:35:49Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT MIN(`Low Grade`) AS `Lowest Grade` FROM `frpm` JOIN `schools` ON `frpm`.`CDSCode`=`schools`.`CDSCode` WHERE `schools`.`NCESDist`='0632640'\"}",
+  "prompt_tokens": 2753,
+  "completion_tokens": 185,
+  "total_tokens": 2938,
+  "latency_ms": 1701.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

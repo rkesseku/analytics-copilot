@@ -1,0 +1,13 @@
+{
+ "key": "3443a05c997fd922ff832518e9d3b2df8238597d65799772e240e9ebd5349e8d",
+ "created": "2026-12-07T05:19:34Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT DISTINCT type AS expansion_type, 0 AS japanese_name_count FROM sets ORDER BY type\"}",
+  "prompt_tokens": 3635,
+  "completion_tokens": 141,
+  "total_tokens": 3776,
+  "latency_ms": 4256.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

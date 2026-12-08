@@ -1,5 +1,6 @@
 # Brief figures in R (ggplot2). Run from the repo root:
 #   python docs/brief/export_figure_data.py   # writes docs/brief/data/*.csv from the package
+#   python -m analytics_copilot.bench analyze  # writes docs/brief/data/bird_*.csv from the runs
 #   Rscript docs/brief/make_figures.R
 
 suppressPackageStartupMessages(library(ggplot2))
@@ -133,8 +134,101 @@ validator <- function() {
   save_brief(p, file.path(FIG, "validator.png"), width = 6.5, height = 2.3)
 }
 
+# ---- 5. BIRD Mini-Dev: accuracy against the public baselines ------------------
+MAIN_MODEL <- "openai/gpt-oss-120b"
+CONFIG_LABEL <- c(full_schema = "Full schema", retrieved = "Retrieved schema",
+                  self_correct = "Retrieved + self-correction")
+
+bird_accuracy <- function() {
+  a <- rd("bird_accuracy.csv")
+  a <- a[a$model == MAIN_MODEL, ]
+  lb <- rd("bird_leaderboard.csv")
+  ours <- data.frame(label = paste0("gpt-oss-120b, ", tolower(CONFIG_LABEL[a$config])),
+                     ex = 100 * a$ex, lo = 100 * a$lo, hi = 100 * a$hi, kind = "ours")
+  base <- data.frame(label = lb$model, ex = lb$sqlite_ex, lo = NA, hi = NA, kind = "bird")
+  d <- rbind(base, ours)
+  d <- d[order(d$ex), ]
+  d$label <- factor(d$label, levels = d$label)
+  col <- c(ours = BRIEF_HILITE, bird = BRIEF_BASE)
+  p <- ggplot(d, aes(ex, label)) +
+    geom_errorbar(data = d[d$kind == "ours", ], aes(xmin = lo, xmax = hi), width = 0.28,
+                  orientation = "y", colour = BRIEF_HILITE, linewidth = 0.45) +
+    geom_point(aes(colour = kind), size = 2.1) +
+    geom_text(aes(x = pmax(ex, hi, na.rm = TRUE) + 1.8, label = sprintf("%.1f", ex), colour = kind),
+              hjust = 0, family = BRIEF_FONT, size = 2.45, show.legend = FALSE) +
+    scale_colour_manual(values = col, labels = c(bird = "BIRD 2026 baseline (500 questions)",
+                                                 ours = "This pipeline (120 questions, 95% CI)")) +
+    scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 20), expand = c(0, 0)) +
+    coord_cartesian(clip = "off") +
+    labs(x = "Execution accuracy on BIRD Mini-Dev SQLite (%)", y = NULL) +
+    theme_brief(base_size = 8.5, grid = "x") +
+    theme(axis.line.x = element_blank())
+  save_brief(p, file.path(FIG, "bird_accuracy.png"), width = 6.5, height = 3.1)
+}
+
+# ---- 6. Where accuracy is lost: retrieval misses and the error taxonomy -------
+bird_breakdown <- function() {
+  s <- rd("bird_retrieval_split.csv")
+  s <- s[s$model == MAIN_MODEL & s$config != "self_correct", ]
+  s$split <- ifelse(s$split == "all_gold_tables_retrieved",
+                    sprintf("Retriever kept every\nneeded table (n = %d)", s$n),
+                    sprintf("Retriever missed a\nneeded table (n = %d)", s$n))
+  s$config <- factor(CONFIG_LABEL[s$config], levels = CONFIG_LABEL[c("full_schema", "retrieved")])
+  p1 <- ggplot(s, aes(split, 100 * ex, fill = config)) +
+    geom_col(position = position_dodge(width = 0.7), width = 0.62) +
+    geom_text(aes(label = sprintf("%.0f%%", 100 * ex)), position = position_dodge(width = 0.7),
+              vjust = -0.45, family = BRIEF_FONT, size = 2.5) +
+    scale_fill_manual(values = c(BRIEF_BASE, BRIEF_HILITE)) +
+    scale_y_continuous(limits = c(0, 42), expand = c(0, 0), labels = function(x) paste0(x, "%")) +
+    labs(x = NULL, y = "Execution accuracy") +
+    theme_brief(base_size = 8, grid = "y")
+
+  e <- rd("bird_errors.csv")
+  nice <- c(schema_linking = "Schema linking", wrong_filter = "Wrong filter",
+            wrong_join = "Wrong join", wrong_aggregation = "Wrong aggregation",
+            output_shape = "Output shape", other = "Other")
+  e$category <- nice[e$category]
+  e <- e[order(-e$count), ]
+  e$category <- factor(e$category, levels = rev(e$category))
+  p2 <- ggplot(e, aes(count, category)) +
+    geom_col(width = 0.62, fill = BRIEF_HILITE) +
+    geom_text(aes(label = count), hjust = -0.4, family = BRIEF_FONT, size = 2.5) +
+    scale_x_continuous(limits = c(0, max(e$count) * 1.18), expand = c(0, 0),
+                       breaks = seq(0, max(e$count) + 1, 2)) +
+    labs(x = sprintf("Failures in a random sample of %d", sum(e$count)), y = NULL) +
+    theme_brief(base_size = 8, grid = "x") +
+    theme(axis.line.x = element_blank())
+  save_brief_row(list(p1, p2), file.path(FIG, "bird_breakdown.png"), width = 6.5, height = 2.4,
+                 widths = c(1.15, 1))
+}
+
+# ---- 7. Paired differences between configurations ----------------------------
+bird_paired <- function() {
+  d <- rd("bird_paired.csv")
+  d <- d[d$model == MAIN_MODEL, ]
+  nice <- c(retrieved_vs_full = "Retrieved minus full schema",
+            self_correct_vs_retrieved = "Self-correction minus retrieved",
+            self_correct_vs_full = "Self-correction minus full schema")
+  d$comparison <- factor(nice[d$comparison], levels = rev(nice))
+  p <- ggplot(d, aes(100 * diff, comparison)) +
+    geom_vline(xintercept = 0, colour = "#9a9a9a", linewidth = 0.35) +
+    geom_errorbar(aes(xmin = 100 * lo, xmax = 100 * hi), width = 0.25, orientation = "y", colour = BRIEF_HILITE,
+                   linewidth = 0.45) +
+    geom_point(colour = BRIEF_HILITE, size = 2) +
+    geom_text(aes(label = sprintf("%+.1f pts", 100 * diff)), nudge_y = 0.33, family = BRIEF_FONT,
+              size = 2.5) +
+    scale_x_continuous(limits = c(-15, 10), labels = function(x) paste0(x, " pts")) +
+    labs(x = "Difference in execution accuracy, paired bootstrap 95% CI (120 questions)", y = NULL) +
+    theme_brief(base_size = 8.5, grid = "x") +
+    theme(axis.line.x = element_blank())
+  save_brief(p, file.path(FIG, "bird_paired.png"), width = 6.5, height = 1.9)
+}
+
 architecture()
 bank_composition()
+bird_accuracy()
+bird_breakdown()
+bird_paired()
 viz_line()
 viz_bar()
 validator()

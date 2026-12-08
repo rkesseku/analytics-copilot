@@ -1,0 +1,13 @@
+{
+ "key": "44046d2d730806fa98e09861e002cf630656abd0dce8f7184f0328d6ff9e8d74",
+ "created": "2026-12-05T09:09:13Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH thrombosis_patients AS (\\n  SELECT DISTINCT p.ID\\n  FROM Patient p\\n  JOIN Examination e ON p.ID = e.ID\\n  WHERE e.`Thrombosis` = 1\\n    AND p.Birthday > '1960-01-01'\\n), raised_rnp AS (\\n  SELECT DISTINCT l.ID\\n  FROM Laboratory l\\n  WHERE l.RNP IS NOT NULL\\n    AND l.RNP != 'negative'\\n    AND CAST(l.RNP AS REAL) > 10\\n)\\nSELECT COUNT(*) AS count\\nFROM thrombosis_patients tp\\nLEFT JOIN raised_rnp rr ON tp.ID = rr.ID\\nWHERE rr.ID IS NULL\"}",
+  "prompt_tokens": 1791,
+  "completion_tokens": 264,
+  "total_tokens": 2055,
+  "latency_ms": 19883.2,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

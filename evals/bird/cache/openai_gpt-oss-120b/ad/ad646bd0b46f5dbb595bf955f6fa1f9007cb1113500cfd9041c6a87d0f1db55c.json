@@ -1,0 +1,13 @@
+{
+ "key": "ad646bd0b46f5dbb595bf955f6fa1f9007cb1113500cfd9041c6a87d0f1db55c",
+ "created": "2026-12-06T02:03:59Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH lit_region AS (SELECT A3 FROM district WHERE A2 = 'Litomerice' LIMIT 1), last_tx AS (SELECT account_id, MAX(date) AS last_date FROM trans WHERE date <= '1996-12-31' GROUP BY account_id), last_tx_detail AS (SELECT t.account_id, t.balance FROM trans t JOIN last_tx lt ON t.account_id = lt.account_id AND t.date = lt.last_date WHERE t.trans_id = (SELECT MAX(t2.trans_id) FROM trans t2 WHERE t2.account_id = t.account_id AND t2.date = lt.last_date AND t2.date <= '1996-12-31')), filtered_accounts AS (SELECT a.account_id, a.district_id, ltd.balance FROM account a JOIN last_tx_detail ltd ON a.account_id = ltd.account_id WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31'), district_stats AS (SELECT d.district_id, d.A2 AS district_name, COUNT(*) AS accounts_opened, ROUND(AVG(fa.balance), 2) AS avg_end_balance, AVG(fa.balance) AS avg_raw FROM filtered_accounts fa JOIN district d ON fa.district_id = d.district_id JOIN lit_region lr ON d.A3 = lr.A3 GROUP BY d.district_id) SELECT district_name, accounts_opened, avg_end_balance, ROUND(AVG(avg_raw) OVER (), 2) AS region_avg_balance, MAX(CASE WHEN rn = 1 THEN district_name END) OVER () AS top_district FROM (SELECT ds.*, ROW_NUMBER() OVER (ORDER BY avg_raw DESC, district_name ASC) AS rn FROM district_stats ds) ORDER BY district_name\"}",
+  "prompt_tokens": 1950,
+  "completion_tokens": 1454,
+  "total_tokens": 3404,
+  "latency_ms": 6557.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

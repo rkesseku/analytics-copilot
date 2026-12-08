@@ -1,0 +1,13 @@
+{
+ "key": "7076ecb85838c35b308e86ba5a7eb8afa55210e36ad68bc051c67fb791f458e5",
+ "created": "2026-12-08T08:18:07Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(((SELECT COUNT(*) FROM major) - (SELECT COUNT(DISTINCT link_to_major) FROM member WHERE link_to_major IS NOT NULL)) * 100.0 / (SELECT COUNT(*) FROM major)), 2) AS percentage\"}",
+  "prompt_tokens": 928,
+  "completion_tokens": 135,
+  "total_tokens": 1063,
+  "latency_ms": 660.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

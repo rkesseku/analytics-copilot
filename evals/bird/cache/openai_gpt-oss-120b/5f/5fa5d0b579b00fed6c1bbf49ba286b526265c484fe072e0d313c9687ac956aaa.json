@@ -1,0 +1,13 @@
+{
+ "key": "5fa5d0b579b00fed6c1bbf49ba286b526265c484fe072e0d313c9687ac956aaa",
+ "created": "2026-12-06T04:30:18Z",
+ "completion": {
+  "text": "{\"sql\": \"SELECT 1 WHERE 0\"}",
+  "prompt_tokens": 827,
+  "completion_tokens": 49,
+  "total_tokens": 876,
+  "latency_ms": 41963.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

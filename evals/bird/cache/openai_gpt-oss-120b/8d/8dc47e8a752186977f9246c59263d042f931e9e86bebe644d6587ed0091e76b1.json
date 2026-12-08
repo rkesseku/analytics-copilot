@@ -1,0 +1,13 @@
+{
+ "key": "8dc47e8a752186977f9246c59263d042f931e9e86bebe644d6587ed0091e76b1",
+ "created": "2026-12-06T03:17:26Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT SUM(CASE WHEN t.k_symbol = 'UROK' THEN t.amount WHEN t.k_symbol LIKE 'UROK%' THEN -t.amount ELSE 0 END) AS net_interest FROM trans t JOIN disp d ON d.account_id = t.account_id WHERE d.client_id = 2823 AND t.date BETWEEN '1998-01-01' AND '1998-12-31'\"}",
+  "prompt_tokens": 1831,
+  "completion_tokens": 339,
+  "total_tokens": 2170,
+  "latency_ms": 4153.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

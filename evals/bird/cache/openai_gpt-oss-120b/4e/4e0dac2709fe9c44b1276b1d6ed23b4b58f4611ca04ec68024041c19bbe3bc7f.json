@@ -1,0 +1,13 @@
+{
+ "key": "4e0dac2709fe9c44b1276b1d6ed23b4b58f4611ca04ec68024041c19bbe3bc7f",
+ "created": "2026-12-07T19:08:05Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND((SELECT AVG(cnt) FROM (SELECT m.member_id, COUNT(a.link_to_member) AS cnt FROM member m LEFT JOIN attendance a ON a.link_to_member = m.member_id WHERE m.position IN ('President','Vice President','Secretary','Treasurer') GROUP BY m.member_id)), 2) AS avg_officer_attendance, ROUND((SELECT AVG(cnt) FROM (SELECT m.member_id, COUNT(a.link_to_member) AS cnt FROM member m LEFT JOIN attendance a ON a.link_to_member = m.member_id WHERE m.position NOT IN ('President','Vice President','Secretary','Treasurer') GROUP BY m.member_id)), 2) AS avg_other_attendance\"}",
+  "prompt_tokens": 1103,
+  "completion_tokens": 454,
+  "total_tokens": 1557,
+  "latency_ms": 4170.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

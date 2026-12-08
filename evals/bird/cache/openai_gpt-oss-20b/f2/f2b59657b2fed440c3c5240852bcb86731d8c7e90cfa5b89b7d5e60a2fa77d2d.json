@@ -1,0 +1,13 @@
+{
+ "key": "f2b59657b2fed440c3c5240852bcb86731d8c7e90cfa5b89b7d5e60a2fa77d2d",
+ "created": "2026-12-05T06:43:08Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH opened AS (\\n  SELECT a.account_id, a.district_id, a.date AS open_date\\n  FROM account a\\n  WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31'\\n), last_tx AS (\\n  SELECT t.account_id, t.balance, t.date, t.trans_id,\\n         ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date DESC, t.trans_id DESC) AS rn\\n  FROM trans t\\n  WHERE t.date <= '1996-12-31'\\n), acct_last AS (\\n  SELECT lt.account_id, lt.balance\\n  FROM last_tx lt\\n  WHERE lt.rn = 1\\n), stats AS (\\n  SELECT d.A2 AS district_name,\\n         COUNT(o.account_id) AS account_count,\\n         ROUND(AVG(al.balance),2) AS avg_balance\\n  FROM opened o\\n  JOIN district d ON o.district_id = d.district_id\\n  JOIN acct_last al ON o.account_id = al.account_id\\n  WHERE d.A3 = 'Litomerice'\\n  GROUP BY d.A2\\n), overall AS (\\n  SELECT ROUND(AVG(al.balance),2) AS overall_avg\\n  FROM opened o\\n  JOIN acct_last al ON o.account_id = al.account_id\\n  JOIN district d ON o.district_id = d.district_id\\n  WHERE d.A3 = 'Litomerice'\\n), top AS (\\n  SELECT district_name\\n  FROM stats\\n  ORDER BY avg_balance DESC, district_name ASC\\n  LIMIT 1\\n)\\nSELECT s.district_name,\\n       s.account_count,\\n       s.avg_balance,\\n       o.overall_avg,\\n       t.district_name AS top_district\\nFROM stats s\\nCROSS JOIN overall o\\nCROSS JOIN top t\\nORDER BY s.district_name;\"}",
+  "prompt_tokens": 1651,
+  "completion_tokens": 569,
+  "total_tokens": 2220,
+  "latency_ms": 3132.2,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

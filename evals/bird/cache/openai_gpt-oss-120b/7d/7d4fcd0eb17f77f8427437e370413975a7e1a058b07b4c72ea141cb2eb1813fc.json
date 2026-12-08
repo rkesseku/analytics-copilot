@@ -1,0 +1,13 @@
+{
+ "key": "7d4fcd0eb17f77f8427437e370413975a7e1a058b07b4c72ea141cb2eb1813fc",
+ "created": "2026-12-08T11:48:46Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH triple_molecules AS (SELECT DISTINCT b.molecule_id FROM bond b WHERE b.bond_type = '#' ) SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m JOIN triple_molecules tm ON m.molecule_id = tm.molecule_id\"}",
+  "prompt_tokens": 626,
+  "completion_tokens": 213,
+  "total_tokens": 839,
+  "latency_ms": 1023.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

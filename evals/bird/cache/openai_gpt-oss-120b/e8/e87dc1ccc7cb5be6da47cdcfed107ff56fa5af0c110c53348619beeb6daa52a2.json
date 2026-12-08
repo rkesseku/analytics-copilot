@@ -1,0 +1,13 @@
+{
+ "key": "e87dc1ccc7cb5be6da47cdcfed107ff56fa5af0c110c53348619beeb6daa52a2",
+ "created": "2026-12-05T17:18:08Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH filtered AS ( SELECT p.ID, p.Admission, p.Birthday FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.RBC < 3.5 ) SELECT Admission AS \\\"Care Setting\\\", COUNT(DISTINCT ID) AS \\\"Patient Count\\\", ROUND(AVG( FLOOR( (julianday('2026-10-09') - julianday(Birthday)) / 365.25 ) ), 1) AS \\\"Average Age\\\" FROM filtered GROUP BY Admission\"}",
+  "prompt_tokens": 1733,
+  "completion_tokens": 205,
+  "total_tokens": 1938,
+  "latency_ms": 14126.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

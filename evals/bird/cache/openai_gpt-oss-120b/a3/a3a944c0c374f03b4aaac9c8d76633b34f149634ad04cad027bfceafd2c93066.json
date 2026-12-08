@@ -1,0 +1,13 @@
+{
+ "key": "a3a944c0c374f03b4aaac9c8d76633b34f149634ad04cad027bfceafd2c93066",
+ "created": "2026-12-07T21:46:35Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH lang_counts AS (SELECT language, COUNT(*) AS cnt FROM foreign_data GROUP BY language), min_cnt AS (SELECT MIN(cnt) AS mincnt FROM lang_counts) SELECT lc.language, lc.cnt FROM lang_counts lc JOIN min_cnt mc ON lc.cnt = mc.mincnt\"}",
+  "prompt_tokens": 4001,
+  "completion_tokens": 157,
+  "total_tokens": 4158,
+  "latency_ms": 8433.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

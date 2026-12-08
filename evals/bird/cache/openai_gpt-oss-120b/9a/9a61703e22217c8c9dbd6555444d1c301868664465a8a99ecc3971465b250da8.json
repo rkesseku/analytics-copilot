@@ -1,0 +1,13 @@
+{
+ "key": "9a61703e22217c8c9dbd6555444d1c301868664465a8a99ecc3971465b250da8",
+ "created": "2026-12-07T11:06:26Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH triple_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '#'), ph_brom_mols AS (SELECT DISTINCT molecule_id FROM atom WHERE element IN ('p','br')), target_mols AS (SELECT molecule_id FROM triple_mols INTERSECT SELECT molecule_id FROM ph_brom_mols) SELECT COUNT(*) AS atom_count FROM atom WHERE molecule_id IN (SELECT molecule_id FROM target_mols)\"}",
+  "prompt_tokens": 725,
+  "completion_tokens": 217,
+  "total_tokens": 942,
+  "latency_ms": 3909.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

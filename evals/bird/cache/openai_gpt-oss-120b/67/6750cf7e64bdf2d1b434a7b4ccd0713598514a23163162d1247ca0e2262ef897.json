@@ -1,0 +1,13 @@
+{
+ "key": "6750cf7e64bdf2d1b434a7b4ccd0713598514a23163162d1247ca0e2262ef897",
+ "created": "2026-12-05T17:52:59Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(CASE WHEN total=0 THEN 0 ELSE (r_posts*100.0)/total END, 2) AS percentage FROM (SELECT COUNT(*) AS total FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE u.DisplayName = 'Community') CROSS JOIN (SELECT COUNT(*) AS r_posts FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE u.DisplayName = 'Community' AND p.Tags LIKE '%<r>%')\"}",
+  "prompt_tokens": 2573,
+  "completion_tokens": 172,
+  "total_tokens": 2745,
+  "latency_ms": 2937.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

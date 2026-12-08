@@ -1,0 +1,13 @@
+{
+ "key": "ff5dc445547bae661123daa993b620d03ea71bc4f29490da15d88b6e6c3ea85b",
+ "created": "2026-12-05T03:44:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT CAST((julianday(MAX(`Date`||' '||`Time`)) - julianday(MIN(`Date`||' '||`Time`))) * 1440 AS INTEGER) AS minutes_elapsed FROM `transactions_1k` JOIN `gasstations` ON `transactions_1k`.`GasStationID` = `gasstations`.`GasStationID` WHERE `gasstations`.`Country` = 'CZE' AND `transactions_1k`.`Price` > 1000\"}",
+  "prompt_tokens": 647,
+  "completion_tokens": 164,
+  "total_tokens": 811,
+  "latency_ms": 6742.1,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

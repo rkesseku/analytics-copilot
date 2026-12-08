@@ -1,0 +1,13 @@
+{
+ "key": "f79d3746cbc05a18ac8cea303eff0e3db787c78f70d3487a3b1a90c768f3ec9f",
+ "created": "2026-12-05T03:38:47Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(COALESCE(s.NumTstTakr,0)),2) AS avg_test_takers FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode LEFT JOIN satscores s ON f.CDSCode = s.cds WHERE f.`County Name` = 'Los Angeles' AND s.OpenDate BETWEEN '2007-01-01' AND '2007-12-31' AND f.`Charter School (Y/N)` = 0\"}",
+  "prompt_tokens": 2835,
+  "completion_tokens": 305,
+  "total_tokens": 3140,
+  "latency_ms": 623.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 2560
+ }
+}

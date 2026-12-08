@@ -1,0 +1,13 @@
+{
+ "key": "e8edc60d3a6ae5d798d005d060ee34605df16f83d782ab7d373bca00435c8d4a",
+ "created": "2026-12-08T04:07:16Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH confirmed AS (SELECT \\\"Admission\\\" FROM Patient WHERE Diagnosis LIKE '%SLE%' AND Diagnosis NOT LIKE '%susp%') SELECT SUM(CASE WHEN Admission='+' THEN 1 ELSE 0 END) AS inpatients, SUM(CASE WHEN Admission='-' THEN 1 ELSE 0 END) AS outpatients, ROUND(100.0 * SUM(CASE WHEN Admission='+' THEN 1 ELSE 0 END) / (SUM(CASE WHEN Admission='+' THEN 1 ELSE 0 END) + SUM(CASE WHEN Admission='-' THEN 1 ELSE 0 END)), 2) AS inpatient_percentage FROM confirmed\"}",
+  "prompt_tokens": 1745,
+  "completion_tokens": 200,
+  "total_tokens": 1945,
+  "latency_ms": 854.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

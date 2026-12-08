@@ -1,0 +1,13 @@
+{
+ "key": "47571b68d8b9878dc1bfeaad94ab656b739318589cae4510b1f9d9021f06cc44",
+ "created": "2026-12-07T16:10:00Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(*) FROM superhero WHERE publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb' LIMIT 1) AND race_id IS NULL\"}",
+  "prompt_tokens": 1292,
+  "completion_tokens": 96,
+  "total_tokens": 1388,
+  "latency_ms": 3588.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

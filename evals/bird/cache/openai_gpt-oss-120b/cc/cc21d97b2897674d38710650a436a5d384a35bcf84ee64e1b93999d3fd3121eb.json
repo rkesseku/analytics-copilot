@@ -1,0 +1,13 @@
+{
+ "key": "cc21d97b2897674d38710650a436a5d384a35bcf84ee64e1b93999d3fd3121eb",
+ "created": "2026-12-07T18:58:23Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH cnt AS (SELECT m.member_id, CASE WHEN m.position IN ('President','Vice President','Secretary','Treasurer') THEN 'officer' ELSE 'other' END AS grp, COUNT(a.link_to_event) AS attend_cnt FROM member m LEFT JOIN attendance a ON m.member_id = a.link_to_member GROUP BY m.member_id) SELECT ROUND((SELECT AVG(attend_cnt) FROM cnt WHERE grp='officer'),2) AS officer_average, ROUND((SELECT AVG(attend_cnt) FROM cnt WHERE grp='other'),2) AS other_average\"}",
+  "prompt_tokens": 2228,
+  "completion_tokens": 467,
+  "total_tokens": 2695,
+  "latency_ms": 14732.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

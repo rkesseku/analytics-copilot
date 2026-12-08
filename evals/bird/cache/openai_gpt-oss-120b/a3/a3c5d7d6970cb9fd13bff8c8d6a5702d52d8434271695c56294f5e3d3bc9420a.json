@@ -1,0 +1,13 @@
+{
+ "key": "a3c5d7d6970cb9fd13bff8c8d6a5702d52d8434271695c56294f5e3d3bc9420a",
+ "created": "2026-12-08T09:20:00Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(((a.overall_rating - p.overall_rating) * 100.0) / p.overall_rating, 2) AS percentage_difference FROM (SELECT pa.player_api_id, pa.overall_rating FROM Player_Attributes pa JOIN (SELECT player_api_id, MAX(date) AS max_date FROM Player_Attributes GROUP BY player_api_id) latest ON pa.player_api_id = latest.player_api_id AND pa.date = latest.max_date WHERE pa.player_api_id = (SELECT player_api_id FROM Player WHERE name = 'Ariel Borysiuk')) a CROSS JOIN (SELECT pa.player_api_id, pa.overall_rating FROM Player_Attributes pa JOIN (SELECT player_api_id, MAX(date) AS max_date FROM Player_Attributes GROUP BY player_api_id) latest ON pa.player_api_id = latest.player_api_id AND pa.date = latest.max_date WHERE pa.player_api_id = (SELECT player_api_id FROM Player WHERE name = 'Paulin Puel')) p\"}",
+  "prompt_tokens": 2015,
+  "completion_tokens": 352,
+  "total_tokens": 2367,
+  "latency_ms": 1722.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

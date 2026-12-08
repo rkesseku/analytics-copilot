@@ -1,0 +1,13 @@
+{
+ "key": "12d26a130524ba269c96c18f8b96b9f8e8d6991d3ff384094288301770030c2d",
+ "created": "2026-12-07T00:20:50Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH min_q3 AS (SELECT MIN(q3) AS min_time FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE d.nationality = 'Italian' AND q.q3 IS NOT NULL) SELECT d.forename, d.surname, q.q3 FROM qualifying q JOIN drivers d ON q.driverId = d.driverId, min_q3 WHERE d.nationality = 'Italian' AND q.q3 = min_q3.min_time\"}",
+  "prompt_tokens": 3044,
+  "completion_tokens": 272,
+  "total_tokens": 3316,
+  "latency_ms": 1025.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

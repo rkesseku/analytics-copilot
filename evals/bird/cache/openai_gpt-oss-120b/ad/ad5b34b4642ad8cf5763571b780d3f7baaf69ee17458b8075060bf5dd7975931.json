@@ -1,0 +1,13 @@
+{
+ "key": "ad5b34b4642ad8cf5763571b780d3f7baaf69ee17458b8075060bf5dd7975931",
+ "created": "2026-12-07T14:18:35Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.A2 AS district, ROUND(((d.A13 - d.A12) / d.A12) * 100, 2) AS pct_change FROM district d JOIN client c ON c.district_id = d.district_id JOIN loan l ON l.account_id = c.client_id WHERE l.status = 'D' AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL GROUP BY d.district_id\"}",
+  "prompt_tokens": 974,
+  "completion_tokens": 294,
+  "total_tokens": 1268,
+  "latency_ms": 1037.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

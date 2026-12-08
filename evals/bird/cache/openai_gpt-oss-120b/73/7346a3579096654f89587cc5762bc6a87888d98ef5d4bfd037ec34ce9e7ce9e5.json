@@ -1,0 +1,13 @@
+{
+ "key": "7346a3579096654f89587cc5762bc6a87888d98ef5d4bfd037ec34ce9e7ce9e5",
+ "created": "2026-12-06T19:16:46Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.Segment, COUNT(DISTINCT c.CustomerID) AS active_customers FROM customers c JOIN transactions_1k t ON c.CustomerID = t.CustomerID WHERE t.Date >= '2013-01-01' AND t.Date <= '2013-12-31' GROUP BY c.Segment\"}",
+  "prompt_tokens": 690,
+  "completion_tokens": 136,
+  "total_tokens": 826,
+  "latency_ms": 737.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

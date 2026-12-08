@@ -1,0 +1,13 @@
+{
+ "key": "922d4ef4d9f6cc36d3ec0e106156dd46aaa2dfe9ff4b7760d104f8408077a9b3",
+ "created": "2026-12-07T11:44:16Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.block AS block, COUNT(DISTINCT s.id) AS translated_sets, COALESCE(SUM(s.baseSetSize),0) AS total_base_cards FROM sets s JOIN set_translations st ON st.setCode = s.code WHERE s.block IN ('Masques','Mirage') GROUP BY s.block\"}",
+  "prompt_tokens": 4006,
+  "completion_tokens": 196,
+  "total_tokens": 4202,
+  "latency_ms": 37166.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

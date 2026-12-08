@@ -1,0 +1,13 @@
+{
+ "key": "5a761b0dc5a532a7a7e3edf83913f95a9632d6885703aef1d8608750072148a9",
+ "created": "2026-12-07T08:26:11Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH client_age AS (\\n    SELECT \\n        c.client_id,\\n        c.gender,\\n        c.birth_date,\\n        CAST(strftime('%Y','1994-12-31') AS INTEGER) - CAST(strftime('%Y',c.birth_date) AS INTEGER) AS age_at_issue\\n    FROM client c\\n), loan_stats AS (\\n    SELECT \\n        c.client_id,\\n        COUNT(l.loan_id) AS number_of_loans,\\n        COALESCE(SUM(l.amount),0) AS total_amount_borrowed\\n    FROM client c\\n    LEFT JOIN loan l ON l.account_id = c.client_id\\n    GROUP BY c.client_id\\n), combined AS (\\n    SELECT \\n        a.client_id,\\n        a.gender,\\n        a.birth_date,\\n        a.age_at_issue,\\n        ls.number_of_loans,\\n        ls.total_amount_borrowed,\\n        CASE \\n            WHEN ls.number_of_loans > 0 AND a.age_at_issue < 30 THEN 'Young borrower'\\n            WHEN ls.number_of_loans > 0 THEN 'Mature borrower'\\n            ELSE 'Non-borrower'\\n        END AS borrower_classification\\n    FROM client_age a\\n    JOIN loan_stats ls ON ls.client_id = a.client_id\\n)\\nSELECT \\n    client_id,\\n    gender,\\n    birth_date,\\n    age_at_issue,\\n    number_of_loans,\\n    total_amount_borrowed,\\n    borrower_classification,\\n    RANK() OVER (PARTITION BY gender ORDER BY age_at_issue) AS age_rank_within_gender\\nFROM combined\\nORDER BY client_id\"}",
+  "prompt_tokens": 1155,
+  "completion_tokens": 457,
+  "total_tokens": 1612,
+  "latency_ms": 1362.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

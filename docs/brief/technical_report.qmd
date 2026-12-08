@@ -1,0 +1,223 @@
+---
+bibliography: references.bib
+csl: apa.csl
+citeproc: true
+link-citations: true
+link-bibliography: true
+linkcolor: "#1a3d7c"
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 1in, top: 1in, bottom: 0.95in}
+    fontsize: 10.5pt
+    mainfont: "Libertinus Serif"
+    section-numbering: "1.1"
+    toc: false
+---
+
+```{=typst}
+#set text(font: "Libertinus Serif", size: 10.5pt, hyphenate: true, lang: "en")
+#set par(justify: true, leading: 0.6em, spacing: 0.95em, first-line-indent: (amount: 1.2em, all: false))
+#show raw: set text(font: "DejaVu Sans Mono", size: 8.6pt)
+#show link: set text(fill: rgb("#1a3d7c"))
+#show cite: set text(fill: rgb("#1a3d7c"))
+#show <refs>: set par(hanging-indent: 0.5in, first-line-indent: 0pt, justify: false)
+#set bibliography(title: "References")
+#show bibliography: set text(size: 9.5pt)
+#show bibliography: set par(justify: false)
+// Headings: black, numbered, compact
+#show heading: set text(fill: black)
+#show heading.where(level: 1): it => block(above: 1.35em, below: 0.7em)[#set text(size: 12pt, weight: "bold"); #it]
+#show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em)[#set text(size: 10.5pt, weight: "bold", style: "italic"); #it]
+#show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em)[#set text(size: 10.5pt, weight: "regular", style: "italic"); #it]
+// Booktabs tables, captions above tables and below figures, 9.5pt captions with bold labels
+#set table.hline(stroke: 0.5pt)
+#show table: it => box(stroke: (top: 0.9pt, bottom: 0.9pt), it)
+#show table: set text(size: 9.3pt)
+#show table: set par(justify: false)
+#show figure.where(kind: table): set figure.caption(position: top)
+#show figure.caption: set text(size: 9.3pt)
+#show figure.caption: set par(justify: true, first-line-indent: 0pt)
+#show figure.caption: it => context [#strong[#it.supplement~#it.counter.display(it.numbering).] #it.body]
+#set figure(gap: 0.8em)
+#show figure: set block(above: 1.3em, below: 1.3em)
+#set list(indent: 0.9em, body-indent: 0.5em)
+#set enum(indent: 0.9em, body-indent: 0.5em)
+// Running head from page 2, centered page number
+#set page(
+  header: context { if counter(page).get().first() > 1 [
+    #set text(size: 8.5pt, fill: rgb("#555555"))
+    #smallcaps[R. Kesseku] #h(1fr) #emph[Analytics Copilot]
+    #v(-0.55em) #line(length: 100%, stroke: 0.4pt + rgb("#999999"))
+  ] },
+  numbering: "1",
+  footer: context {
+    set text(size: 8.5pt)
+    if counter(page).get().first() == 1 {
+      line(length: 28%, stroke: 0.4pt + rgb("#999999"))
+      v(-0.4em)
+      text(fill: rgb("#444444"))[Code, data and reproduction steps: #link("https://github.com/rkesseku/analytics-copilot")[github.com/rkesseku/analytics-copilot]]
+      v(-0.1em)
+    }
+    align(center, counter(page).display("1"))
+  },
+)
+#let keyresults(body) = block(width: 100%, inset: (x: 10pt, y: 8pt), stroke: (top: 0.6pt, bottom: 0.6pt), above: 1em, below: 1.2em)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: false)
+  #text(weight: "bold", size: 9.6pt)[Key results] \
+  #body
+]
+// Title block
+#align(center)[
+  #set par(justify: false, first-line-indent: 0pt)
+  #v(0.2em)
+  #text(size: 16.5pt, weight: "bold")[Analytics Copilot: Technical Report]
+  #v(0.35em)
+  #text(size: 11.5pt, style: "italic")[Measured text-to-SQL accuracy on the BIRD Mini-Dev benchmark, with schema retrieval, self-correction and a validated path to the database]
+  #v(0.9em)
+  #text(size: 11pt)[Reagan Kesseku, Ph.D.]
+  #v(0.2em)
+]
+#v(0.6em)
+#pad(x: 0.45in)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: true)
+  #align(center)[#text(weight: "bold", size: 9.6pt)[Abstract]]
+  #v(-0.2em)
+  Business users have far more data questions than analysts can answer, and a text-to-SQL copilot is only worth deploying if its accuracy is known. This report measures one. The copilot turns a plain-English question into SQL, passes it through a parser-based validator built on sqlglot, and only then runs it. I ran the pipeline on 120 questions drawn from the 2026 BIRD Mini-Dev SQLite set, 116 of them labelled challenging, using the open model gpt-oss-120b on the Groq free tier in three configurations. With the full database schema in the prompt it answered 29.2% of questions correctly (95% CI 20.8 to 37.5). Sending only the three tables a keyword retriever picked cut prompt tokens by 29% but lowered accuracy to 24.2%, a paired difference of $-5.0$ points (95% CI $-10.8$ to 0.0). The whole loss came from the 45 questions where the retriever dropped a needed table. A self-correction loop that feeds validator and database errors back to the model added 0.8 points. It retried 19 questions and repaired one, and most retries turned a visible error into a quiet wrong answer. In a hand-labelled sample of 25 failures, schema linking (11) and wrong filters (8) dominated. The result sits just above the weakest model on the public BIRD baseline table (21.2%) and far below the strongest (90.0%).
+  #v(0.3em)
+  #emph[Keywords:] text-to-SQL, BIRD benchmark, execution accuracy, schema retrieval, self-correction, SQL safety
+]
+```
+
+```{=typst}
+#keyresults[
+- Execution accuracy on 120 BIRD Mini-Dev questions with gpt-oss-120b: 29.2% with the full schema, 24.2% with the retrieved schema, 25.0% with self-correction.
+- Retrieval lost 5.0 points (95% CI $-10.8$ to 0.0). On the 75 questions where it kept every needed table, accuracy was identical to the full schema (32% each).
+- Self-correction cost 0.23 extra calls and 19% more tokens per question and repaired 1 of 19 retried questions.
+- The validator blocked 9 of 240 distinct first attempts. Six were justified (placeholder queries and invented tables), three were legitimate `UNION` queries.
+- The smaller gpt-oss-20b finished only 28 of 120 questions before its shared quota ran out. Its results are partial and reported separately.
+]
+```
+
+```{=typst}
+#set figure(placement: auto)
+```
+
+# The problem
+
+Most organizations have many more data questions than analysts to answer them. Text-to-SQL tools promise to close that gap by letting anyone ask in plain English, but connecting a language model to a database creates two risks. The first is safety. A model, or a prompt injection attack [@greshake2023], could emit a `DROP TABLE` or read a table it should not see. The second is trust. A query that runs is not always a query that is right, and a manager deciding whether to hand such a tool to staff needs to know how often it is right on questions like theirs.
+
+The earlier version of this project addressed the first risk and left the second open. It had a validator, a regression harness and a 25-question bank, but no accuracy number for any live model. This report closes that gap with a public benchmark, real model runs and paired statistics, and it reports the result even though it is unflattering.
+
+# The copilot
+
+The pipeline is a thin facade (`AnalyticsCopilot.ask`) over five replaceable parts (@fig-arch). The model, retriever and database each sit behind a `Protocol`, so tests inject fakes and run with no network. Following retrieval-augmented generation [@lewis2020rag], a keyword retriever first picks the tables relevant to the question. The model then returns SQL as structured output. sqlglot parses the SQL and applies the validator's checks, and only validated SQL reaches the database. A chart and a short written summary follow.
+
+![Architecture. The model proposes SQL, and the validator is the only path to the database.](figures/architecture.png){#fig-arch width=100%}
+
+The validator runs three checks on every statement. The statement must parse. It must be a single `SELECT` at the top level with no nested mutation. Every table it reads must be on an allow list, and names defined in a `WITH` clause count as virtual tables only when they carry no schema or catalog qualifier. I chose a parser-based check over regular expressions or prompt instructions because it judges the syntax tree the database would execute and does not depend on the model behaving well. An earlier review found and fixed a bypass in which a CTE named `tables` unlocked `information_schema.tables`. @fig-val shows the validator on hand-written inputs.
+
+![Validator outcomes on hand-written inputs. The last row is truncated. Its full text is `WITH tables AS (SELECT 1) SELECT * FROM information_schema.tables`, the bypass fixed in an earlier review.](figures/validator.png){#fig-val width=100%}
+
+# Benchmark design
+
+## Data and sample
+
+BIRD is a text-to-SQL benchmark built on large real databases with messy values and external knowledge [@li2023bird]. Its Mini-Dev set has 500 questions over 11 SQLite databases. I used the 2026 update [@birdminidev2026], in which 460 questions are labelled challenging, 32 moderate and 8 simple. The free Groq tier allows roughly 200,000 tokens per model per day, shared with other projects, so the full set was out of reach. I drew a sample of 120 questions stratified by database (largest-remainder allocation, seed 0) and shuffled it so that an early stop would still leave a random subset. The sample has 116 challenging, 3 moderate and 1 simple question, a slightly harder mix than the full set. The download script keeps the raw data and databases out of the repository.
+
+## Configurations
+
+Each question ran under three configurations with the same model, prompt and validator.
+
+- **Full schema.** The prompt holds the CREATE TABLE text for every table in the database, with BIRD's column descriptions and example values (6.8 tables on average).
+- **Retrieved schema.** The copilot's keyword retriever scores tables against the question and BIRD's evidence text and keeps the top three. Databases with three or fewer tables get the same prompt as the full schema.
+- **Self-correction.** The retrieved-schema prompt, plus up to two retries. When the validator blocks the SQL, the database raises an error, the query times out or the reply holds no SQL, the model gets its previous query and the error and tries again. Wrong results are not retried, because a deployed system cannot see the gold answer.
+
+The model was `openai/gpt-oss-120b` with `reasoning_effort` set to low, temperature 0 and a 4,096-token output cap. Meta's Llama models, the original plan, are no longer served on Groq. Every response is cached on disk, so the full run replays offline at no cost. The validator ran with the database's tables as its allow list and with its automatic `LIMIT` turned off, since a limit would truncate correct long answers.
+
+## Scoring and statistics
+
+Execution accuracy follows BIRD's definition. A prediction is correct when its result rows equal the gold query's rows as a set. A secondary lenient check also accepts answers that are right apart from extra columns. It never changes the headline. Intervals are percentile bootstrap intervals over questions (10,000 resamples). Differences between configurations use a paired bootstrap on the same 120 questions, with a two-sided bootstrap p-value. Gold queries ran with a 300-second timeout and predictions with 30 seconds.
+
+# Results
+
+## Accuracy against the public bar
+
+@tbl-acc and @fig-acc give the main result. With the full schema, gpt-oss-120b answered 35 of 120 questions correctly, 29.2% (95% CI 20.8 to 37.5). The retrieved schema scored 24.2% and self-correction 25.0%. Allowing extra columns raised each figure by about 1.6 points. All but four questions were challenging, so the breakdown by difficulty adds little. The challenging questions scored 27.6%, 22.4% and 23.3%.
+
+| Configuration | Correct | Accuracy (95% CI) | Prompt tokens | Total tokens | LLM calls | Median latency |
+|:--|--:|:--|--:|--:|--:|--:|
+| Full schema | 35 | 29.2% (20.8 to 37.5) | 2,451 | 2,721 | 1.00 | 3.9 s |
+| Retrieved schema | 29 | 24.2% (16.7 to 31.7) | 1,739 | 1,988 | 1.00 | 3.7 s |
+| Retrieved + self-correction | 30 | 25.0% (17.5 to 33.3) | 2,053 | 2,369 | 1.23 | 4.2 s |
+
+: Execution accuracy and cost per question for gpt-oss-120b on 120 BIRD Mini-Dev SQLite questions. Tokens and calls are means per question. Latency includes Groq queueing on the free tier. {#tbl-acc tbl-colwidths="[27,8,22,11,11,8,13]"}
+
+![Execution accuracy of this pipeline (120 questions, 95% bootstrap CI) beside the fixed-prompt baselines published with the 2026 BIRD Mini-Dev release (500 SQLite questions) [@birdminidev2026].](figures/bird_accuracy.png){#fig-acc width=100%}
+
+The BIRD team publishes fixed-prompt baselines for the 2026 set [@birdminidev2026]. On SQLite they range from 21.2% (Qwen3.6-35B-A3B) through 51.4% (GLM-5.3) and 59.6% (Claude Haiku 5.5) to 90.0% (Claude Opus 5.5). This pipeline sits just above the weakest of them and about 22 points below the next one up. The comparison is approximate. The baselines use BIRD's own prompt on all 500 questions, while this run used the copilot's prompt on a 120-question sample, and its interval is wide. The gap to the stronger models is far larger than that uncertainty, though, so the conclusion is safe. With this open model on hard questions, the copilot gets about three answers in ten right.
+
+## Schema retrieval
+
+@fig-paired gives the paired differences. Retrieval lowered accuracy by 5.0 points (95% CI $-10.8$ to 0.0, bootstrap p = 0.10). Nine questions went from right to wrong and three from wrong to right. The interval touches zero, so a loss this size could be chance at this sample size, but nothing suggests retrieval helped.
+
+![Paired differences in execution accuracy between configurations for gpt-oss-120b (120 questions, paired bootstrap 95% CI).](figures/bird_paired.png){#fig-paired width=100%}
+
+The cause is clear from @fig-breakdown (left). The retriever narrowed the schema for 72.5% of questions and kept every table the gold query reads for 62.5% of them (75 of 120). On those 75 questions the retrieved schema scored exactly what the full schema scored, 24 correct each. On the 45 questions where it dropped a needed table, accuracy fell from 24.4% to 11.1%. Retrieval did not confuse the model when it worked. It hurt only when it removed something the model needed, and a keyword retriever with a fixed top three removes something often. The saving was 29% of prompt tokens, which on these databases is about 700 tokens per question.
+
+![Left: execution accuracy with the full and retrieved schema, split by whether the retriever kept every table the gold query needs. Right: hand-assigned error categories for 25 randomly sampled wrong answers from the self-correction configuration.](figures/bird_breakdown.png){#fig-breakdown width=100%}
+
+## Self-correction
+
+Self-correction retried 19 of 120 questions (15.8%), about 0.23 extra calls per question, and raised token use by 19% over the retrieved schema. It repaired one question, a reply that first held no SQL. @tbl-retry shows what the retries did. Of the 19 failures, 12 ended as a wrong answer that ran cleanly, 6 still failed after two retries, and 1 was fixed. The loop mostly converted a visible failure into a quiet one. For a deployed copilot that is arguably worse, because a blocked query tells the user to doubt the answer and a wrong table of numbers does not.
+
+| First attempt | Final outcome | Questions |
+|:--|:--|--:|
+| Blocked by the validator | Wrong answer | 6 |
+| Blocked by the validator | Still blocked | 2 |
+| Database error | Wrong answer | 2 |
+| Database error | Still an error | 4 |
+| No SQL in the reply | Wrong answer | 4 |
+| No SQL in the reply | Correct | 1 |
+
+: What the self-correction retries turned first-attempt failures into (gpt-oss-120b, 19 retried questions). {#tbl-retry tbl-colwidths="[40,40,20]"}
+
+## What the validator blocked
+
+Across the 240 distinct first attempts (the self-correction configuration shares its first attempt with the retrieved one), the validator blocked 9. Three were tableless placeholders such as `SELECT 1`, which the model wrote when the table it needed was missing from the retrieved schema. Two read tables that do not exist, such as an invented `superhero_power`. One failed to parse. These six blocks were correct. The other three were legitimate queries that used `UNION`, which the validator rejects as a set operation even when every branch is a safe `SELECT`. No first attempt tried to modify data, which is unsurprising for benign benchmark questions and says nothing about adversarial use.
+
+## Why answers were wrong
+
+I labelled a reproducible random sample of 25 wrong answers from the self-correction configuration (seed 0) by reading each question, the gold SQL and the predicted SQL, and assigning the single category that best explains the miss. The labels and a one-line reason for each are in `evals/bird/error_labels.csv`. One person labelled them with no second rater, so they are indicative.
+
+Schema linking was the largest category (11 of 25). In every one of these the gold query needed a table the retriever had dropped, and the model either used a plausible wrong table, such as lap times instead of qualifying times, or returned a placeholder. Wrong filters came next (8). Five of the eight treated a placeholder value as real data, counting a weight of 0, an empty qualifying time or a race of `-` as known. Wrong joins and wrong aggregations had two each, and one answer left out columns the question asked for. One miss came from floating-point date arithmetic that floored a minute count differently from the gold query.
+
+## The smaller model (partial)
+
+gpt-oss-20b ran the same protocol but finished only 28 of the 120 questions before its daily quota, which other projects share, stayed at the limit for three days. On those 28 it scored 32.1% with the full schema, 14.3% with retrieval and 21.4% with self-correction. On the same 28 questions gpt-oss-120b scored higher in every configuration, by 10.7 to 17.9 points. With 28 questions the intervals are too wide to rank the configurations for the smaller model, and I do not use these numbers anywhere else in this report.
+
+# What this means in practice
+
+The headline for a manager is that this copilot, on this open model, gets about three of every ten hard analytics questions right on real databases it has never seen. That is far below where a tool can be trusted without review, and far below the best models on the same benchmark. The validator does its job, and the measurement now exists. The weakest link is schema linking, which is finding the right tables and reading their values correctly. A keyword retriever that keeps a fixed three tables saves tokens but drops a needed table on more than a third of questions. A retry loop driven by errors alone cannot fix a query that runs but answers the wrong question.
+
+These findings point to specific next steps. A retriever should be judged by its recall of needed tables, not by how small it makes the prompt, and should keep tables reached by foreign keys. Column profiles that flag placeholder values such as 0, empty strings and `-` would address most wrong-filter errors. A stronger model is the largest single lever, as the BIRD table shows.
+
+# Limitations
+
+- **Sample size and coverage.** 120 of 500 questions, almost all challenging, on one model. Intervals are about 17 points wide, so differences under about 5 points cannot be resolved.
+- **Not a leaderboard submission.** The copilot's prompt and schema format differ from BIRD's fixed prompt, and the model ran with low reasoning effort to fit the free tier. The comparison with the published baselines is indicative, not like for like.
+- **One labeller.** The error categories come from one person and a sample of 25.
+- **Smaller model incomplete.** gpt-oss-20b covered 28 questions because its shared quota was exhausted.
+- **Validator gaps.** `UNION` is rejected even when safe, as three blocked queries here show. There is no allow list of functions, and on Databricks the catalog and schema qualifiers are not checked.
+- **Production pipeline.** The benchmark uses the copilot's validator, retriever and prompt structure through its own runner. The interactive pipeline still reports zero tokens and latency, and its Databricks adapter is tested only against a fake connection.
+
+# How to reproduce
+
+After `pip install -e ".[dev]"`, `python -m pytest -q` runs offline. `bash scripts/download_bird.sh` fetches the BIRD Mini-Dev annotations and databases into `data/raw/bird/` (about 1.4 GB, kept out of git). `python -m analytics_copilot.bench run --n 120 --models openai/gpt-oss-120b --offline` replays every model response from the committed cache and rewrites the per-question results without a network call. Drop `--offline` and set `GROQ_API_KEY` to call the model on cache misses. `python -m analytics_copilot.bench analyze` writes `docs/results/bird_metrics.json` and the figure data, and `Rscript docs/brief/make_figures.R` redraws the figures.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

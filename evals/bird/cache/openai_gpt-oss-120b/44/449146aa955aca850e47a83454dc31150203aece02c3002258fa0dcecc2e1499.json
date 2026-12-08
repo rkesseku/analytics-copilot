@@ -1,0 +1,13 @@
+{
+ "key": "449146aa955aca850e47a83454dc31150203aece02c3002258fa0dcecc2e1499",
+ "created": "2026-12-07T21:16:26Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT fd.name AS japanese_name, c.type AS english_type, 0 AS total_rulings FROM foreign_data fd JOIN cards c ON fd.uuid = c.uuid WHERE c.watermark = 'boros' AND fd.language = 'Japanese' GROUP BY fd.name, c.type\"}",
+  "prompt_tokens": 3655,
+  "completion_tokens": 178,
+  "total_tokens": 3833,
+  "latency_ms": 8434.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "b6ac4c65dbaa3a70a062cb4492688e4616aac645a1a882186564f6be7dca00b2",
+ "created": "2026-12-06T02:34:44Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH lit_region AS (SELECT A3 AS region FROM district WHERE A2 = 'Litomerice' LIMIT 1), accounts_96 AS (SELECT a.account_id, a.district_id FROM account a JOIN lit_region lr ON 1=1 WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31' AND EXISTS (SELECT 1 FROM district d WHERE d.district_id = a.district_id AND d.A3 = lr.region) ), latest_bal AS (SELECT t.account_id, t.balance FROM (SELECT t.*, ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date DESC, t.trans_id DESC) AS rn FROM trans t WHERE t.date <= '1996-12-31') t WHERE t.rn = 1 ), acct_bal AS (SELECT a.account_id, a.district_id, lb.balance FROM accounts_96 a JOIN latest_bal lb ON lb.account_id = a.account_id ), district_stats AS (SELECT d.A2 AS district_name, COUNT(ab.account_id) AS accounts_opened, ROUND(AVG(ab.balance), 2) AS avg_balance FROM acct_bal ab JOIN district d ON d.district_id = ab.district_id GROUP BY d.A2 ) SELECT district_name, accounts_opened, avg_balance FROM district_stats ORDER BY district_name\"}",
+  "prompt_tokens": 1671,
+  "completion_tokens": 872,
+  "total_tokens": 2543,
+  "latency_ms": 3787.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

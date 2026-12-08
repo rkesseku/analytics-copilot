@@ -1,0 +1,13 @@
+{
+ "key": "40a5dbaa3be35cc596a82e59111042b6e48af35524f1d58c262c3be144136f26",
+ "created": "2026-12-07T13:56:13Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH regs AS ( SELECT p.ID FROM Examination e JOIN Patient p ON e.ID = p.ID WHERE p.Birthday BETWEEN '1930-01-01' AND '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID) ) SELECT CASE WHEN COUNT(*)=0 THEN 0 ELSE ROUND(100.0 * SUM(CASE WHEN p.Admission='+' THEN 1 ELSE 0 END) / COUNT(*), 2) END AS percentage FROM regs r JOIN Patient p ON r.ID = p.ID\"}",
+  "prompt_tokens": 1681,
+  "completion_tokens": 206,
+  "total_tokens": 1887,
+  "latency_ms": 50965.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

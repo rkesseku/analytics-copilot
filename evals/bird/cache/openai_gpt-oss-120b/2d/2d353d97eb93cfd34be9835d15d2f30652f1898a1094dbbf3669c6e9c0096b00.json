@@ -1,0 +1,13 @@
+{
+ "key": "2d353d97eb93cfd34be9835d15d2f30652f1898a1094dbbf3669c6e9c0096b00",
+ "created": "2026-12-07T19:29:32Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(*) AS count FROM schools s LEFT JOIN satscores ss ON s.CDSCode = ss.cds WHERE s.StatusType = 'Active' AND s.EILName = 'High School' AND s.SOCType LIKE '%Public%' AND (ss.NumTstTakr IS NULL OR ss.NumTstTakr = 0)\"}",
+  "prompt_tokens": 2825,
+  "completion_tokens": 262,
+  "total_tokens": 3087,
+  "latency_ms": 1088.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

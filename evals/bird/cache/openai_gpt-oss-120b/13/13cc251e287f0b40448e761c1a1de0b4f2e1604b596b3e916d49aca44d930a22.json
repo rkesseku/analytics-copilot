@@ -1,0 +1,13 @@
+{
+ "key": "13cc251e287f0b40448e761c1a1de0b4f2e1604b596b3e916d49aca44d930a22",
+ "created": "2026-12-05T18:05:16Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(100.0 * SUM(CASE WHEN posts.Tags LIKE '%<r-language>%' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE users.DisplayName = 'Community'\"}",
+  "prompt_tokens": 1526,
+  "completion_tokens": 195,
+  "total_tokens": 1721,
+  "latency_ms": 810.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

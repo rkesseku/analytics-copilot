@@ -1,0 +1,13 @@
+{
+ "key": "17fdf77ab0a6ea69ffabd74f6a9cc519d93ca497254ceb0aa589cbfee05933e7",
+ "created": "2026-12-07T15:19:59Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.weight_kg), 2) AS avg_weight FROM superhero s WHERE s.id <> (SELECT id FROM superhero WHERE superhero_name = '3-D Man') AND s.weight_kg IS NOT NULL AND EXISTS (SELECT 1 FROM hero_power hp JOIN hero_power hp3 ON hp.power_id = hp3.power_id WHERE hp.hero_id = s.id AND hp3.hero_id = (SELECT id FROM superhero WHERE superhero_name = '3-D Man'))\"}",
+  "prompt_tokens": 1301,
+  "completion_tokens": 317,
+  "total_tokens": 1618,
+  "latency_ms": 1349.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

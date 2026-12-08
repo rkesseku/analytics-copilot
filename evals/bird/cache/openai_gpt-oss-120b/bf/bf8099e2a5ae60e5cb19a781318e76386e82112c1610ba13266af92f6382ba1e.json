@@ -1,0 +1,13 @@
+{
+ "key": "bf8099e2a5ae60e5cb19a781318e76386e82112c1610ba13266af92f6382ba1e",
+ "created": "2026-12-06T15:08:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'\"}",
+  "prompt_tokens": 1638,
+  "completion_tokens": 131,
+  "total_tokens": 1769,
+  "latency_ms": 2433.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

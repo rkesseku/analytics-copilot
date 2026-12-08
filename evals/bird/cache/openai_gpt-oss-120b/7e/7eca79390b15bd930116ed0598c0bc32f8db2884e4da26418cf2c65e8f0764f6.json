@@ -1,0 +1,13 @@
+{
+ "key": "7eca79390b15bd930116ed0598c0bc32f8db2884e4da26418cf2c65e8f0764f6",
+ "created": "2026-12-06T06:18:50Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT t.bank AS recipient_bank, t.account AS recipient_counter_account, COUNT(*) AS number_of_outgoing_payments, SUM(t.amount) AS total_amount_paid FROM trans t WHERE t.type = 'VYDAJ' AND t.date BETWEEN '1998-01-01' AND '1998-12-31' GROUP BY t.bank, t.account ORDER BY total_amount_paid DESC\"}",
+  "prompt_tokens": 943,
+  "completion_tokens": 290,
+  "total_tokens": 1233,
+  "latency_ms": 875.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

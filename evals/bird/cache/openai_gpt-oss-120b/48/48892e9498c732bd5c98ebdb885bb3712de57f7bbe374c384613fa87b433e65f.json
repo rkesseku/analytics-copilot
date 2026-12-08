@@ -1,0 +1,13 @@
+{
+ "key": "48892e9498c732bd5c98ebdb885bb3712de57f7bbe374c384613fa87b433e65f",
+ "created": "2026-12-05T21:35:29Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT DISTINCT p.ID, p.SEX, p.Birthday FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.LDH >= 500) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND (l2.`U-PRO` LIKE '%(100)%' OR l2.`U-PRO` LIKE '>=100%' OR l2.`U-PRO` LIKE '%100%')) ORDER BY p.ID\"}",
+  "prompt_tokens": 1868,
+  "completion_tokens": 307,
+  "total_tokens": 2175,
+  "latency_ms": 1021.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

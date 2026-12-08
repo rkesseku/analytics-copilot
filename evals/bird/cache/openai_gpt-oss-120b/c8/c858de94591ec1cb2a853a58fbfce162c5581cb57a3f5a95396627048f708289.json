@@ -1,0 +1,13 @@
+{
+ "key": "c858de94591ec1cb2a853a58fbfce162c5581cb57a3f5a95396627048f708289",
+ "created": "2026-12-07T12:11:41Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT block AS block_name, COUNT(*) FILTER (WHERE isForeignOnly = 0) AS sets_with_translated_name, SUM(baseSetSize) AS total_base_set_cards FROM sets WHERE block IN ('Masques','Mirage') GROUP BY block\"}",
+  "prompt_tokens": 3576,
+  "completion_tokens": 275,
+  "total_tokens": 3851,
+  "latency_ms": 19504.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

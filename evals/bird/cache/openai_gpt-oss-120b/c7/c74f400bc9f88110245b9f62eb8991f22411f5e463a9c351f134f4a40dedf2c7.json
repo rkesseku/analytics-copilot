@@ -1,0 +1,13 @@
+{
+ "key": "c74f400bc9f88110245b9f62eb8991f22411f5e463a9c351f134f4a40dedf2c7",
+ "created": "2026-12-06T17:50:50Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(d.A11), 2) AS average_salary FROM client c JOIN account a ON a.account_id = c.client_id JOIN district d ON d.district_id = a.district_id WHERE c.gender = 'F' AND c.birth_date < '1930-01-01'\"}",
+  "prompt_tokens": 935,
+  "completion_tokens": 237,
+  "total_tokens": 1172,
+  "latency_ms": 19172.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

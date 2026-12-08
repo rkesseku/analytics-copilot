@@ -1,0 +1,13 @@
+{
+ "key": "03472aa983c73415cd295f93bc3c80353b90d4a71a4e6bc6dbc7929e519ca05a",
+ "created": "2026-12-06T02:23:20Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH lit_region AS (SELECT A3 AS region FROM district WHERE A2 = 'Litomerice' LIMIT 1),\\n accounts_96 AS (\\n   SELECT a.account_id, a.district_id\\n   FROM account a, lit_region lr\\n   WHERE a.date BETWEEN '1996-01-01' AND '1996-12-31'\\n     AND EXISTS (SELECT 1 FROM district d WHERE d.district_id = a.district_id AND d.A3 = lr.region)\\n ),\\n latest_bal AS (\\n   SELECT t.account_id, t.balance\\n   FROM (\\n     SELECT t.*, ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date DESC, t.trans_id DESC) AS rn\\n     FROM trans t\\n     WHERE t.date <= '1996-12-31'\\n   ) t\\n   WHERE t.rn = 1\\n ),\\n acct_bal AS (\\n   SELECT a.account_id, a.district_id, lb.balance\\n   FROM accounts_96 a\\n   JOIN latest_bal lb ON lb.account_id = a.account_id\\n ),\\n district_stats AS (\\n   SELECT d.A2 AS district_name,\\n          COUNT(ab.account_id) AS accounts_opened,\\n          ROUND(AVG(ab.balance), 2) AS avg_balance\\n   FROM acct_bal ab\\n   JOIN district d ON d.district_id = ab.district_id\\n   GROUP BY d.A2\\n ),\\n region_avg AS (\\n   SELECT ROUND(AVG(ab.balance), 2) AS avg_balance\\n   FROM acct_bal ab\\n ),\\n top_district AS (\\n   SELECT district_name, avg_balance\\n   FROM district_stats\\n   ORDER BY avg_balance DESC, district_name ASC\\n   LIMIT 1\\n )\\n SELECT district_name, accounts_opened, avg_balance\\n FROM district_stats\\n UNION ALL\\n SELECT 'Region Average' AS district_name, NULL AS accounts_opened, ra.avg_balance\\n FROM region_avg ra\\n UNION ALL\\n SELECT td.district_name, NULL, td.avg_balance\\n FROM top_district td\\n ORDER BY district_name;\"}",
+  "prompt_tokens": 1218,
+  "completion_tokens": 994,
+  "total_tokens": 2212,
+  "latency_ms": 4273.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

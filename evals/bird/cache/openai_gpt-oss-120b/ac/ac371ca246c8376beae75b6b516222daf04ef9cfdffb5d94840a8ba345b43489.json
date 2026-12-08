@@ -1,0 +1,13 @@
+{
+ "key": "ac371ca246c8376beae75b6b516222daf04ef9cfdffb5d94840a8ba345b43489",
+ "created": "2026-12-05T16:05:57Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH target_race AS (SELECT raceId FROM races WHERE year = 2017 AND name = 'Italian Grand Prix'), fastest_q3 AS (SELECT MIN(q3) AS best_time FROM qualifying WHERE raceId = (SELECT raceId FROM target_race)), drivers_fastest AS (SELECT d.nationality FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE q.raceId = (SELECT raceId FROM target_race) AND q.q3 = (SELECT best_time FROM fastest_q3)) SELECT DISTINCT nationality FROM drivers_fastest\"}",
+  "prompt_tokens": 3008,
+  "completion_tokens": 221,
+  "total_tokens": 3229,
+  "latency_ms": 43241.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

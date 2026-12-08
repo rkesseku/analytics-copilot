@@ -1,0 +1,13 @@
+{
+ "key": "5d7aca859c72ecce79ac68acb270fd09fb02c46371aec1aed2787d162d566e74",
+ "created": "2026-12-08T01:30:21Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH unique_elements AS (\\n    SELECT a.element\\n    FROM atom a\\n    GROUP BY a.element\\n    HAVING COUNT(DISTINCT a.molecule_id) = 1\\n), target_bonds AS (\\n    SELECT DISTINCT c.bond_id, a.molecule_id\\n    FROM connected c\\n    JOIN atom a ON a.atom_id = c.atom_id\\n    WHERE a.element IN (SELECT element FROM unique_elements)\\n    UNION\\n    SELECT DISTINCT c.bond_id, a2.molecule_id\\n    FROM connected c\\n    JOIN atom a2 ON a2.atom_id = c.atom_id2\\n    WHERE a2.element IN (SELECT element FROM unique_elements)\\n)\\nSELECT tb.bond_id, tb.molecule_id\\nFROM target_bonds tb\\nJOIN molecule m ON m.molecule_id = tb.molecule_id\\nWHERE m.label = '+'\"}",
+  "prompt_tokens": 787,
+  "completion_tokens": 324,
+  "total_tokens": 1111,
+  "latency_ms": 1326.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

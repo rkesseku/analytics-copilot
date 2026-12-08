@@ -1,0 +1,13 @@
+{
+ "key": "757ec8766667a8130781f5d0938f22f1ea5601429bf0e51d8ba2ad20664bbcbf",
+ "created": "2026-12-07T09:36:00Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT e.ID) FROM Examination e JOIN Patient p ON e.ID = p.ID WHERE p.SEX = 'F' AND e.Diagnosis LIKE '%SjS%'\"}",
+  "prompt_tokens": 1694,
+  "completion_tokens": 112,
+  "total_tokens": 1806,
+  "latency_ms": 23157.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

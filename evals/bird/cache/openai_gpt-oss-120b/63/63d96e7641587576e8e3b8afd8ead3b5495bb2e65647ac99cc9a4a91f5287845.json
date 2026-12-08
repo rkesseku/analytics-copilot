@@ -1,0 +1,13 @@
+{
+ "key": "63d96e7641587576e8e3b8afd8ead3b5495bb2e65647ac99cc9a4a91f5287845",
+ "created": "2026-12-06T20:07:49Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH eligible_clients AS ( SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON c.district_id = dc.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS ( SELECT 1 FROM disp d2 JOIN card cr ON cr.disp_id = d2.disp_id WHERE d2.account_id = d.account_id ) ) SELECT ROUND(AVG(d.A11), 2) FROM eligible_clients ec JOIN district d ON ec.district_id = d.district_id\"}",
+  "prompt_tokens": 1834,
+  "completion_tokens": 454,
+  "total_tokens": 2288,
+  "latency_ms": 32646.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

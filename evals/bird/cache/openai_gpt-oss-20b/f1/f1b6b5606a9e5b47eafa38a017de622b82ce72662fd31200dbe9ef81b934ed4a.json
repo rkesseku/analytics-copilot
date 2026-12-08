@@ -1,0 +1,13 @@
+{
+ "key": "f1b6b5606a9e5b47eafa38a017de622b82ce72662fd31200dbe9ef81b934ed4a",
+ "created": "2026-12-05T05:06:33Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH winner_laps AS (\\n  SELECT l.raceId, l.driverId AS winnerId, l.lap AS winnerLap\\n  FROM lapTimes l\\n  WHERE l.position = 1 AND l.lap = 1\\n), japanese_entries AS (\\n  SELECT l.raceId, l.driverId, l.lap\\n  FROM lapTimes l\\n  JOIN drivers d ON l.driverId = d.driverId\\n  WHERE d.nationality = 'Japanese'\\n    AND l.raceId IN (SELECT raceId FROM races WHERE year BETWEEN 2007 AND 2009)\\n), matched AS (\\n  SELECT COUNT(*) AS matchCount\\n  FROM japanese_entries je\\n  JOIN winner_laps wl ON je.raceId = wl.raceId\\n  WHERE je.lap = wl.winnerLap\\n), total AS (\\n  SELECT COUNT(*) AS totalCount\\n  FROM japanese_entries\\n)\\nSELECT ROUND((matchCount * 100.0 / totalCount), 2) AS percentage\\nFROM matched, total;\"}",
+  "prompt_tokens": 912,
+  "completion_tokens": 404,
+  "total_tokens": 1316,
+  "latency_ms": 776.2,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

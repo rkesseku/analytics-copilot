@@ -1,0 +1,13 @@
+{
+ "key": "6e1251f2296a9a09e546f4f995fd5033bd32736096f80e8c0bbfa7ac18483bf2",
+ "created": "2026-12-07T03:06:44Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.`type` AS type, COUNT(DISTINCT c.id) AS count FROM cards c JOIN foreign_data f ON c.uuid = f.uuid WHERE c.watermark = 'Azorius' GROUP BY c.`type` ORDER BY count DESC, type ASC\"}",
+  "prompt_tokens": 4014,
+  "completion_tokens": 132,
+  "total_tokens": 4146,
+  "latency_ms": 41954.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

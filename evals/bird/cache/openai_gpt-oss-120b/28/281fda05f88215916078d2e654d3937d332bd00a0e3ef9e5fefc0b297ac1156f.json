@@ -1,0 +1,13 @@
+{
+ "key": "281fda05f88215916078d2e654d3937d332bd00a0e3ef9e5fefc0b297ac1156f",
+ "created": "2026-12-07T20:49:38Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT fd.name AS japanese_name, c.type AS english_type, COUNT(r.id) AS ruling_total FROM cards c JOIN foreign_data fd ON fd.uuid = c.uuid AND fd.language = 'Japanese' LEFT JOIN rulings r ON r.uuid = c.uuid WHERE c.watermark = 'boros' GROUP BY fd.name, c.type\"}",
+  "prompt_tokens": 4085,
+  "completion_tokens": 136,
+  "total_tokens": 4221,
+  "latency_ms": 3823.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

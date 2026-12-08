@@ -1,0 +1,11 @@
+model,first,final,count
+openai/gpt-oss-120b,blocked,blocked,2
+openai/gpt-oss-120b,blocked,wrong_result,6
+openai/gpt-oss-120b,exec_error,exec_error,4
+openai/gpt-oss-120b,exec_error,wrong_result,2
+openai/gpt-oss-120b,no_sql,correct,1
+openai/gpt-oss-120b,no_sql,wrong_result,4
+openai/gpt-oss-20b,blocked,wrong_result,2
+openai/gpt-oss-20b,exec_error,correct,2
+openai/gpt-oss-20b,exec_error,exec_error,1
+openai/gpt-oss-20b,exec_error,wrong_result,2

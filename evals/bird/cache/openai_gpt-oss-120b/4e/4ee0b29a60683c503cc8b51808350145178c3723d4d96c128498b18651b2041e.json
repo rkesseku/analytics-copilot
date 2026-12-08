@@ -1,0 +1,13 @@
+{
+ "key": "4ee0b29a60683c503cc8b51808350145178c3723d4d96c128498b18651b2041e",
+ "created": "2026-12-08T05:40:24Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT dribbling FROM Player_Attributes WHERE date = '2015-09-10' LIMIT 1\"}",
+  "prompt_tokens": 3784,
+  "completion_tokens": 244,
+  "total_tokens": 4028,
+  "latency_ms": 971.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

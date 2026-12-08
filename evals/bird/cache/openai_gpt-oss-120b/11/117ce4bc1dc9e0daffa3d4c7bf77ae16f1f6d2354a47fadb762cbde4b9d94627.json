@@ -1,0 +1,13 @@
+{
+ "key": "117ce4bc1dc9e0daffa3d4c7bf77ae16f1f6d2354a47fadb762cbde4b9d94627",
+ "created": "2026-12-05T20:55:39Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH race AS (SELECT raceId FROM races WHERE year = 1957 AND name = 'British Grand Prix'), maxlap AS (SELECT MAX(lap) AS max_lap FROM lapTimes WHERE raceId = (SELECT raceId FROM race)), total AS (SELECT COUNT(DISTINCT driverId) AS cnt FROM lapTimes WHERE raceId = (SELECT raceId FROM race)), classified AS (SELECT COUNT(DISTINCT driverId) AS cnt FROM lapTimes lt JOIN maxlap ml ON lt.lap = ml.max_lap WHERE lt.raceId = (SELECT raceId FROM race)) SELECT ROUND(100.0 * classified.cnt / total.cnt, 2) AS percentage FROM total, classified\"}",
+  "prompt_tokens": 978,
+  "completion_tokens": 262,
+  "total_tokens": 1240,
+  "latency_ms": 3659.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

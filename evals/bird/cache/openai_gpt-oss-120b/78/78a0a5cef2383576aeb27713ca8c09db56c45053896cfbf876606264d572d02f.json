@@ -1,0 +1,13 @@
+{
+ "key": "78a0a5cef2383576aeb27713ca8c09db56c45053896cfbf876606264d572d02f",
+ "created": "2026-12-07T05:31:36Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH mol AS (SELECT a.molecule_id, m.label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10') SELECT mol.molecule_id, CASE mol.label WHEN '+' THEN 'YES' ELSE 'NO' END AS carcinogenic, (SELECT COUNT(DISTINCT c.bond_id) FROM connected c JOIN atom a ON c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id WHERE a.molecule_id = mol.molecule_id) AS multiple_bonds FROM mol\"}",
+  "prompt_tokens": 609,
+  "completion_tokens": 379,
+  "total_tokens": 988,
+  "latency_ms": 4259.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

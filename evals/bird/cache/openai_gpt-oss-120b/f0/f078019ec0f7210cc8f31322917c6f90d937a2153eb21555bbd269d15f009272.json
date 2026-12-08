@@ -1,0 +1,13 @@
+{
+ "key": "f078019ec0f7210cc8f31322917c6f90d937a2153eb21555bbd269d15f009272",
+ "created": "2026-12-06T13:55:16Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(p.weight), 1) AS avg_weight FROM Player p JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id WHERE pa.preferred_foot = 'left'\"}",
+  "prompt_tokens": 4812,
+  "completion_tokens": 135,
+  "total_tokens": 4947,
+  "latency_ms": 48249.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

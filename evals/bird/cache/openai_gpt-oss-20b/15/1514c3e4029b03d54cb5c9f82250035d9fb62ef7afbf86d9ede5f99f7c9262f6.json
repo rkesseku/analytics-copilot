@@ -1,0 +1,13 @@
+{
+ "key": "1514c3e4029b03d54cb5c9f82250035d9fb62ef7afbf86d9ede5f99f7c9262f6",
+ "created": "2026-12-05T03:53:13Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH race AS (SELECT raceId FROM races WHERE year=1957 AND name LIKE '%British Grand Prix%'), total AS (SELECT COUNT(DISTINCT driverId) AS cnt FROM results WHERE raceId = (SELECT raceId FROM race)), classified AS (SELECT COUNT(DISTINCT driverId) AS cnt FROM results r JOIN status s ON r.statusId = s.statusId WHERE r.raceId = (SELECT raceId FROM race) AND s.status='Finished') SELECT round(100.0*classified.cnt/total.cnt,2) AS percentage FROM total, classified\"}",
+  "prompt_tokens": 3027,
+  "completion_tokens": 260,
+  "total_tokens": 3287,
+  "latency_ms": 25034.2,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

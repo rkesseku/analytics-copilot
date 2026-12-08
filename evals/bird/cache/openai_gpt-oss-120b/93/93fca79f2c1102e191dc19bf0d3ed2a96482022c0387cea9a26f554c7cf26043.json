@@ -1,0 +1,13 @@
+{
+ "key": "93fca79f2c1102e191dc19bf0d3ed2a96482022c0387cea9a26f554c7cf26043",
+ "created": "2026-12-07T22:52:10Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(julianday(first_exam)-julianday(first_date))) AS avg_delay FROM (SELECT p.ID, p.`First Date` AS first_date, MIN(e.`Examination Date`) AS first_exam FROM Patient p JOIN Examination e ON p.ID = e.ID WHERE p.Admission = '+' GROUP BY p.ID)\"}",
+  "prompt_tokens": 1697,
+  "completion_tokens": 239,
+  "total_tokens": 1936,
+  "latency_ms": 1292.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

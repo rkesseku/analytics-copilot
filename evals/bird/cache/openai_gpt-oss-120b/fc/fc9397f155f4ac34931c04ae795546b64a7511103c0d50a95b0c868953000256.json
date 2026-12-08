@@ -1,0 +1,13 @@
+{
+ "key": "fc9397f155f4ac34931c04ae795546b64a7511103c0d50a95b0c868953000256",
+ "created": "2026-12-05T21:19:04Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH active AS ( SELECT s.CDSCode, f.`Charter Funding Type` AS funding, f.`Enrollment (K-12)` AS enrollment, f.`Percent (%) Eligible FRPM (K-12)`*100 AS frpm_pct, (sats.AvgScrRead + sats.AvgScrMath + sats.AvgScrWrite) AS sat_total FROM schools s JOIN frpm f ON s.CDSCode = f.CDSCode LEFT JOIN satscores sats ON s.CDSCode = sats.cds WHERE s.Charter = 1 AND s.ClosedDate IS NULL ) SELECT funding, COUNT(*) AS school_count, SUM(enrollment) AS total_enrollment, ROUND(AVG(frpm_pct), 2) AS avg_free_reduced_pct, ROUND(AVG(sat_total), 2) AS avg_combined_sat FROM active GROUP BY funding\"}",
+  "prompt_tokens": 2912,
+  "completion_tokens": 541,
+  "total_tokens": 3453,
+  "latency_ms": 1438.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

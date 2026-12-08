@@ -1,0 +1,13 @@
+{
+ "key": "e2b78735982230c40a7c577e46742a2aec8b70d1dd00ed2d94ea81dd18702b55",
+ "created": "2026-12-06T06:09:18Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH gold_clients AS ( SELECT DISTINCT d.account_id FROM disp d JOIN card c ON c.disp_id = d.disp_id WHERE c.type = 'gold' AND d.type = 'OWNER' ), eligible_accounts AS ( SELECT a.account_id FROM account a JOIN district dist ON a.district_id = dist.district_id WHERE CAST(dist.A4 AS INTEGER) >= 250000 AND a.account_id IN (SELECT account_id FROM gold_clients) ), trans_1998 AS ( SELECT t.bank, t.account, COUNT(*) AS cnt, SUM(t.amount) AS total FROM trans t JOIN eligible_accounts ea ON t.account_id = ea.account_id WHERE t.date BETWEEN '1998-01-01' AND '1998-12-31' AND t.type = 'VYDAJ' GROUP BY t.bank, t.account ), max_total AS ( SELECT MAX(total) AS max_total FROM trans_1998 ) SELECT t.bank, t.account, t.cnt, t.total FROM trans_1998 t, max_total m WHERE t.total = m.max_total ORDER BY t.total DESC, t.bank, t.account\"}",
+  "prompt_tokens": 1896,
+  "completion_tokens": 702,
+  "total_tokens": 2598,
+  "latency_ms": 5585.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

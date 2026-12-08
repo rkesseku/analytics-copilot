@@ -1,0 +1,13 @@
+{
+ "key": "c6916831fdf52a8ca4eaeacf409b2051f5d0c3c8949273ffefc9b457cf61bc74",
+ "created": "2026-12-07T10:59:34Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.nationality FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE q.raceId = (SELECT raceId FROM races WHERE year = 1995 AND name = 'Japanese Grand Prix') AND q.q1 = (SELECT MAX(q1) FROM qualifying WHERE raceId = (SELECT raceId FROM races WHERE year = 1995 AND name = 'Japanese Grand Prix'))\"}",
+  "prompt_tokens": 936,
+  "completion_tokens": 239,
+  "total_tokens": 1175,
+  "latency_ms": 20239.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

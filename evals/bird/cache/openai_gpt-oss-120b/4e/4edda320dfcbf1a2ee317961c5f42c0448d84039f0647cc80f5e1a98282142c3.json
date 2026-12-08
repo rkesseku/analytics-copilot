@@ -1,0 +1,13 @@
+{
+ "key": "4edda320dfcbf1a2ee317961c5f42c0448d84039f0647cc80f5e1a98282142c3",
+ "created": "2026-12-07T14:53:33Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.weight_kg)) FROM superhero s WHERE s.weight_kg IS NOT NULL\"}",
+  "prompt_tokens": 1009,
+  "completion_tokens": 197,
+  "total_tokens": 1206,
+  "latency_ms": 762.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

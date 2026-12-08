@@ -1,0 +1,13 @@
+{
+ "key": "d3c349f09a8b718f9c7acafb3a927c0d48aacc4813aa15085740db94f9303c23",
+ "created": "2026-12-08T06:55:52Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH target_race AS (SELECT raceId FROM races WHERE year = 1995 AND name = 'Japanese Grand Prix'), min_q1 AS (SELECT MIN(q1) AS best_time FROM qualifying WHERE raceId = (SELECT raceId FROM target_race)) SELECT d.forename, d.surname, q.q1 FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE q.raceId = (SELECT raceId FROM target_race) AND q.q1 = (SELECT best_time FROM min_q1)\"}",
+  "prompt_tokens": 1074,
+  "completion_tokens": 198,
+  "total_tokens": 1272,
+  "latency_ms": 15959.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

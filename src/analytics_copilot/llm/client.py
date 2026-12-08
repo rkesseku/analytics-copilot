@@ -24,6 +24,7 @@ class CompletionResult:
     total_tokens: int
     latency_ms: float
     model: str
+    cached_prompt_tokens: int = 0  # prompt tokens served from the provider's prompt cache
 
 
 @runtime_checkable
@@ -45,7 +46,13 @@ class GroqClient:
 
     DEFAULT_MODEL = "llama-3.3-70b-versatile"
 
-    def __init__(self, *, model: str | None = None, api_key: str | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        model: str | None = None,
+        api_key: str | None = None,
+        reasoning_effort: str | None = None,
+    ) -> None:
         from dotenv import load_dotenv
         from groq import Groq
 
@@ -55,6 +62,8 @@ class GroqClient:
             raise RuntimeError("GROQ_API_KEY not set. Copy .env.example to .env and add your key.")
         self._client = Groq(api_key=key)
         self.model = model or self.DEFAULT_MODEL
+        # Only reasoning models (e.g. openai/gpt-oss-*) accept this parameter.
+        self.reasoning_effort = reasoning_effort
 
     def complete(
         self,
@@ -64,6 +73,9 @@ class GroqClient:
         temperature: float = 0.2,
         max_tokens: int = 512,
     ) -> CompletionResult:
+        extra: dict[str, object] = {}
+        if self.reasoning_effort is not None:
+            extra["reasoning_effort"] = self.reasoning_effort
         start = time.perf_counter()
         response = self._client.chat.completions.create(
             model=self.model,
@@ -73,11 +85,15 @@ class GroqClient:
             ],
             temperature=temperature,
             max_tokens=max_tokens,
+            **extra,
         )
         elapsed_ms = (time.perf_counter() - start) * 1000
 
         text = response.choices[0].message.content or ""
         usage = response.usage
+
+        details = getattr(usage, "prompt_tokens_details", None)
+        cached = int(getattr(details, "cached_tokens", 0) or 0) if details is not None else 0
 
         return CompletionResult(
             text=text,
@@ -86,6 +102,7 @@ class GroqClient:
             total_tokens=usage.total_tokens,
             latency_ms=elapsed_ms,
             model=self.model,
+            cached_prompt_tokens=cached,
         )
 
 

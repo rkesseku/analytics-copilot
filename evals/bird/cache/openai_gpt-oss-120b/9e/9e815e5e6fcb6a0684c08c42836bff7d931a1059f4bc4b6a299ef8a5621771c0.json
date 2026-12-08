@@ -1,0 +1,13 @@
+{
+ "key": "9e815e5e6fcb6a0684c08c42836bff7d931a1059f4bc4b6a299ef8a5621771c0",
+ "created": "2026-12-08T05:58:12Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(weight_kg), 2) FROM superhero JOIN publisher ON superhero.publisher_id = publisher.id WHERE publisher.publisher_name = 'George Lucas' AND weight_kg IS NOT NULL\"}",
+  "prompt_tokens": 815,
+  "completion_tokens": 220,
+  "total_tokens": 1035,
+  "latency_ms": 1268.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

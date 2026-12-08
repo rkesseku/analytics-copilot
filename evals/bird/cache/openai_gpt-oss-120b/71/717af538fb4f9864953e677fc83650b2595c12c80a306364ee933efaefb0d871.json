@@ -1,0 +1,13 @@
+{
+ "key": "717af538fb4f9864953e677fc83650b2595c12c80a306364ee933efaefb0d871",
+ "created": "2026-12-07T23:49:30Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT c.id) FROM cards c JOIN foreign_data fd1 ON fd1.uuid = c.uuid JOIN foreign_data fd2 ON fd2.uuid = c.uuid WHERE c.name = 'Counterspell' AND fd1.language = 'French' AND fd2.language = 'Italian'\"}",
+  "prompt_tokens": 3553,
+  "completion_tokens": 166,
+  "total_tokens": 3719,
+  "latency_ms": 4199.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

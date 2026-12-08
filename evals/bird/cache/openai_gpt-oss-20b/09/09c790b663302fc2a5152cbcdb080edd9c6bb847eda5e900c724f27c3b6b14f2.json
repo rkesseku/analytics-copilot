@@ -1,0 +1,13 @@
+{
+ "key": "09c790b663302fc2a5152cbcdb080edd9c6bb847eda5e900c724f27c3b6b14f2",
+ "created": "2026-12-05T03:57:37Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.watermark, COUNT(DISTINCT c.id) AS card_count\\nFROM cards c\\nJOIN foreign_data f ON c.uuid = f.uuid\\nWHERE c.watermark IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')\\nGROUP BY c.watermark\\nHAVING card_count = (SELECT MAX(cnt) FROM (SELECT COUNT(DISTINCT c2.id) AS cnt\\n    FROM cards c2\\n    JOIN foreign_data f2 ON c2.uuid = f2.uuid\\n    WHERE c2.watermark IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')\\n    GROUP BY c2.watermark))\"}",
+  "prompt_tokens": 4047,
+  "completion_tokens": 251,
+  "total_tokens": 4298,
+  "latency_ms": 55062.9,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

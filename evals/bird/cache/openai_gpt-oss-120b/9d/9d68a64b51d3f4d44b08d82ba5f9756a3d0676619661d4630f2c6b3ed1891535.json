@@ -1,0 +1,13 @@
+{
+ "key": "9d68a64b51d3f4d44b08d82ba5f9756a3d0676619661d4630f2c6b3ed1891535",
+ "created": "2026-12-08T06:15:30Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT SUM(CASE WHEN m.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS in_college, SUM(CASE WHEN m.college <> 'College of Humanities and Social Sciences' OR m.college IS NULL THEN 1 ELSE 0 END) AS not_in_college FROM (SELECT member.member_id, major.college FROM member LEFT JOIN major ON member.link_to_major = major.major_id) AS m\"}",
+  "prompt_tokens": 2218,
+  "completion_tokens": 151,
+  "total_tokens": 2369,
+  "latency_ms": 951.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

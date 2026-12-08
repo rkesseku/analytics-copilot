@@ -1,0 +1,13 @@
+{
+ "key": "7a872a8fd5af9240251eb2f15848ece8e4f538b016a816d2b195fe3539260f46",
+ "created": "2026-12-08T03:02:50Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT u.Id) FROM users u JOIN badges b ON u.Id = b.UserId WHERE u.Location = 'India' AND b.Name = 'Yearling' AND b.Date < '2014-01-01'\"}",
+  "prompt_tokens": 1005,
+  "completion_tokens": 137,
+  "total_tokens": 1142,
+  "latency_ms": 851.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

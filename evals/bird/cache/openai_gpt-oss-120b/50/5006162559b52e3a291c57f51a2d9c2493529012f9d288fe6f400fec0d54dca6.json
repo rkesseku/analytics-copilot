@@ -1,0 +1,13 @@
+{
+ "key": "5006162559b52e3a291c57f51a2d9c2493529012f9d288fe6f400fec0d54dca6",
+ "created": "2026-12-06T18:57:06Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT b.bond_type, COUNT(*) AS count FROM bond b JOIN connected c ON b.bond_id = c.bond_id JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id JOIN molecule m ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND a1.element = 'c' AND a2.element = 'c' GROUP BY b.bond_type\"}",
+  "prompt_tokens": 780,
+  "completion_tokens": 268,
+  "total_tokens": 1048,
+  "latency_ms": 1799.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

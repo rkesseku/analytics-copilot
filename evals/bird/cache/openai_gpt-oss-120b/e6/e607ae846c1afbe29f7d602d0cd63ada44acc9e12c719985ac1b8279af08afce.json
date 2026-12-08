@@ -1,0 +1,13 @@
+{
+ "key": "e607ae846c1afbe29f7d602d0cd63ada44acc9e12c719985ac1b8279af08afce",
+ "created": "2026-12-07T07:00:09Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(weight_kg),1) AS average_weight FROM superhero JOIN colour ON superhero.skin_colour_id = colour.id WHERE colour.colour = 'Green' AND weight_kg IS NOT NULL\"}",
+  "prompt_tokens": 859,
+  "completion_tokens": 126,
+  "total_tokens": 985,
+  "latency_ms": 50817.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

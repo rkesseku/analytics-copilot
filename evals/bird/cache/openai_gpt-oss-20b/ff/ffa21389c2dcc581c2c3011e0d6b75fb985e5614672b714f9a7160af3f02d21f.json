@@ -1,0 +1,13 @@
+{
+ "key": "ffa21389c2dcc581c2c3011e0d6b75fb985e5614672b714f9a7160af3f02d21f",
+ "created": "2026-12-05T03:36:46Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT `School`, `EILName` FROM `schools` WHERE `CDSCode` = '1612590136051'\"}",
+  "prompt_tokens": 2799,
+  "completion_tokens": 95,
+  "total_tokens": 2894,
+  "latency_ms": 837.2,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

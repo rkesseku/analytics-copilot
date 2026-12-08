@@ -1,0 +1,13 @@
+{
+ "key": "afbe8375134defca488f122f1336bf6566ff849eddb286df782aa5d247fd11a2",
+ "created": "2026-12-06T16:23:17Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.name AS country_name, 0 AS player_count FROM Country c ORDER BY c.name\"}",
+  "prompt_tokens": 2848,
+  "completion_tokens": 126,
+  "total_tokens": 2974,
+  "latency_ms": 3798.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "2094e68caa6902c61b06b2ec0738f28ed6832b63f3c61f8d2daa20af78bb6f39",
+ "created": "2026-12-07T01:23:44Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(u.Age), 2) AS avg_age FROM comments c JOIN users u ON c.UserId = u.Id WHERE c.Text LIKE '%http://%'}",
+  "prompt_tokens": 2614,
+  "completion_tokens": 101,
+  "total_tokens": 2715,
+  "latency_ms": 2846.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "e86c1a426724e898057af7a4a0aabb1285e3f7b10310ae39fe6de137b9dcee6b",
+ "created": "2026-12-07T17:38:58Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH event_budget AS ( SELECT e.event_id, e.event_name, e.status, COALESCE(SUM(b.amount),0) AS total_budget, COALESCE(SUM(b.spent),0) AS total_spent FROM event e LEFT JOIN budget b ON b.link_to_event = e.event_id GROUP BY e.event_id ), event_purchases AS ( SELECT eb.event_id, COUNT(exp.expense_id) AS purchase_cnt FROM event_budget eb LEFT JOIN budget b ON b.link_to_event = eb.event_id LEFT JOIN expense exp ON exp.link_to_budget = b.budget_id WHERE eb.status = 'Closed' AND eb.total_spent <= eb.total_budget GROUP BY eb.event_id ) SELECT eb.event_name FROM event_budget eb JOIN event_purchases ep ON eb.event_id = ep.event_id WHERE eb.status = 'Closed' AND eb.total_spent <= eb.total_budget ORDER BY ep.purchase_cnt DESC, eb.event_id ASC LIMIT 1\"}",
+  "prompt_tokens": 1198,
+  "completion_tokens": 320,
+  "total_tokens": 1518,
+  "latency_ms": 64325.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "e3f93834b2f2b6a3c4550602417df325f1c9b3423efb2cbac3a694655ef6a59f",
+ "created": "2026-12-08T03:53:31Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH target AS (SELECT id, power FROM cards WHERE power IS NULL OR power LIKE '%*%') SELECT ROUND(100.0 * SUM(CASE WHEN fd.id IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM target t LEFT JOIN foreign_data fd ON fd.uuid = (SELECT uuid FROM cards WHERE id = t.id) AND fd.language = 'French'\"}",
+  "prompt_tokens": 2978,
+  "completion_tokens": 159,
+  "total_tokens": 3137,
+  "latency_ms": 5051.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

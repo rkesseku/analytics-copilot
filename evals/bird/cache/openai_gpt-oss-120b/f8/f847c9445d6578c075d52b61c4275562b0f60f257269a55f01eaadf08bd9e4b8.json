@@ -1,0 +1,13 @@
+{
+ "key": "f847c9445d6578c075d52b61c4275562b0f60f257269a55f01eaadf08bd9e4b8",
+ "created": "2026-12-07T15:58:31Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT p.Admission, l.ID, l.`T-CHO`\\nFROM Laboratory l\\nJOIN Patient p ON l.ID = p.ID\\nWHERE l.`T-CHO` = (\\n    SELECT MAX(l2.`T-CHO`)\\n    FROM Laboratory l2\\n    JOIN Patient p2 ON l2.ID = p2.ID\\n    WHERE p2.Admission = p.Admission\\n)\\nORDER BY CASE p.Admission WHEN '+' THEN 1 WHEN '-' THEN 2 END\"}",
+  "prompt_tokens": 1943,
+  "completion_tokens": 267,
+  "total_tokens": 2210,
+  "latency_ms": 8423.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "36dee336bdfb1a27199a43247f106ed82ae24e9f805a3ab2eeedef0644b28856",
+ "created": "2026-12-06T19:11:06Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT c.Segment, COUNT(DISTINCT c.CustomerID) AS active_customers FROM customers c JOIN yearmonth ym ON c.CustomerID = ym.CustomerID WHERE ym.Date LIKE '2013%' GROUP BY c.Segment\"}",
+  "prompt_tokens": 839,
+  "completion_tokens": 100,
+  "total_tokens": 939,
+  "latency_ms": 663.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

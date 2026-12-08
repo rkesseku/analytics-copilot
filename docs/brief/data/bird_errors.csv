@@ -1,0 +1,7 @@
+category,count
+schema_linking,11
+wrong_join,2
+wrong_filter,8
+wrong_aggregation,2
+output_shape,1
+other,1

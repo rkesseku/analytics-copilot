@@ -1,0 +1,13 @@
+{
+ "key": "b769436442082296206b1a7d5102ee999238fd89899d26224c3d31e460f20d93",
+ "created": "2026-12-05T20:23:03Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH filtered AS (SELECT artist FROM cards WHERE borderColor = 'black' AND availability LIKE '%arena%' AND CAST(power AS INTEGER) >= 10) , counts AS (SELECT artist, COUNT(*) AS cnt FROM filtered GROUP BY artist) , maxcnt AS (SELECT MAX(cnt) AS max_cnt FROM counts) SELECT artist, cnt FROM counts WHERE cnt = (SELECT max_cnt FROM maxcnt)\"}",
+  "prompt_tokens": 3638,
+  "completion_tokens": 188,
+  "total_tokens": 3826,
+  "latency_ms": 3032.4,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

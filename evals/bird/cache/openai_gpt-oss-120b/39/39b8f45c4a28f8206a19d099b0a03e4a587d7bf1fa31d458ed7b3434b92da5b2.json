@@ -1,0 +1,13 @@
+{
+ "key": "39b8f45c4a28f8206a19d099b0a03e4a587d7bf1fa31d458ed7b3434b92da5b2",
+ "created": "2026-12-08T01:55:21Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH target AS (SELECT Id FROM posts WHERE Title = 'A Probability distribution value exceeding 1 is OK?'), linked AS (SELECT pl.PostId FROM postLinks pl JOIN target t ON pl.RelatedPostId = t.Id) SELECT COALESCE(SUM(p.Score),0) FROM posts p JOIN linked l ON p.Id = l.PostId WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%'\"}",
+  "prompt_tokens": 2612,
+  "completion_tokens": 293,
+  "total_tokens": 2905,
+  "latency_ms": 23386.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

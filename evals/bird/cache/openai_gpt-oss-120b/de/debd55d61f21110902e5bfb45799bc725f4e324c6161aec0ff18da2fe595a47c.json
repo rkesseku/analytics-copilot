@@ -1,0 +1,13 @@
+{
+ "key": "debd55d61f21110902e5bfb45799bc725f4e324c6161aec0ff18da2fe595a47c",
+ "created": "2026-12-08T10:01:02Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.`School` AS name,\\n       s.`Phone` AS phone,\\n       s.`Website` AS website,\\n       ss.`AvgScrRead` AS avg_reading,\\n       ss.`AvgScrMath` AS avg_math,\\n       ss.`AvgScrWrite` AS avg_writing,\\n       s.`Charter` AS is_charter,\\n       f.`Enrollment (K-12)` AS enrollment_k12,\\n       ROUND(f.`Percent (%) Eligible FRPM (K-12)` * 100, 2) AS percent_eligible_frpm,\\n       hm.max_math_score,\\n       hm.max_math_score - ss.`AvgScrMath` AS math_score_diff\\nFROM `schools` s\\nJOIN `satscores` ss ON ss.`cds` = s.`CDSCode`\\nJOIN `frpm` f ON f.`CDSCode` = s.`CDSCode`\\nJOIN (\\n    SELECT MAX(ss2.`AvgScrMath`) AS max_math_score\\n    FROM `satscores` ss2\\n    JOIN `schools` s2 ON s2.`CDSCode` = ss2.`cds`\\n    WHERE s2.`StatusType` = 'Active' AND ss2.`NumTstTakr` >= 10\\n) hm\\nWHERE s.`CDSCode` = '7618040113118'\\n  AND f.`Academic Year` = '2014-2015'\"}",
+  "prompt_tokens": 2865,
+  "completion_tokens": 606,
+  "total_tokens": 3471,
+  "latency_ms": 24084.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

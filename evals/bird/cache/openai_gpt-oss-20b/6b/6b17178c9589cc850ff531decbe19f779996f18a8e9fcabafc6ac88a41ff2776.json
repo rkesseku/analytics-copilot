@@ -1,0 +1,13 @@
+{
+ "key": "6b17178c9589cc850ff531decbe19f779996f18a8e9fcabafc6ac88a41ff2776",
+ "created": "2026-12-05T07:39:47Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT DISTINCT d.nationality FROM drivers d JOIN qualifying q ON d.driverId = q.driverId WHERE q.q3 = (SELECT MIN(q2.q3) FROM qualifying q2)\"}",
+  "prompt_tokens": 3013,
+  "completion_tokens": 97,
+  "total_tokens": 3110,
+  "latency_ms": 1499.0,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

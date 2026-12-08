@@ -1,0 +1,13 @@
+{
+ "key": "0cc8fa09d9ef98f92c55b154f714ee71f1c7a461f7d6110c55d409fa770d30a6",
+ "created": "2026-12-05T03:35:47Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.AvgScrMath, s.NumTstTakr FROM satscores s JOIN frpm f ON s.cds = f.`CDSCode` WHERE f.`CDSCode` = '1611190130609' AND f.`Charter Funding Type` = 'Directly funded' AND f.`School Type` LIKE '%High%'\"}",
+  "prompt_tokens": 2807,
+  "completion_tokens": 177,
+  "total_tokens": 2984,
+  "latency_ms": 1051.9,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

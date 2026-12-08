@@ -1,0 +1,13 @@
+{
+ "key": "c48eb012762c38a4022233efba718dc331efdf552cdfcb8b5cae14259032b0cf",
+ "created": "2026-12-05T03:39:35Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT frpm.`Charter Funding Type` AS `Funding Category`,\\n       COUNT(*) AS `Number of Charter Schools`,\\n       SUM(`Enrollment (K-12)`) AS `Total K-12 Enrollment`,\\n       ROUND(AVG(`Percent (%) Eligible FRPM (K-12)`)*100,2) AS `Avg % Eligible FRPM`,\\n       ROUND(AVG(CASE WHEN ss.`AvgScrRead` IS NOT NULL THEN ss.`AvgScrRead` + ss.`AvgScrMath` + ss.`AvgScrWrite` END),2) AS `Avg Combined SAT`\\nFROM frpm\\nJOIN schools ON frpm.`CDSCode` = schools.`CDSCode`\\nLEFT JOIN satscores ss ON frpm.`CDSCode` = ss.`cds`\\nWHERE frpm.`Charter School (Y/N)` = 1\\n  AND schools.`StatusType` = 'Active'\\nGROUP BY frpm.`Charter Funding Type`\"}",
+  "prompt_tokens": 2912,
+  "completion_tokens": 306,
+  "total_tokens": 3218,
+  "latency_ms": 15703.1,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 2560
+ }
+}

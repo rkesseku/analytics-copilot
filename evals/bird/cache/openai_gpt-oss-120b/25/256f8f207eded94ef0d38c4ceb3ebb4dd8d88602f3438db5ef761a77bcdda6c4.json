@@ -1,0 +1,13 @@
+{
+ "key": "256f8f207eded94ef0d38c4ceb3ebb4dd8d88602f3438db5ef761a77bcdda6c4",
+ "created": "2026-12-07T04:51:32Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH jap AS (SELECT s.id, s.type FROM sets s JOIN set_translations st ON st.setCode = s.code AND st.language = 'Japanese') SELECT s.type AS expansion_type, COUNT(DISTINCT jap.id) AS japanese_name_count FROM (SELECT DISTINCT type FROM sets) s LEFT JOIN jap ON jap.type = s.type GROUP BY s.type ORDER BY s.type ASC\"}",
+  "prompt_tokens": 4065,
+  "completion_tokens": 254,
+  "total_tokens": 4319,
+  "latency_ms": 12056.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

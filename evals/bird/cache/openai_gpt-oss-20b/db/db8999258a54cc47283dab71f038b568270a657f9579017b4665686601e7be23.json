@@ -1,0 +1,13 @@
+{
+ "key": "db8999258a54cc47283dab71f038b568270a657f9579017b4665686601e7be23",
+ "created": "2026-12-05T07:19:07Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT SUM(CASE WHEN bank='UROK' AND operation!='SANCTION' THEN amount WHEN bank='UROK' AND operation='SANCTION' THEN -amount END) AS net_interest FROM trans WHERE account_id=2823 AND date BETWEEN '1998-01-01' AND '1998-12-31'\" }",
+  "prompt_tokens": 882,
+  "completion_tokens": 203,
+  "total_tokens": 1085,
+  "latency_ms": 3561.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 256
+ }
+}

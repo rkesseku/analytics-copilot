@@ -1,0 +1,13 @@
+{
+ "key": "414cd4ba6e38a8db48bf19d2d4c6f7c389b8361fc9bb7ba91691f4c199621bc0",
+ "created": "2026-12-05T03:55:13Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH lab_ldh AS (\\n  SELECT ID FROM Laboratory WHERE LDH >= 500\\n), lab_pro AS (\\n  SELECT ID,\\n    CASE\\n      WHEN `U-PRO` LIKE '%(%' THEN CAST(SUBSTR(`U-PRO`, INSTR(`U-PRO`, '(')+1, INSTR(`U-PRO`, ')')-INSTR(`U-PRO`, '(')-1) AS INTEGER)\\n      WHEN `U-PRO` LIKE '>=%' THEN CAST(SUBSTR(`U-PRO`, 3) AS INTEGER)\\n      ELSE CAST(`U-PRO` AS INTEGER)\\n    END AS protein\\n  FROM Laboratory\\n  WHERE `U-PRO` IS NOT NULL\\n), qualifying AS (\\n  SELECT DISTINCT l.ID\\n  FROM lab_ldh l\\n  JOIN lab_pro p ON l.ID = p.ID\\n  WHERE p.protein >= 100\\n)\\nSELECT p.ID, p.SEX, p.Birthday\\nFROM Patient p\\nJOIN qualifying q ON p.ID = q.ID\\nORDER BY p.ID\"}",
+  "prompt_tokens": 2107,
+  "completion_tokens": 264,
+  "total_tokens": 2371,
+  "latency_ms": 10980.5,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

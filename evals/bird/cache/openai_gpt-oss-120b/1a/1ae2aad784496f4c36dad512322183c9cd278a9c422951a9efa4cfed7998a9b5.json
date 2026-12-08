@@ -1,0 +1,13 @@
+{
+ "key": "1ae2aad784496f4c36dad512322183c9cd278a9c422951a9efa4cfed7998a9b5",
+ "created": "2026-12-06T19:52:01Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH qualified_users AS ( SELECT u.Id, u.Age FROM users u JOIN ( SELECT OwnerUserId, COUNT(*) AS post_cnt FROM posts WHERE date(CreaionDate) BETWEEN '2012-01-01' AND '2012-12-31' GROUP BY OwnerUserId HAVING COUNT(*) > 10 ) pu ON u.Id = pu.OwnerUserId ) SELECT ROUND(AVG(up_votes),2) AS avg_up_votes, ROUND(AVG(Age),2) AS avg_age FROM ( SELECT q.Id, (SELECT COUNT(*) FROM votes v WHERE v.UserId = q.Id AND v.VoteTypeId = 2) AS up_votes, q.Age FROM qualified_users q )\"}",
+  "prompt_tokens": 1603,
+  "completion_tokens": 534,
+  "total_tokens": 2137,
+  "latency_ms": 4616.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "e710357c499165e103630a0782a7af5c47acce70595669bb4588afb6a125d6d1",
+ "created": "2026-12-07T03:59:09Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(*) AS ruling_count FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'\"}",
+  "prompt_tokens": 3975,
+  "completion_tokens": 87,
+  "total_tokens": 4062,
+  "latency_ms": 9306.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

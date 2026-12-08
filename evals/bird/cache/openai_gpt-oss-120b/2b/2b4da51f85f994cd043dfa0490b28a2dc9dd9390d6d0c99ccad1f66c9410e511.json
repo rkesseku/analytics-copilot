@@ -1,0 +1,13 @@
+{
+ "key": "2b4da51f85f994cd043dfa0490b28a2dc9dd9390d6d0c99ccad1f66c9410e511",
+ "created": "2026-12-06T21:48:40Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH creature_counts AS (SELECT artist, COUNT(DISTINCT id) AS cnt FROM cards WHERE type LIKE '%Creature%' GROUP BY artist), max_cnt AS (SELECT MAX(cnt) AS maxcnt FROM creature_counts) SELECT artist, cnt FROM creature_counts WHERE cnt = (SELECT maxcnt FROM max_cnt)\"}",
+  "prompt_tokens": 3972,
+  "completion_tokens": 126,
+  "total_tokens": 4098,
+  "latency_ms": 667.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

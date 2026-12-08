@@ -1,0 +1,13 @@
+{
+ "key": "1b9daa37a3e16e78cab8470f815e58c59a8ba4d354a2169b2bc18603c066aee3",
+ "created": "2026-12-08T00:40:32Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(100.0 * SUM(CASE WHEN EXISTS (SELECT 1 FROM foreign_data fd WHERE fd.uuid = c.uuid AND fd.language = 'French') THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM cards c WHERE c.isStorySpotlight = 1\"}",
+  "prompt_tokens": 3937,
+  "completion_tokens": 240,
+  "total_tokens": 4177,
+  "latency_ms": 1019.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

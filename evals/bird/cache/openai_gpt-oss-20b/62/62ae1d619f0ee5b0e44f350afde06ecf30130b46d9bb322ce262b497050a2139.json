@@ -1,0 +1,13 @@
+{
+ "key": "62ae1d619f0ee5b0e44f350afde06ecf30130b46d9bb322ce262b497050a2139",
+ "created": "2026-12-05T03:34:40Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.`City` FROM frpm f JOIN schools s ON f.`CDSCode` = s.`CDSCode` WHERE f.`CDSCode` = '1611920113902'\"}",
+  "prompt_tokens": 2803,
+  "completion_tokens": 83,
+  "total_tokens": 2886,
+  "latency_ms": 554.3,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

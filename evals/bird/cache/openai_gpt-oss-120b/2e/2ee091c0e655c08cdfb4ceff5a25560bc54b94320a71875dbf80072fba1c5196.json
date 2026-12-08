@@ -1,0 +1,13 @@
+{
+ "key": "2ee091c0e655c08cdfb4ceff5a25560bc54b94320a71875dbf80072fba1c5196",
+ "created": "2026-12-06T16:59:15Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH away_players AS (\\n    SELECT season, away_player_1 AS player FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_2 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_3 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_4 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_5 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_6 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_7 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_8 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_9 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_10 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n    UNION ALL SELECT season, away_player_11 FROM `Match` WHERE away_team_goal <= home_team_goal - 5\\n)\\nSELECT season, COUNT(DISTINCT player) AS player_count\\nFROM away_players\\nWHERE player IS NOT NULL\\nGROUP BY season\\nHAVING player_count > 0\\nORDER BY season\"}",
+  "prompt_tokens": 4864,
+  "completion_tokens": 469,
+  "total_tokens": 5333,
+  "latency_ms": 9003.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

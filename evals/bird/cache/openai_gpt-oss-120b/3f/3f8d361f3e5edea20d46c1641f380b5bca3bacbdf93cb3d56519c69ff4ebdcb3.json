@@ -1,0 +1,13 @@
+{
+ "key": "3f8d361f3e5edea20d46c1641f380b5bca3bacbdf93cb3d56519c69ff4ebdcb3",
+ "created": "2026-12-08T07:26:18Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH target_sets AS (\\n  SELECT c.setCode\\n  FROM cards c\\n  WHERE c.name = \\\"Ancestor's Chosen\\\"\\n), latest_date AS (\\n  SELECT MAX(s.releaseDate) AS max_date\\n  FROM sets s\\n  JOIN target_sets ts ON s.code = ts.setCode\\n), latest_sets AS (\\n  SELECT s.code\\n  FROM sets s, latest_date ld\\n  WHERE s.releaseDate = ld.max_date\\n    AND EXISTS (SELECT 1 FROM target_sets ts WHERE ts.setCode = s.code)\\n)\\nSELECT COUNT(*)\\nFROM cards c\\nWHERE c.setCode IN (SELECT code FROM latest_sets)\\n  AND c.type LIKE '%Creature%'\\n  AND CAST(c.power AS INTEGER) > CAST(c.toughness AS INTEGER)\"}",
+  "prompt_tokens": 4010,
+  "completion_tokens": 260,
+  "total_tokens": 4270,
+  "latency_ms": 1149.5,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

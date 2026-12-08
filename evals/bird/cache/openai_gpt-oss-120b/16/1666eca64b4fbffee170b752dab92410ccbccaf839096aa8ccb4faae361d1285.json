@@ -1,0 +1,13 @@
+{
+ "key": "1666eca64b4fbffee170b752dab92410ccbccaf839096aa8ccb4faae361d1285",
+ "created": "2026-12-06T20:15:33Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(district_avg_salary), 2) FROM (SELECT AVG(salary) AS district_avg_salary FROM district d JOIN client c ON c.district_id = d.district_id WHERE c.client_id IN (SELECT d2.client_id FROM disp d2 JOIN account a ON d2.account_id = a.account_id WHERE d2.type = 'OWNER' AND a.district_id = (SELECT district_id FROM district WHERE name = 'Central Bohemia')) AND NOT EXISTS (SELECT 1 FROM card cr JOIN disp d3 ON cr.disp_id = d3.disp_id WHERE d3.account_id = a.account_id) GROUP BY d.district_id)\"}",
+  "prompt_tokens": 746,
+  "completion_tokens": 167,
+  "total_tokens": 913,
+  "latency_ms": 4352.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

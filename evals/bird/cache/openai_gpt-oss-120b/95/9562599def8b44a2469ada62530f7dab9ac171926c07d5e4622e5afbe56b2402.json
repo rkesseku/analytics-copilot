@@ -1,0 +1,13 @@
+{
+ "key": "9562599def8b44a2469ada62530f7dab9ac171926c07d5e4622e5afbe56b2402",
+ "created": "2026-12-05T16:41:01Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH min_d AS (SELECT district_id FROM district ORDER BY A11 LIMIT 1), diff AS (SELECT MAX(A11)-MIN(A11) AS diff FROM district), oldest_client AS (SELECT client_id FROM client WHERE gender='F' AND district_id=(SELECT district_id FROM min_d) ORDER BY birth_date LIMIT 1) SELECT DISTINCT d.account_id, diff.diff FROM disp d JOIN oldest_client oc ON d.client_id=oc.client_id CROSS JOIN diff\"}",
+  "prompt_tokens": 1727,
+  "completion_tokens": 337,
+  "total_tokens": 2064,
+  "latency_ms": 17271.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

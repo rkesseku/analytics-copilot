@@ -1,0 +1,13 @@
+{
+ "key": "9f39fee9faa1630de85c98d8fce9b0f5aa032cac41ae74a709a795a8d14fa8c9",
+ "created": "2026-12-06T03:58:55Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH min_q3 AS (SELECT MIN(q3) AS best FROM qualifying WHERE q3 IS NOT NULL) SELECT DISTINCT d.nationality FROM qualifying q JOIN drivers d ON q.driverId = d.driverId JOIN min_q3 m ON q.q3 = m.best\"}",
+  "prompt_tokens": 1066,
+  "completion_tokens": 219,
+  "total_tokens": 1285,
+  "latency_ms": 3435.3,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

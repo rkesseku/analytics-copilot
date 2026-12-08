@@ -1,0 +1,13 @@
+{
+ "key": "3c3c84f01728fa2688e3a1d099bcf3fe7ad7c20565dd03ccb7eae13c4385ce81",
+ "created": "2026-12-05T08:53:43Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH bonds AS (\\n  SELECT\\n    substr(bond_id, instr(bond_id, '_') + 1, instr(bond_id, '_', instr(bond_id, '_') + 1) - instr(bond_id, '_') - 1) AS atom1,\\n    substr(bond_id, instr(bond_id, '_', instr(bond_id, '_') + 1) + 1) AS atom2\\n  FROM bond\\n), chlorine_atoms AS (\\n  SELECT atom_id FROM atom WHERE element = 'cl'\\n), bonded_atoms AS (\\n  SELECT\\n    CASE WHEN a1.atom_id IN (SELECT atom_id FROM chlorine_atoms) THEN a2.atom_id\\n         WHEN a2.atom_id IN (SELECT atom_id FROM chlorine_atoms) THEN a1.atom_id\\n    END AS bonded_atom\\n  FROM bonds b\\n  JOIN atom a1 ON a1.atom_id = b.atom1\\n  JOIN atom a2 ON a2.atom_id = b.atom2\\n)\\nSELECT COUNT(DISTINCT bonded_atom) AS count\\nFROM bonded_atoms\\nWHERE bonded_atom IS NOT NULL;\"}",
+  "prompt_tokens": 510,
+  "completion_tokens": 476,
+  "total_tokens": 986,
+  "latency_ms": 1115.3,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}

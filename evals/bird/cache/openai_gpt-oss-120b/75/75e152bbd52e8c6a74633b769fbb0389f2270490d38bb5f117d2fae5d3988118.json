@@ -1,0 +1,13 @@
+{
+ "key": "75e152bbd52e8c6a74633b769fbb0389f2270490d38bb5f117d2fae5d3988118",
+ "created": "2026-12-07T19:56:47Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT ROUND(AVG(s.height_cm),1) AS average_height_cm FROM superhero s JOIN hero_power hp ON s.id = hp.hero_id WHERE s.height_cm IS NOT NULL AND s.id <> (SELECT id FROM superhero WHERE superhero_name = '3-D Man') AND EXISTS (SELECT 1 FROM hero_power hp2 WHERE hp2.hero_id = s.id AND hp2.power_id IN (SELECT power_id FROM hero_power WHERE hero_id = (SELECT id FROM superhero WHERE superhero_name = '3-D Man')) )\"}",
+  "prompt_tokens": 1296,
+  "completion_tokens": 270,
+  "total_tokens": 1566,
+  "latency_ms": 3939.6,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

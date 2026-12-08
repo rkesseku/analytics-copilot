@@ -1,0 +1,13 @@
+{
+ "key": "a955476a129995af45df676009ac31f1f1412b57802c84a4bca7e804c96ad5b0",
+ "created": "2026-12-05T16:13:23Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.nationality FROM drivers d JOIN qualifying q ON d.driverId = q.driverId JOIN races r ON q.raceId = r.raceId JOIN seasons s ON r.year = s.year WHERE r.name = 'Italian Grand Prix' AND s.year = 2017 AND q.q3 = (SELECT MIN(q2.q3) FROM qualifying q2 JOIN races r2 ON q2.raceId = r2.raceId JOIN seasons s2 ON r2.year = s2.year WHERE r2.name = 'Italian Grand Prix' AND s2.year = 2017)\"}",
+  "prompt_tokens": 894,
+  "completion_tokens": 225,
+  "total_tokens": 1119,
+  "latency_ms": 912.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

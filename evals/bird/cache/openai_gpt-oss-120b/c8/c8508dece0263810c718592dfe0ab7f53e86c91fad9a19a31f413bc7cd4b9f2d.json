@@ -1,0 +1,13 @@
+{
+ "key": "c8508dece0263810c718592dfe0ab7f53e86c91fad9a19a31f413bc7cd4b9f2d",
+ "created": "2026-12-08T01:22:53Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT sp.power_name, COUNT(*) AS hero_count FROM superpower sp JOIN superhero sh ON 1=0 WHERE sh.full_name IS NOT NULL GROUP BY sp.power_name HAVING hero_count = (SELECT MAX(cnt) FROM (SELECT sp2.power_name, COUNT(*) AS cnt FROM superpower sp2 JOIN superhero sh2 ON 1=0 WHERE sh2.full_name IS NOT NULL GROUP BY sp2.power_name) sub)\"}",
+  "prompt_tokens": 829,
+  "completion_tokens": 241,
+  "total_tokens": 1070,
+  "latency_ms": 963.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

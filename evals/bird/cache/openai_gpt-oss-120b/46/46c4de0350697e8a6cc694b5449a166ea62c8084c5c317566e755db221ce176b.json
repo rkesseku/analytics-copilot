@@ -1,0 +1,13 @@
+{
+ "key": "46c4de0350697e8a6cc694b5449a166ea62c8084c5c317566e755db221ce176b",
+ "created": "2026-12-06T03:26:02Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COALESCE(SUM(CASE WHEN \\\"bank\\\" = 'UROK' THEN \\\"amount\\\" WHEN \\\"bank\\\" LIKE 'UROK%' THEN -\\\"amount\\\" ELSE 0 END),0) AS net_interest FROM \\\"trans\\\" WHERE \\\"account_id\\\" = 2823 AND \\\"date\\\" BETWEEN '1998-01-01' AND '1998-12-31'\"}",
+  "prompt_tokens": 882,
+  "completion_tokens": 291,
+  "total_tokens": 1173,
+  "latency_ms": 991.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

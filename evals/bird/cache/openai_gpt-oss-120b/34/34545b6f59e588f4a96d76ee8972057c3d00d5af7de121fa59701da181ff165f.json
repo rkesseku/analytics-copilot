@@ -1,0 +1,13 @@
+{
+ "key": "34545b6f59e588f4a96d76ee8972057c3d00d5af7de121fa59701da181ff165f",
+ "created": "2026-12-08T02:33:23Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT p.SEX, COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE CAST(l.RNP AS REAL) > 32 GROUP BY p.SEX\"}",
+  "prompt_tokens": 1701,
+  "completion_tokens": 150,
+  "total_tokens": 1851,
+  "latency_ms": 770.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

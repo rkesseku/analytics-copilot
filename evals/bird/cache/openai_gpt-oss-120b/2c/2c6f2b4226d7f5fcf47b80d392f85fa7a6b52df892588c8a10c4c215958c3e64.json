@@ -1,0 +1,13 @@
+{
+ "key": "2c6f2b4226d7f5fcf47b80d392f85fa7a6b52df892588c8a10c4c215958c3e64",
+ "created": "2026-12-07T13:05:30Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Examination e ON p.ID = e.ID WHERE p.SEX = 'F' AND p.Birthday BETWEEN '1945-01-01' AND '1989-12-31' AND p.Admission LIKE '+%' AND e.`ANA Pattern` = 'P'\"}",
+  "prompt_tokens": 1702,
+  "completion_tokens": 144,
+  "total_tokens": 1846,
+  "latency_ms": 1137.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

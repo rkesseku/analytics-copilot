@@ -1,0 +1,13 @@
+{
+ "key": "f5553267fc97db08a9d8b9368edac74f3c4a13fc24d9da343179ed3298c378e5",
+ "created": "2026-12-05T03:43:52Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT (SUM(CASE WHEN p.SEX='F' THEN 1 ELSE 0 END) - SUM(CASE WHEN p.SEX='M' THEN 1 ELSE 0 END)) AS diff FROM Patient p JOIN Laboratory l ON p.ID=l.ID WHERE p.Diagnosis LIKE '%RA%' AND l.UN<30\"}",
+  "prompt_tokens": 1691,
+  "completion_tokens": 119,
+  "total_tokens": 1810,
+  "latency_ms": 10637.0,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 1536
+ }
+}

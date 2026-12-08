@@ -1,0 +1,13 @@
+{
+ "key": "d7d952b9520bcad2e9760d5613b10f6d23246dcc997d4a8d2760e20ec6b87159",
+ "created": "2026-12-06T00:44:05Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH closed AS (SELECT s.CDSCode, s.School, s.District, s.County, ss.AvgScrWrite FROM schools s JOIN satscores ss ON s.CDSCode = ss.cds WHERE s.StatusType = 'Closed' AND ss.AvgScrWrite IS NOT NULL), ranked AS (SELECT DISTINCT AvgScrWrite FROM closed ORDER BY AvgScrWrite DESC LIMIT 1 OFFSET 1) SELECT c.School AS \\\"School\\\", c.District AS \\\"District\\\", c.County AS \\\"County\\\", c.AvgScrWrite AS \\\"AvgScrWrite\\\" FROM closed c JOIN ranked r ON c.AvgScrWrite = r.AvgScrWrite\"}",
+  "prompt_tokens": 2825,
+  "completion_tokens": 225,
+  "total_tokens": 3050,
+  "latency_ms": 31802.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

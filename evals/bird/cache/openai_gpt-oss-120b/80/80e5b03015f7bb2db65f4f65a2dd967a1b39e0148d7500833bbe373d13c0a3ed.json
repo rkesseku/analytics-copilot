@@ -1,0 +1,13 @@
+{
+ "key": "80e5b03015f7bb2db65f4f65a2dd967a1b39e0148d7500833bbe373d13c0a3ed",
+ "created": "2026-12-05T03:35:47Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT s.\\\"AvgScrMath\\\" AS \\\"Average SAT Math Score\\\", s.\\\"NumTstTakr\\\" AS \\\"Number of SAT Test Takers\\\" FROM satscores s JOIN schools sch ON s.cds = sch.\\\"CDSCode\\\" WHERE s.cds = '1611190130609' AND sch.\\\"Charter\\\" = 1 AND sch.\\\"FundingType\\\" = 'Directly funded'\"}",
+  "prompt_tokens": 2807,
+  "completion_tokens": 166,
+  "total_tokens": 2973,
+  "latency_ms": 1127.7,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

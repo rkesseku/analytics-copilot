@@ -1,0 +1,13 @@
+{
+ "key": "ce7b9a626b0a223fcfb5e1b00ac6c2336ed003027dda1284635fb7c34354a18f",
+ "created": "2026-12-07T08:54:45Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH eligible AS ( SELECT p.ID, p.SEX FROM Patient p WHERE p.Birthday BETWEEN '1936-01-01' AND '1956-12-31' AND NOT EXISTS ( SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.CPK >= 250 ) ) SELECT ROUND( (SUM(CASE WHEN SEX = 'F' THEN 1 ELSE 0 END) * 100.0) / NULLIF(SUM(CASE WHEN SEX = 'M' THEN 1 ELSE 0 END),0), 1) AS women_percentage_of_men FROM eligible\"}",
+  "prompt_tokens": 1728,
+  "completion_tokens": 238,
+  "total_tokens": 1966,
+  "latency_ms": 1038.2,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

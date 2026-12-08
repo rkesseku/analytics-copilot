@@ -1,0 +1,13 @@
+{
+ "key": "1456ff87fb800e0370198f35d4dc51ba015fcebb0199ee09948c483758045ee5",
+ "created": "2026-12-07T09:12:31Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT COUNT(DISTINCT e.expense_description) FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE b.spent > b.amount\"}",
+  "prompt_tokens": 2287,
+  "completion_tokens": 136,
+  "total_tokens": 2423,
+  "latency_ms": 1808.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

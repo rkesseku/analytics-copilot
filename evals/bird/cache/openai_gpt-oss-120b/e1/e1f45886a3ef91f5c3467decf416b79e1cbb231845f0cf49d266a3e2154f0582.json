@@ -1,0 +1,13 @@
+{
+ "key": "e1f45886a3ef91f5c3467decf416b79e1cbb231845f0cf49d266a3e2154f0582",
+ "created": "2026-12-05T23:48:58Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH guild_counts AS ( SELECT c.watermark AS guild, COUNT(DISTINCT c.id) AS cnt FROM cards c JOIN foreign_data fd ON fd.uuid = c.uuid WHERE c.watermark IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic') AND fd.language <> 'English' GROUP BY c.watermark ) SELECT guild, cnt FROM guild_counts WHERE cnt = (SELECT MAX(cnt) FROM guild_counts)\"}",
+  "prompt_tokens": 3072,
+  "completion_tokens": 218,
+  "total_tokens": 3290,
+  "latency_ms": 806.8,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

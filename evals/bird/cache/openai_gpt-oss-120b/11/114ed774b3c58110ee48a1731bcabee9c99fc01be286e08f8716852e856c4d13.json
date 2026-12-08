@@ -1,0 +1,13 @@
+{
+ "key": "114ed774b3c58110ee48a1731bcabee9c99fc01be286e08f8716852e856c4d13",
+ "created": "2026-12-06T05:40:57Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT d.forename, d.surname, d.url, d.dob, COUNT(*) AS q3_count FROM drivers d JOIN results r ON d.driverId = r.driverId WHERE d.nationality = 'German' AND d.dob BETWEEN '1971-01-01' AND '1985-12-31' GROUP BY d.driverId ORDER BY q3_count DESC, d.dob ASC\"}",
+  "prompt_tokens": 1349,
+  "completion_tokens": 233,
+  "total_tokens": 1582,
+  "latency_ms": 4074.1,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

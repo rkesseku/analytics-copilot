@@ -1,0 +1,13 @@
+{
+ "key": "a9426bb2155e9c7d3c7a7abb94b23c00104d2e388f7303f448d9b27bdaab8f80",
+ "created": "2026-12-06T04:22:19Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH ctor_points AS (\\n  SELECT c.constructorId, c.name, c.url,\\n         COALESCE(SUM(r.points), 0) AS career_points\\n  FROM constructors c\\n  LEFT JOIN results r ON c.constructorId = r.constructorId\\n  GROUP BY c.constructorId\\n), ranked AS (\\n  SELECT name, career_points, url,\\n         RANK() OVER (ORDER BY career_points DESC) AS rnk\\n  FROM ctor_points\\n)\\nSELECT name, career_points, url\\nFROM ranked\\nWHERE rnk <= 3\\nORDER BY rnk, name\"}",
+  "prompt_tokens": 3046,
+  "completion_tokens": 216,
+  "total_tokens": 3262,
+  "latency_ms": 4237.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

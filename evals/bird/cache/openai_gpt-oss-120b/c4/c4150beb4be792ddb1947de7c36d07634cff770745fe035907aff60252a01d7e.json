@@ -1,0 +1,13 @@
+{
+ "key": "c4150beb4be792ddb1947de7c36d07634cff770745fe035907aff60252a01d7e",
+ "created": "2026-12-06T18:49:37Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH set_card_counts AS ( SELECT s.type AS set_type, s.id AS set_id, COUNT(c.id) AS card_count FROM sets s LEFT JOIN cards c ON c.setCode = s.code GROUP BY s.id ) SELECT st.type AS set_type, COUNT(st.id) AS sets_with_name, COALESCE(SUM(scc.card_count),0) AS total_cards FROM sets st LEFT JOIN set_card_counts scc ON scc.set_type = st.type GROUP BY st.type ORDER BY st.type\"}",
+  "prompt_tokens": 3613,
+  "completion_tokens": 293,
+  "total_tokens": 3906,
+  "latency_ms": 33246.0,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

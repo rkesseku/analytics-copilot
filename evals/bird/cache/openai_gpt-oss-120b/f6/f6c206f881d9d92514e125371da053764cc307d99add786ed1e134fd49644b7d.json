@@ -1,0 +1,13 @@
+{
+ "key": "f6c206f881d9d92514e125371da053764cc307d99add786ed1e134fd49644b7d",
+ "created": "2026-12-08T10:40:40Z",
+ "completion": {
+  "text": "{\"sql\":\"SELECT p.player_name, (SELECT COUNT(*) FROM `Match` m WHERE m.season = '2015/2016' AND (m.home_player_1 = p.player_api_id OR m.home_player_2 = p.player_api_id OR m.home_player_3 = p.player_api_id OR m.home_player_4 = p.player_api_id OR m.home_player_5 = p.player_api_id OR m.home_player_6 = p.player_api_id OR m.home_player_7 = p.player_api_id OR m.home_player_8 = p.player_api_id OR m.home_player_9 = p.player_api_id OR m.home_player_10 = p.player_api_id OR m.home_player_11 = p.player_api_id OR m.away_player_1 = p.player_api_id OR m.away_player_2 = p.player_api_id OR m.away_player_3 = p.player_api_id OR m.away_player_4 = p.player_api_id OR m.away_player_5 = p.player_api_id OR m.away_player_6 = p.player_api_id OR m.away_player_7 = p.player_api_id OR m.away_player_8 = p.player_api_id OR m.away_player_9 = p.player_api_id OR m.away_player_10 = p.player_api_id OR m.away_player_11 = p.player_api_id)) AS match_count FROM `Player` p WHERE p.player_name LIKE 'Adam%' AND p.weight > 170\"}",
+  "prompt_tokens": 4889,
+  "completion_tokens": 568,
+  "total_tokens": 5457,
+  "latency_ms": 1777.9,
+  "model": "openai/gpt-oss-120b",
+  "cached_prompt_tokens": 0
+ }
+}

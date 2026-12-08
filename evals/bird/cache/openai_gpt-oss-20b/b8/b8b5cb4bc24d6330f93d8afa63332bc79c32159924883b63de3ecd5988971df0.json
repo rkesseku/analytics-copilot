@@ -1,0 +1,13 @@
+{
+ "key": "b8b5cb4bc24d6330f93d8afa63332bc79c32159924883b63de3ecd5988971df0",
+ "created": "2026-12-05T03:39:39Z",
+ "completion": {
+  "text": "{\"sql\":\"WITH closed AS (\\n  SELECT s.CDSCode, s.School, s.District, s.County, ss.AvgScrWrite\\n  FROM schools s\\n  JOIN satscores ss ON ss.cds = s.CDSCode\\n  WHERE s.StatusType = 'Closed' AND ss.AvgScrWrite IS NOT NULL\\n),\\nmax_score AS (\\n  SELECT MAX(AvgScrWrite) AS max_write FROM closed\\n),\\nsecond_max AS (\\n  SELECT MAX(AvgScrWrite) AS second_write\\n  FROM closed\\n  WHERE AvgScrWrite < (SELECT max_write FROM max_score)\\n)\\nSELECT School, District, County, AvgScrWrite\\nFROM closed\\nWHERE AvgScrWrite = (SELECT second_write FROM second_max)\\nORDER BY AvgScrWrite DESC, School;\"}",
+  "prompt_tokens": 2825,
+  "completion_tokens": 242,
+  "total_tokens": 3067,
+  "latency_ms": 3710.6,
+  "model": "openai/gpt-oss-20b",
+  "cached_prompt_tokens": 0
+ }
+}
